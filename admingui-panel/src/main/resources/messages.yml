@@ -1,0 +1,898 @@
+# AdminGUIPanel messages
+#
+# Formatting: MiniMessage (https://docs.advntr.dev/minimessage/format.html), for example
+#   <red>, <#ff8800>, <gradient:gold:red>text</gradient>, <bold>, <hover:show_text:'tip'>text</hover>,
+#   <click:run_command:'/spawn'>text</click>
+# Old & codes (&a, &l, &#ff8800) still work and can be mixed in.
+# <prefix> works in every message. Words like <player> or <time> are filled in by the plugin.
+# Set a chat message to "" to turn it off.
+# New keys are added here automatically when you update the plugin; your changes are kept.
+# After editing, run /agp reload.
+
+prefix: "<gradient:#ffb347:#ff5e3a><bold>AdminGUI</bold></gradient> <dark_gray>»</dark_gray> "
+
+no-permission: "<prefix><red>You don't have permission to do that."
+players-only: "<prefix><red>Only players can do that."
+player-offline: "<prefix><red>That player is offline."
+panel-failed: "<prefix><red>The panel couldn't open (<white><error></white>). The full error is in the server console. Please send it to the developer."
+
+tools:
+  ok: "<prefix><green><text>"
+  error: "<prefix><red><text>"
+  usage: "<prefix><gray>Usage: <white><usage>"
+  muted: "<prefix><red>You're muted for <white><minutes></white> more minute(s)."
+  muted-forever: "<prefix><red>You're muted."
+  unmuted: "<prefix><green>You can talk again."
+  chat-cleared: "<prefix><gray>Chat was cleared by <white><player></white>."
+  broadcast: "<gradient:#ffb347:#ff5e3a><bold>Announcement</bold></gradient> <dark_gray>»</dark_gray> <white><text>"
+  kick-screen: "<red><bold>You were kicked</bold>\n\n<gray><reason>"
+  ban-screen: "<red><bold>You are banned</bold>\n\n<gray><reason>"
+  prompt:
+    kick-reason: "<prefix><yellow>Type the reason for kicking <white><player></white>."
+    ban-reason: "<prefix><yellow>Type the reason for banning <white><player></white>."
+    broadcast: "<prefix><yellow>Type the message to send to everyone."
+    number: "<prefix><yellow>Type a number for <white><rule></white>."
+  menu:
+    title: "<dark_gray>Admin GUI Panel"
+    players: "<dark_gray>Players"
+    player: "<dark_gray>Player: <player>"
+    worlds: "<dark_gray>Worlds"
+    server: "<dark_gray>Server"
+    gamerules: "<dark_gray>Gamerules: <world>"
+    timeweather: "<dark_gray>Time & Weather"
+    effects: "<dark_gray>Effects: <player>"
+    mobs: "<dark_gray>Spawn Mobs"
+
+admin:
+  usage: "<prefix><gray>Usage: <white>/agp reload"
+  reloaded: "<prefix><green>Reloaded config.yml, messages.yml and menus."
+
+menu:
+  not-found: "<prefix><red>There is no menu called <white><menu></white>."
+
+gui:
+  filler-material: GRAY_STAINED_GLASS_PANE
+  close: "<red><bold>Close"
+  back: "<gray>« Back"
+  previous-page: "<yellow>« Previous page <dark_gray>(<page>/<pages>)"
+  next-page: "<yellow>Next page » <dark_gray>(<page>/<pages>)"
+  empty: "<gray>Nothing here yet"
+  confirm:
+    title: "<dark_gray>Are you sure?"
+    confirm: "<green><bold>Confirm"
+    confirm-lore:
+      - "<gray>This can't be undone."
+    cancel: "<red><bold>Cancel"
+
+rtp:
+  searching: "<prefix><yellow>Finding a safe spot..."
+  countdown: "<yellow>Teleporting in <white><bold><time></bold></white>... don't move!"
+  success: "<prefix><green>Teleported to <white><x>, <y>, <z></white> in <white><world></white>."
+  charged: "<prefix><gray>Paid <white><cost></white> for the teleport."
+  cooldown: "<prefix><red>You can RTP again in <white><time>s</white>."
+  in-combat: "<prefix><red>You can't RTP while in combat (<white><time>s</white> left)."
+  cancelled-move: "<prefix><red>Teleport cancelled because you moved."
+  cancelled-damage: "<prefix><red>Teleport cancelled because you took damage."
+  already-searching: "<prefix><yellow>You already have a teleport on the way."
+  world-missing: "<prefix><red>That world isn't loaded on this server."
+  not-ready: "<prefix><red>RTP isn't ready yet. Try again in a moment."
+  no-safe-spot: "<prefix><red>Couldn't find a safe spot this time. Try again."
+  teleport-failed: "<prefix><red>Teleport failed. Your cooldown wasn't used, so try again."
+  unknown-destination: "<prefix><red>There's no RTP destination called <white><destination></white>."
+  locked: "<prefix><red>You don't have access to that destination."
+  cannot-afford: "<prefix><red>That teleport costs <white><cost></white>."
+  sent-other: "<prefix><green>Sending <white><player></white> to <white><destination></white>."
+  usage-console: "<prefix><gray>Usage: <white>/rtp player <name> [destination]"
+  team-disabled: "<prefix><red>Team RTP is turned off."
+  team-role: "<prefix><red>Your team role can't start a team RTP."
+  team-joined: "<prefix><yellow><white><player></white> is taking the team on a random teleport! Stay still."
+  team-nobody-near: "<prefix><red>No team members within <white><radius></white> blocks to bring along."
+  team-member-dropped: "<prefix><gray><white><player></white> moved and was left behind."
+  menu:
+    status-ready: "<green>▶ Click to teleport"
+    status-cooldown: "<red>⌛ Ready in <time>s"
+    status-locked: "<red>🔒 Locked"
+    status-unavailable: "<dark_gray>Not available"
+    cost: "<gray>Cost: <gold><cost>"
+    cooldown-name: "<yellow>Your cooldown"
+    team-name: "<gold><bold>Bring my team"
+    team-lore:
+      - "<gray>Now: <state>"
+      - "<gray>Takes team members within"
+      - "<gray><white><radius></white> blocks (<white><count></white> now)."
+      - ""
+      - "<yellow>Click to toggle"
+    team-on: "<green>ON"
+    team-off: "<red>OFF"
+
+warps:
+  set: "<prefix><green>Warp <white><warp></white> set."
+  deleted: "<prefix><green>Warp <white><warp></white> deleted."
+  not-found: "<prefix><red>There's no warp called <white><warp></white>."
+  teleported: "<prefix><green>Warped to <white><warp></white>."
+  menu:
+    title: "<dark_gray>Warps"
+    icon-name: "<aqua><bold><warp>"
+    icon-lore:
+      - "<gray><world> <dark_gray>·</dark_gray> <white><x>, <y>, <z>"
+      - ""
+      - "<yellow>Click <gray>to teleport"
+    admin-lore:
+      - "<red>Shift-click <gray>to delete"
+
+kits:
+  not-ready: "<prefix><red>Kits aren't ready yet. Try again in a moment."
+  usage-create: "<prefix><gray>Usage: <white>/kit create <name> [cooldown seconds] [permission]"
+  usage-delete: "<prefix><gray>Usage: <white>/kit delete <name>"
+  created: "<prefix><green>Kit <white><kit></white> saved from your inventory. Cooldown: <white><cooldown></white>. Who can claim: <white><permission></white>."
+  deleted: "<prefix><green>Kit <white><kit></white> deleted."
+  not-found: "<prefix><red>There's no kit called <white><kit></white>."
+  locked: "<prefix><red>You don't have access to the <white><kit></white> kit."
+  cooldown: "<prefix><red>You can claim <white><kit></white> again in <white><time></white>."
+  claimed: "<prefix><green>You claimed the <white><kit></white> kit."
+  claimed-dropped: "<prefix><green>You claimed the <white><kit></white> kit. <yellow>Your inventory was full, so some items were dropped at your feet."
+  everyone: "everyone"
+  no-cooldown: "none"
+  menu:
+    title: "<dark_gray>Kits"
+    admin-title: "<dark_gray>Kits <red>(admin)"
+    icon-name: "<gold><bold><kit>"
+    icon-lore:
+      - "<gray>Cooldown: <white><cooldown>"
+      - ""
+      - "<yellow>Click <gray>to claim"
+      - "<yellow>Right-click <gray>to preview"
+    status-ready: "<green>▶ Ready to claim"
+    status-cooldown: "<red>⌛ Ready in <time>"
+    status-locked: "<red>🔒 Locked"
+    admin-lore:
+      - "<dark_gray>Permission: <permission>"
+      - "<red>Shift-click <gray>to delete"
+    preview-title: "<dark_gray>Kit: <kit>"
+    claim-button: "<green><bold>Claim this kit"
+    help-name: "<yellow><bold>How to make a kit"
+    help-lore:
+      - "<gray>1. Put the items (and armor) on"
+      - "<gray>   yourself"
+      - "<gray>2. Run <white>/kit create <name> [cooldown] [permission]"
+      - ""
+      - "<gray>Example: <white>/kit create starter 3600"
+
+namecolor:
+  menu:
+    title: "<dark_gray>Name Color"
+    icon-name: "■ Color code: <code>"
+    preview: "<gray>Preview: "
+    click: "<yellow>Click to apply"
+    selected: "<green>✔ Currently selected"
+
+ranks:
+  too-high: "<prefix><red>You can only change ranks below your own."
+  disabled: "<prefix><red>Ranks are turned off (ranks.enabled in config.yml)."
+  self: "<prefix><red>You can't change your own rank."
+  unknown-rank: "<prefix><red>That rank isn't in ranks.hierarchy in config.yml."
+  player-unknown: "<prefix><red>No player called <white><player></white> has played here."
+  usage: "<prefix><gray>Usage: <white>/ranks set <player> <rank>"
+  busy: "<prefix><yellow><white><player></white>'s rank is still being saved. Try again in a moment."
+  changed: "<prefix><green>Set <white><player></white>'s rank to <rank><green>."
+  your-rank: "<prefix><green>Your rank is now <rank><green>."
+  missing-group: "<prefix><red>LuckPerms has no group called <white><group></white>, so nothing was changed. Create it with <white>/lp creategroup <group></white>."
+  failed: "<prefix><red>LuckPerms couldn't save <white><player></white>'s rank, so nothing was changed. <dark_gray>(<error>)"
+  panel-only: "<prefix><gray>LuckPerms isn't installed, so the rank is only stored in AdminGUIPanel."
+  menu:
+    players-title: "<dark_gray>Select a player"
+    ranks-title: "<dark_gray>Set rank <gray>» <white><player>"
+    player-name: "<white><bold><player>"
+    current: "<gray>Current: "
+    click-edit: "<yellow>Click to change rank"
+    cannot-edit: "<red>Ranked too high for you to edit"
+    rank-lore:
+      - "<gray>Group: <white><rank>"
+      - "<dark_gray>#<position> in the hierarchy"
+    current-rank: "<green>✔ Current rank"
+    click-set: "<yellow>Click to set"
+    too-high: "<red>Above your own rank"
+    own-rank: "<red>You can't change your own rank"
+    saving: "<yellow>Saving..."
+
+prompt:
+  cancel-hint: "<dark_gray>(type <gray>cancel</gray> to stop)"
+  cancelled: "<prefix><gray>Cancelled."
+  timed-out: "<prefix><gray>You didn't type anything in time, so that was cancelled."
+
+teams:
+  disabled: "<prefix><red>Teams are turned off on this server."
+  roles:
+    owner: "<gold>Owner"
+    admin: "<red>Admin"
+    mod: "<aqua>Mod"
+    member: "<green>Member"
+    recruit: "<gray>Recruit"
+  chat-modes:
+    public: "<white>public chat"
+    team: "<green>team chat"
+    ally: "<light_purple>ally chat"
+  rankings:
+    level: "Level"
+    kills: "Kills"
+    bank: "Bank"
+    members: "Members"
+
+  # Chat. <tag> is the colored team tag, <role> the sender's role.
+  chat-format: "<dark_green>[Team]</dark_green> <role> <white><player></white><dark_gray>:</dark_gray> <green><message>"
+  ally-chat-format: "<light_purple>[Ally]</light_purple> <tag> <white><player></white><dark_gray>:</dark_gray> <light_purple><message>"
+  spy-prefix: "<dark_gray>[Spy] "
+  chat-mode: "<prefix><gray>You're now talking in <mode><gray>."
+
+  # Errors
+  not-in-team: "<prefix><red>You're not in a team. Use <white>/team</white> to make or join one."
+  already-in-team: "<prefix><red>You're already in a team."
+  no-team-permission: "<prefix><red>Your team role isn't allowed to do that."
+  owner-only: "<prefix><red>Only the team owner can do that."
+  invalid-name: "<prefix><red>Team names need <white><min>-<max></white> letters, numbers or _."
+  name-blocked: "<prefix><red>That team name isn't allowed."
+  name-taken: "<prefix><red>A team called <white><name></white> already exists."
+  invalid-tag: "<prefix><red>Tags are 1-<max> letters or numbers."
+  tag-taken: "<prefix><red>Another team already uses the tag <white><tag></white>."
+  invalid-color: "<prefix><red>Use a color name like <white>gold</white> or <white>dark_aqua</white>, or a hex code like <white>#ff8800</white>."
+  hex-color-locked: "<prefix><red>You don't have permission for hex colors. Pick a named color."
+  description-too-long: "<prefix><red>Descriptions can be at most <white><max></white> characters."
+  team-not-found: "<prefix><red>There's no team called <white><team></white>."
+  not-a-member: "<prefix><red><white><player></white> isn't in your team."
+  cannot-manage: "<prefix><red>You can't do that to <white><player></white>. They're ranked too high, or your role isn't allowed."
+  cannot-promote: "<prefix><red><white><player></white> can't be promoted any higher by you."
+  cannot-demote: "<prefix><red><white><player></white> can't be demoted any lower."
+  cannot-edit-role: "<prefix><red>You can only change permissions for roles below yours."
+  target-in-team: "<prefix><red><white><player></white> is already in a team."
+  team-full: "<prefix><red>The team is full (<white><max></white> members). Buy the members upgrade for more room."
+  team-closed: "<prefix><red><white><team></white> is invite-only."
+  no-invite: "<prefix><red>You don't have an invite from that team."
+  which-invite: "<prefix><yellow>You have more than one invite. Use <white>/team accept <team></white>."
+  owner-cannot-leave: "<prefix><red>Owners can't leave. Transfer the team first (<white>/team transfer <player></white>) or disband it."
+  owner-disband-instead: "<prefix><red>You're the only member. Use <white>/team disband</white> instead."
+  not-yourself: "<prefix><red>That's your own team."
+  too-many-allies: "<prefix><red>A team can have at most <white><max></white> allies."
+  already-allied: "<prefix><yellow>You're already allied with <white><team></white>."
+  already-enemies: "<prefix><yellow>You're already enemies with <white><team></white>."
+  already-neutral: "<prefix><yellow>You're already neutral with <white><team></white>."
+  no-home: "<prefix><red>Your team hasn't set a home yet."
+  home-world-disabled: "<prefix><red>Team homes can't be set in this world."
+  home-in-combat: "<prefix><red>You can't go home while in combat (<white><time>s</white> left)."
+  no-economy: "<prefix><red>This needs Vault and an economy plugin, which this server doesn't have."
+  cannot-afford: "<prefix><red>You need <white><cost></white> for that."
+  invalid-amount: "<prefix><red>That's not a valid amount. Try <white>500</white>, <white>2.5k</white>, <white>100m</white> or <white>1b</white>."
+  bank-too-low: "<prefix><red>The team bank only has <white><balance></white>."
+  payment-failed: "<prefix><red>The payment didn't go through. Nothing was taken from the bank."
+  upgrade-maxed: "<prefix><yellow>That upgrade is already maxed out."
+  upgrade-needs-level: "<prefix><red>Your team needs to be level <white><level></white> for that."
+  disband-confirm: "<prefix><red>This deletes your team for good. Type <white>/team disband confirm</white> to do it."
+  no-teams: "<prefix><gray>No teams yet. Be the first with <white>/team create <name></white>!"
+
+  # Things happening
+  created: "<prefix><green>Team <white><team></white> created with tag <white>[<tag>]</white>! Invite people with <white>/team invite <player></white>."
+  created-broadcast: "<prefix><gray><white><player></white> founded the team <white><team></white>."
+  disbanded: "<prefix><red>Team <white><team></white> was disbanded."
+  disbanded-by-admin: "<prefix><red>Team <white><team></white> was disbanded by staff."
+  admin-disbanded: "<prefix><green>Disbanded <white><team></white>."
+  admin-xp-added: "<prefix><green>Gave <white><team></white> <white><amount></white> XP."
+  chest-returned: "<prefix><yellow>The items in <white><team></white>'s chest were given to you."
+  invited: "<prefix><green><white><inviter></white> invited <white><player></white> to the team."
+  invite-received: "<prefix><green><white><inviter></white> invited you to <white><team></white>! <click:run_command:'/team accept <team>'><hover:show_text:'Join <team>'><green><bold>[ACCEPT]</bold></green></hover></click> <click:run_command:'/team deny <team>'><hover:show_text:'Decline'><red><bold>[DENY]</bold></red></hover></click>"
+  invite-denied: "<prefix><gray>You declined the invite from <white><team></white>."
+  invite-denied-team: "<prefix><gray><white><player></white> declined the team invite."
+  joined: "<prefix><green><white><player></white> joined <white><team></white>!"
+  left: "<prefix><gray>You left <white><team></white>."
+  member-left: "<prefix><gray><white><player></white> left the team."
+  kicked: "<prefix><red><white><player></white> was kicked by <white><kicker></white>."
+  you-were-kicked: "<prefix><red>You were kicked from <white><team></white>."
+  promoted: "<prefix><green><white><player></white> was promoted to <role><green>."
+  demoted: "<prefix><yellow><white><player></white> was demoted to <role><yellow>."
+  transferred: "<prefix><gold><white><player></white> is now the team owner."
+  renamed: "<prefix><green>The team is now called <white><team></white>."
+  tag-changed: "<prefix><green>New team tag: <tag>"
+  color-changed: "<prefix><green>New team color: <tag>"
+  description-set: "<prefix><green>Team description updated."
+  friendly-fire-on: "<prefix><red>Friendly fire is now <bold>ON</bold>. Team members can hurt each other."
+  friendly-fire-off: "<prefix><green>Friendly fire is now <bold>OFF</bold>."
+  now-open: "<prefix><green>The team is now open: anyone can join with <white>/team join</white>."
+  now-closed: "<prefix><yellow>The team is now invite-only."
+  home-set: "<prefix><green><white><player></white> set the team home."
+  home-warmup: "<prefix><yellow>Teleporting to team home in <white><time>s</white>. Don't move!"
+  home-teleported: "<prefix><green>Welcome to your team home."
+  home-cancelled-move: "<prefix><red>Teleport cancelled because you moved."
+  home-cancelled-damage: "<prefix><red>Teleport cancelled because you took damage."
+  ally-requested: "<prefix><yellow>Sent an alliance request to <white><team></white>."
+  ally-request-received: "<prefix><yellow><white><team></white> wants to be allies! <click:run_command:'/team ally <team>'><hover:show_text:'Accept the alliance'><green><bold>[ACCEPT]</bold></green></hover></click>"
+  now-allied: "<prefix><green>You're now allied with <white><team></white>!"
+  ally-ended: "<prefix><yellow>The alliance with <white><team></white> has ended."
+  now-enemies: "<prefix><red>You declared <white><team></white> an enemy. Kills against them give extra XP."
+  declared-enemy: "<prefix><red><white><team></white> declared your team an enemy!"
+  now-neutral: "<prefix><gray>You're now neutral with <white><team></white>."
+  deposited: "<prefix><green><white><player></white> deposited <white><amount></white>. Bank: <white><balance></white>"
+  withdrew: "<prefix><yellow><white><player></white> withdrew <white><amount></white>. Bank: <white><balance></white>"
+  upgrade-bought: "<prefix><green><white><player></white> bought <upgrade> <green>level <white><level></white>!"
+  level-up: "<prefix><gold><bold>LEVEL UP!</bold></gold> <yellow>Your team reached level <white><level></white>!"
+
+  chest-title: "<dark_gray>Team chest: <team>"
+
+  top-header: "<prefix><gold><bold>Top teams"
+  top-line: "<gray>#<place> <tag> <white><team></white> <dark_gray>- <gray>level <white><level></white>, <white><members></white> members"
+  info:
+    - "<dark_gray><st>                                    </st>"
+    - "<tag> <white><bold><team></bold>"
+    - "<gray><description>"
+    - "<gray>Level: <white><level></white>   Owner: <white><owner>"
+    - "<gray>Members (<white><members></white>/<white><max></white>): <member-list>"
+    - "<gray>Kills: <white><kills></white>   Deaths: <white><deaths>"
+    - "<dark_gray><st>                                    </st>"
+  help:
+    - "<gold><bold>Teams</bold> <dark_gray>- <gray>/team opens the menu"
+    - "<white>/team create <name> [tag]</white> <dark_gray>- <gray>start a team"
+    - "<white>/team invite <player></white> <dark_gray>/ <white>accept</white> <dark_gray>/ <white>deny</white> <dark_gray>/ <white>join <team>"
+    - "<white>/team leave</white> <dark_gray>/ <white>kick</white> <dark_gray>/ <white>promote</white> <dark_gray>/ <white>demote</white> <dark_gray>/ <white>transfer <player>"
+    - "<white>/team home</white> <dark_gray>/ <white>sethome</white> <dark_gray>/ <white>chest</white> <dark_gray>/ <white>bank deposit|withdraw <amount>"
+    - "<white>/team ally|enemy|neutral <team></white> <dark_gray>- <gray>relations"
+    - "<white>/team rename</white> <dark_gray>/ <white>tag</white> <dark_gray>/ <white>color</white> <dark_gray>/ <white>desc</white> <dark_gray>/ <white>ff</white> <dark_gray>/ <white>open"
+    - "<white>/team info [team]</white> <dark_gray>/ <white>top</white> <dark_gray>- <gray>look at teams"
+    - "<white>/tc [message]</white> <dark_gray>/ <white>/ac [message]</white> <dark_gray>- <gray>team / ally chat (or start a message with !)"
+  usage:
+    create: "<prefix><gray>Usage: <white>/team create <name> [tag]"
+    invite: "<prefix><gray>Usage: <white>/team invite <player>"
+    deny: "<prefix><gray>Usage: <white>/team deny <team>"
+    join: "<prefix><gray>Usage: <white>/team join <team>"
+    kick: "<prefix><gray>Usage: <white>/team kick <player>"
+    promote: "<prefix><gray>Usage: <white>/team promote <player>"
+    demote: "<prefix><gray>Usage: <white>/team demote <player>"
+    transfer: "<prefix><gray>Usage: <white>/team transfer <player>"
+    rename: "<prefix><gray>Usage: <white>/team rename <name>"
+    tag: "<prefix><gray>Usage: <white>/team tag <tag>"
+    color: "<prefix><gray>Usage: <white>/team color <color></white> (e.g. gold, aqua, #ff8800)"
+    ally: "<prefix><gray>Usage: <white>/team ally <team>"
+    enemy: "<prefix><gray>Usage: <white>/team enemy <team>"
+    neutral: "<prefix><gray>Usage: <white>/team neutral <team>"
+    deposit: "<prefix><gray>Usage: <white>/team deposit <amount>"
+    withdraw: "<prefix><gray>Usage: <white>/team withdraw <amount>"
+    admin: "<prefix><gray>Usage: <white>/team admin disband <team></white> or <white>/team admin addxp <team> <amount>"
+
+  prompt:
+    name: "<prefix><yellow>Type a name for your team in chat (<white><min>-<max></white> letters, numbers or _)."
+    tag: "<prefix><yellow>Now type a short tag (up to <white><max></white> letters), or <white>-</white> to make one from the name."
+    tag-change: "<prefix><yellow>Type the new tag (up to <white><max></white> letters)."
+    rename: "<prefix><yellow>Type the new team name (<white><min>-<max></white> letters, numbers or _)."
+    description: "<prefix><yellow>Type the team description."
+    invite: "<prefix><yellow>Type the name of the player to invite."
+    ally: "<prefix><yellow>Type the name of the team you want to ally with."
+    enemy: "<prefix><yellow>Type the name of the team to declare an enemy."
+    amount: "<prefix><yellow>Type an amount, like <white>500</white>, <white>2.5k</white> or <white>1m</white>."
+    hex: "<prefix><yellow>Type a hex color, like <white>#ff8800</white>."
+
+  permissions:
+    invite:
+      name: "<white>Invite"
+      lore: ["<gray>Invite players"]
+    kick:
+      name: "<white>Kick"
+      lore: ["<gray>Kick lower-ranked members"]
+    promote:
+      name: "<white>Promote"
+      lore: ["<gray>Promote and demote lower ranks"]
+    set-home:
+      name: "<white>Set home"
+      lore: ["<gray>Move the team home"]
+    use-home:
+      name: "<white>Use home"
+      lore: ["<gray>Teleport to the team home"]
+    chest:
+      name: "<white>Chest"
+      lore: ["<gray>Open the team chest"]
+    deposit:
+      name: "<white>Deposit"
+      lore: ["<gray>Put money in the bank"]
+    withdraw:
+      name: "<white>Withdraw"
+      lore: ["<gray>Take money from the bank"]
+    upgrade:
+      name: "<white>Upgrade"
+      lore: ["<gray>Buy upgrades with bank money"]
+    relations:
+      name: "<white>Relations"
+      lore: ["<gray>Ally, enemy and neutral"]
+    settings:
+      name: "<white>Settings"
+      lore: ["<gray>Name, tag, color, friendly fire,", "<gray>open/closed and permissions"]
+
+  upgrades:
+    members:
+      name: "<aqua><bold>More members"
+      lore: ["<gray>+<white><per-level></white> member slots per level"]
+    chest:
+      name: "<gold><bold>Bigger chest"
+      lore: ["<gray>+<white><per-level></white> chest row per level"]
+    xp-boost:
+      name: "<green><bold>XP boost"
+      lore: ["<gray>+<white><per-level>%</white> team XP per level"]
+
+  menu:
+    no-team-title: "<dark_gray>Teams"
+    hub-title: "<dark_gray>Team: <team>"
+    free: "free"
+    create-name: "<green><bold>Create a team"
+    create-lore:
+      - "<gray>Start your own team."
+      - "<gray>Cost: <white><cost>"
+      - ""
+      - "<yellow>Click to start"
+    invites-name: "<yellow><bold>Invites <gray>(<count>)"
+    invites-lore:
+      - "<gray>Teams that invited you."
+    invites-title: "<dark_gray>Team invites"
+    invite-actions:
+      - ""
+      - "<green>Click <gray>to join"
+      - "<red>Right-click <gray>to decline"
+    browse-name: "<aqua><bold>Browse teams"
+    browse-lore:
+      - "<gray>See every team. Open teams"
+      - "<gray>can be joined right away."
+    browse-title: "<dark_gray>All teams"
+    click-join: "<green>Click to join"
+    top-name: "<gold><bold>Top teams"
+    open: "<green>Open"
+    invite-only: "<yellow>Invite-only"
+    state-on: "<green>ON"
+    state-off: "<red>OFF"
+    online: "<green>Online"
+    offline: "<gray>Offline"
+    not-set: "<gray>not set"
+    selected: "<green>✔ Selected"
+    click-select: "<yellow>Click to select"
+    click-toggle: "<yellow>Click to toggle"
+    click-buy: "<yellow>Click to buy"
+    team-icon-name: "<tag> <white><bold><team>"
+    team-icon-lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Level: <white><level>"
+      - "<gray>Members: <white><members>/<max></white> <dark_gray>(<online> online)"
+      - "<gray>Owner: <white><owner>"
+      - "<gray>Status: <status>"
+    info-lore:
+      - "<gray><description>"
+      - ""
+      - "<gray>Level <white><level></white> <dark_gray>(<xp>/<next> XP)"
+      - "<bar>"
+      - "<gray>Members: <white><members>/<max>"
+      - "<gray>Kills: <white><kills></white>  Deaths: <white><deaths>"
+      - "<gray>Bank: <white><bank>"
+      - "<gray>Your role: <role>"
+      - "<dark_gray>Founded <created>"
+    buttons:
+      members:
+        name: "<aqua><bold>Members"
+        lore: ["<gray><count> members", "", "<yellow>Click to manage"]
+      home:
+        name: "<green><bold>Team home"
+        lore: ["<gray><home>", "", "<yellow>Click <gray>to teleport", "<yellow>Right-click <gray>to set it here"]
+      chest:
+        name: "<gold><bold>Team chest"
+        lore: ["<gray>Shared storage (<white><rows></white> rows)", "", "<yellow>Click to open"]
+      bank:
+        name: "<yellow><bold>Team bank"
+        lore: ["<gray>Balance: <white><bank>", "", "<yellow>Click to open"]
+      upgrades:
+        name: "<green><bold>Upgrades"
+        lore: ["<gray>Spend bank money on perks.", "", "<yellow>Click to open"]
+      relations:
+        name: "<white><bold>Allies & enemies"
+        lore: ["<gray>Allies: <green><allies></green>  Enemies: <red><enemies>", "", "<yellow>Click to open"]
+      top:
+        name: "<gold><bold>Leaderboard"
+        lore: ["<gray>The best teams on the server.", "", "<yellow>Click to open"]
+      invite:
+        name: "<aqua><bold>Invite a player"
+        lore: ["<gray>Type their name in chat.", "", "<yellow>Click to invite"]
+      chat:
+        name: "<white><bold>Chat mode"
+        lore: ["<gray>Now: <mode>", "", "<yellow>Click to switch", "<dark_gray>Tip: start a message with ! for team chat"]
+      settings:
+        name: "<gray><bold>Settings"
+        lore: ["<gray>Name, tag, color, permissions", "", "<yellow>Click to open"]
+      disband:
+        name: "<dark_red><bold>Disband team"
+        lore: ["<gray>Deletes the team for good.", "<gray>The bank goes to you."]
+      leave:
+        name: "<red><bold>Leave team"
+        lore: ["<gray>You can rejoin if invited."]
+      promote:
+        name: "<green><bold>Promote"
+        lore: ["<gray>Move up one role"]
+      demote:
+        name: "<gold><bold>Demote"
+        lore: ["<gray>Move down one role"]
+      kick:
+        name: "<red><bold>Kick"
+        lore: ["<gray>Remove from the team"]
+      transfer:
+        name: "<light_purple><bold>Make owner"
+        lore: ["<gray>Give them the team.", "<gray>You become an admin."]
+      rename:
+        name: "<white><bold>Rename"
+        lore: ["<gray>Now: <white><team>", "", "<yellow>Click to change"]
+      tag:
+        name: "<white><bold>Tag"
+        lore: ["<gray>Now: <tag>", "", "<yellow>Click to change"]
+      color:
+        name: "<white><bold>Color"
+        lore: ["<gray>Pick the tag color", "", "<yellow>Click to open"]
+      description:
+        name: "<white><bold>Description"
+        lore: ["<gray><description>", "", "<yellow>Click to change"]
+      friendly-fire:
+        name: "<white><bold>Friendly fire"
+        lore: ["<gray>Now: <state>", "", "<yellow>Click to toggle"]
+      open:
+        name: "<white><bold>Who can join"
+        lore: ["<gray>Now: <state>", "", "<yellow>Click to toggle"]
+      permissions:
+        name: "<white><bold>Role permissions"
+        lore: ["<gray>Choose what each role can do", "", "<yellow>Click to open"]
+      hex-color:
+        name: "<light_purple><bold>Custom hex color"
+        lore: ["<gray>Type any color like #ff8800"]
+      deposit-custom:
+        name: "<green><bold>Deposit amount..."
+        lore: ["<gray>Type any amount in chat"]
+      withdraw-custom:
+        name: "<gold><bold>Withdraw amount..."
+        lore: ["<gray>Type any amount in chat"]
+      ally-request:
+        name: "<green><bold>Request alliance"
+        lore: ["<gray>Type a team name in chat"]
+      enemy-declare:
+        name: "<red><bold>Declare enemy"
+        lore: ["<gray>Type a team name in chat"]
+    members-title: "<dark_gray>Team members"
+    member-name: "<white><bold><player></bold> <dark_gray>(<role><dark_gray>)"
+    member-lore:
+      - "<gray>Role: <role>"
+      - "<gray><status>"
+      - ""
+      - "<yellow>Click to manage"
+    member-title: "<dark_gray>Manage <player>"
+    kick-confirm: "<red>Kick <player>?"
+    transfer-confirm: "<light_purple>Make <player> the owner?"
+    disband-confirm: "<dark_red>Disband <team>?"
+    leave-confirm: "<red>Leave <team>?"
+    settings-title: "<dark_gray>Team settings"
+    color-title: "<dark_gray>Team color"
+    permissions-title: "<dark_gray>Role permissions"
+    permission-on: "<green>✔ <role> <green>can: <white><permission>"
+    permission-off: "<red>✘ <role> <red>can't: <white><permission>"
+    bank-title: "<dark_gray>Team bank"
+    bank-balance: "<yellow><bold>Bank: <white><bank>"
+    bank-lore:
+      - "<gray>Your money: <white><balance>"
+      - ""
+      - "<gray>Top row deposits, bottom row withdraws."
+    no-economy: "<red>Needs Vault + an economy plugin"
+    deposit-amount: "<green>Deposit <white><amount>"
+    withdraw-amount: "<gold>Withdraw <white><amount>"
+    upgrades-title: "<dark_gray>Team upgrades"
+    upgrade-lore:
+      - ""
+      - "<gray>Level: <white><level>/<max>"
+      - "<gray>Next costs: <white><cost>"
+      - "<gray>Needs team level: <white><team-level>"
+    upgrade-maxed: "<green>✔ Maxed out"
+    relations-title: "<dark_gray>Allies & enemies"
+    relation-ally:
+      - "<green>Ally"
+      - ""
+      - "<red>Shift-click <gray>to end the alliance"
+    relation-enemy:
+      - "<red>Enemy"
+      - ""
+      - "<gray>Shift-click <gray>to make peace"
+    relation-request:
+      - "<yellow>Wants to be your ally"
+      - ""
+      - "<green>Click <gray>to accept"
+    top-title: "<dark_gray>Top teams: <ranking>"
+    top-entry: "<gold>#<place> <tag> <white><bold><team>"
+    top-lore:
+      - "<gray>Level: <white><level>"
+      - "<gray>Kills: <white><kills>"
+      - "<gray>Bank: <white><bank>"
+      - "<gray>Members: <white><members>"
+    sort-by: "<yellow>Sorted by: <white><ranking>"
+    click-sort: "<gray>Click to sort by <white><next>"
+
+economy:
+  unavailable: "<prefix><red>There's no economy on this server (the built-in one is turned off and no economy plugin is installed)."
+  balance: "<prefix><gray>Balance: <gold><balance>"
+  balance-other: "<prefix><white><player></white><gray>'s balance: <gold><balance>"
+  usage-balance: "<prefix><gray>Usage: <white>/balance <player>"
+  usage-pay: "<prefix><gray>Usage: <white>/pay <player> <amount></white> <dark_gray>(e.g. 500, 2.5k, 100m, 1b)"
+  usage-eco: "<prefix><gray>Usage: <white>/eco give|take|set <player> <amount>"
+  unknown-player: "<prefix><red><white><player></white> has never played here."
+  invalid-amount: "<prefix><red>That's not a valid amount. Try <white>500</white>, <white>2.5k</white>, <white>100m</white> or <white>1b</white>."
+  pay-self: "<prefix><red>You can't pay yourself."
+  pay-minimum: "<prefix><red>The smallest payment is <white><amount></white>."
+  not-enough: "<prefix><red>You don't have enough money. Balance: <white><balance>"
+  pay-failed: "<prefix><red>The payment couldn't be delivered, so it was refunded."
+  paid: "<prefix><green>You sent <gold><amount></gold> to <white><player></white>."
+  received: "<prefix><green><white><player></white> sent you <gold><amount></gold>!"
+  baltop-unavailable: "<prefix><red>/baltop only works with the built-in economy. Use your economy plugin's command."
+  baltop-header: "<prefix><gold><bold>Richest players</bold> <dark_gray>(page <page>/<pages>)"
+  baltop-line: "<gray>#<place> <white><player></white> <dark_gray>- <gold><balance>"
+  admin-done: "<prefix><green><white><player></white> now has <gold><balance></gold>."
+
+shop:
+  sell-menu-title: "<dark_gray>Put items in to sell them"
+  category-lore:
+    - "<gray><count> items"
+    - ""
+    - "<yellow>Click to browse"
+  sell-button-name: "<green><bold>Sell items"
+  sell-button-lore:
+    - "<gray>Opens a chest. Put in what you want"
+    - "<gray>to sell and close it to get paid."
+    - "<gray>Anything that can't be sold comes back."
+  balance-name: "<gold>Balance: <white><balance>"
+  item-name: "<white><bold><item></bold> <gray>x<amount>"
+  buy-line: "<gray>Buy: <green><price>"
+  no-buy-line: "<gray>Buy: <dark_gray>not for sale"
+  sell-line: "<gray>Sell: <gold><price>"
+  no-sell-line: "<gray>Sell: <dark_gray>can't be sold"
+  item-help:
+    - ""
+    - "<yellow>Left-click <gray>buy  <yellow>Shift-left <gray>buy a stack"
+    - "<yellow>Right-click <gray>sell  <yellow>Shift-right <gray>sell all"
+  # Shown on shop items instead of item-help: plain clicks open the amount picker.
+  item-help-amount:
+    - ""
+    - "<yellow>Left-click <gray>choose how many to buy"
+    - "<yellow>Right-click <gray>choose how many to sell"
+    - "<yellow>Shift-left <gray>buy a stack  <yellow>Shift-right <gray>sell all"
+    - "<dark_gray>/sell hand, /sell all and /sell also sell what's inside shulker boxes"
+  # The amount picker. <item> item name, <count> how many, <price> total price, <have> how many you carry.
+  amount:
+    buy-title: "<dark_gray>Buy <item>"
+    sell-title: "<dark_gray>Sell <item>"
+    preview-name: "<white><bold><item></bold> <gray>x<count>"
+    preview-buy-lore:
+      - "<gray>Total: <green><price>"
+      - "<gray>Your balance: <gold><balance>"
+    preview-sell-lore:
+      - "<gray>Total: <gold><price>"
+      - "<gray>You have: <white><have>"
+    add: "<green><bold>+<step>"
+    remove: "<red><bold>-<step>"
+    reset-name: "<yellow><bold>Reset"
+    reset-lore:
+      - "<gray>Back to the smallest amount"
+    max-name: "<aqua><bold>Max"
+    max-buy-lore:
+      - "<gray>As many as you can afford"
+      - "<gray>and fit in your inventory"
+    max-sell-lore:
+      - "<gray>Everything you're carrying"
+    confirm-buy: "<green><bold>Buy <count>x <item>"
+    confirm-buy-lore:
+      - "<gray>for <green><price>"
+    confirm-sell: "<gold><bold>Sell <count>x <item>"
+    confirm-sell-lore:
+      - "<gray>for <gold><price>"
+    switch-to-sell: "<gold>Switch to selling"
+    switch-to-buy: "<green>Switch to buying"
+    back: "<gray>Back"
+  bought: "<prefix><green>Bought <white><amount>x <item></white> for <gold><price></gold>."
+  sold: "<prefix><green>Sold <white><amount></white> items for <gold><price></gold>."
+  cannot-afford: "<prefix><red>That costs <white><price></white>. You have <white><balance></white>."
+  inventory-full: "<prefix><red>Your inventory is full."
+  not-buyable: "<prefix><red>That item isn't for sale."
+  not-sellable: "<prefix><red>That item can't be sold here."
+  nothing-to-sell: "<prefix><red>You don't have anything to sell."
+  payment-failed: "<prefix><red>The payment failed. Tell staff, and keep a screenshot."
+  returned-unsellable: "<prefix><yellow><white><amount></white> items couldn't be sold and were given back."
+  unknown-category: "<prefix><red>There's no shop category called <white><category></white>."
+  worth: "<prefix><white><item></white><gray> sells for <gold><each></gold> each (<white><amount></white> = <gold><total></gold>)."
+  worth-none: "<prefix><gray>That item can't be sold."
+  bought-special: "<prefix><green>You bought <item> <green>for <gold><price></gold>."
+  special-help: "<yellow>Click to buy"
+  special-unavailable: "<red>Not available right now"
+  unavailable: "<prefix><red>That isn't available right now (<white><plugin></white> isn't installed)."
+  purchase-failed: "<prefix><red>That purchase couldn't be completed, so you were refunded. Please tell staff."
+
+rewards:
+  line-money: "<gray>• <gold><amount>"
+  line-item: "<gray>• <white><amount>x <item>"
+  line-team-xp: "<gray>• <aqua><amount> team XP"
+  line-bonus: "<gray>• <light_purple>Bonus reward"
+
+daily:
+  none-configured: "<prefix><red>No daily rewards are set up."
+  already-claimed: "<prefix><yellow>You already claimed today's reward. Next one in <white><time></white>."
+  claimed: "<prefix><green>You claimed day <white><day></white>'s reward! Streak: <gold><streak> day(s)</gold>."
+  streak-lost: "<prefix><gray>You missed a day, so your streak started over."
+  reminder: "<prefix><green>Your daily reward is waiting (streak: <gold><streak></gold>). <click:run_command:'/daily'><hover:show_text:'Open daily rewards'><yellow><bold>[CLAIM]</bold></yellow></hover></click>"
+  menu:
+    day-claimed: "<green>✔ Day <day>"
+    day-today: "<gold><bold>Day <day> - today!"
+    day-locked: "<gray>Day <day>"
+    click-claim: "<yellow>Click to claim"
+    info-name: "<yellow><bold>Your streak"
+    info-lore:
+      - "<gray>Streak: <gold><streak> day(s)"
+      - "<gray>Rewards claimed: <white><total>"
+      - "<gray>Today: <status>"
+      - "<gray>Next reward in <white><time>"
+      - ""
+      - "<dark_gray>Miss a day and the streak starts over."
+    status-claimed: "<green>claimed"
+    status-ready: "<gold>ready!"
+
+quests:
+  completed: "<prefix><green>Quest complete: <white><quest></white>! <click:run_command:'/quests'><hover:show_text:'Open quests'><yellow><bold>[CLAIM]</bold></yellow></hover></click>"
+  claimed: "<prefix><green>You claimed the reward for <white><quest></white>."
+  already-claimed: "<prefix><yellow>You already claimed that one."
+  not-done: "<prefix><red>That quest isn't finished yet."
+  reset: "<prefix><green>Gave <white><player></white> new quests."
+  menu:
+    daily-header: "<yellow><bold>Daily quests"
+    weekly-header: "<light_purple><bold>Weekly quests"
+    resets-in: "<gray>New quests in <white><time>"
+    name: "<white><bold><quest>"
+    name-done: "<green><bold><quest> ✔"
+    name-claimed: "<dark_green><quest> (claimed)"
+    description: "<gray><description>"
+    progress: "<gray>Progress: <white><have></white>/<white><need>"
+    rewards: "<gray>Rewards:"
+    status-progress: "<dark_gray>In progress"
+    status-claim: "<yellow>Click to claim!"
+    status-claimed: "<green>Reward claimed"
+
+auction:
+  disabled: "<prefix><red>The auction house is turned off."
+  help: "<prefix><gray>Auction house: <white>/ah</white>, <white>/ah sell <price></white>, <white>/ah search <text></white>, <white>/ah listings</white>, <white>/ah collect"
+  usage-sell: "<prefix><gray>Hold the item and type <white>/ah sell <price></white> <dark_gray>(e.g. 500, 2.5k)"
+  usage-search: "<prefix><gray>Usage: <white>/ah search <text>"
+  prompt-search: "<prefix><yellow>Type what you're looking for (e.g. <white>diamond</white> or <white>sword</white>)."
+  hold-item: "<prefix><red>Hold the item you want to sell in your main hand."
+  no-creative: "<prefix><red>You can't list items while in creative mode."
+  blacklisted: "<prefix><red>That item can't be sold in the auction house."
+  bad-price: "<prefix><red>Prices must be between <white><min></white> and <white><max></white>."
+  limit: "<prefix><red>You can only have <white><limit></white> listings at once. Cancel one with <white>/ah listings</white>."
+  cannot-afford-fee: "<prefix><red>Listing costs a <white><fee></white> fee, which you can't afford."
+  listed: "<prefix><green>Listed <white><amount>x <item></white> for <gold><price></gold>. Fee paid: <white><fee></white>."
+  announce: "<prefix><yellow><white><player></white> listed <white><amount>x <item></white> for <gold><price></gold>. <click:run_command:'/ah'><hover:show_text:'Open the auction house'><yellow>[VIEW]</yellow></hover></click>"
+  gone: "<prefix><red>That listing is no longer available."
+  own-listing: "<prefix><red>That's your own listing."
+  cannot-afford: "<prefix><red>That costs <white><price></white>. You have <white><balance></white>."
+  bought: "<prefix><green>You bought <white><amount>x <item></white> from <white><seller></white> for <gold><price></gold>."
+  sold: "<prefix><green><white><buyer></white> bought your <white><amount>x <item></white>! You got <gold><price></gold> <dark_gray>(tax <tax>)"
+  offline-sales: "<prefix><green>While you were away you sold <white><count></white> auction item(s) for <gold><money></gold>."
+  cancelled: "<prefix><yellow>Listing cancelled. The item is back with you."
+  removed: "<prefix><yellow>Removed the listing. It went back to <white><seller></white>'s collection bin."
+  removed-by-staff: "<prefix><yellow>Staff removed your <white><item></white> listing. It's in your collection bin (<white>/ah collect</white>)."
+  expired: "<prefix><yellow>Your <white><item></white> listing expired. Pick it up with <white>/ah collect</white>."
+  sent-to-bin: "<prefix><yellow>Your inventory was full, so the item went to your collection bin (<white>/ah collect</white>)."
+  inventory-full: "<prefix><red>Your inventory is full."
+  bin-reminder: "<prefix><yellow>You have <white><count></white> item(s) waiting in your auction collection bin. <click:run_command:'/ah collect'><hover:show_text:'Open the collection bin'><yellow><bold>[COLLECT]</bold></yellow></hover></click>"
+  sorts:
+    newest: "Newest"
+    price_low: "Cheapest"
+    price_high: "Most expensive"
+    ending_soon: "Ending soon"
+  categories:
+    all: "Everything"
+    blocks: "Blocks"
+    tools: "Tools"
+    combat: "Weapons"
+    armor: "Armor"
+    food: "Food"
+    potions: "Potions & books"
+    misc: "Other"
+  menu:
+    title: "<dark_gray>Auction House"
+    search-title: "<dark_gray>Auction House: <search>"
+    my-title: "<dark_gray>Your listings"
+    bin-title: "<dark_gray>Collection bin"
+    listing-lore:
+      - "<dark_gray><st>                    </st>"
+      - "<gray>Price: <gold><price>"
+      - "<gray>Seller: <white><seller>"
+      - "<gray>Ends in: <white><time>"
+      - ""
+    click-buy: "<yellow>Click to buy"
+    your-listing: "<aqua>Your listing (click to manage)"
+    admin-remove: "<red>Shift-right-click to remove (staff)"
+    confirm-lore:
+      - "<dark_gray><st>                    </st>"
+      - "<gray>Price: <gold><price>"
+      - "<gray>Your balance: <white><balance>"
+    my-lore:
+      - "<dark_gray><st>                    </st>"
+      - "<gray>Price: <gold><price>"
+      - "<gray>Ends in: <white><time>"
+      - ""
+      - "<red>Click to cancel"
+    click-collect: "<yellow>Click to take"
+    sort:
+      name: "<yellow>Sort: <white><sort>"
+      lore: ["<gray>Click for <white><next>"]
+    category:
+      name: "<yellow>Showing: <white><category>"
+      lore: ["<gray>Click for <white><next>"]
+    search:
+      name: "<yellow>Search: <white><search>"
+      lore: ["<gray>Click to search", "<gray>Right-click to clear"]
+    my-listings:
+      name: "<aqua><bold>Your listings"
+      lore: ["<gray><count>/<limit> used", "", "<yellow>Click to manage"]
+    bin:
+      name: "<light_purple><bold>Collection bin"
+      lore: ["<gray><count> item(s) waiting", "<gray>(expired, cancelled, or bought", "<gray>while your inventory was full)", "", "<yellow>Click to open"]
+    help:
+      name: "<white><bold>How it works"
+      lore:
+        - "<gray>Sell: hold an item and type"
+        - "<white>/ah sell <price>"
+        - ""
+        - "<gray>Listing fee: <white><fee>%</white> of the price"
+        - "<gray>Sales tax: <white><tax>%</white> of the price"
+        - "<gray>Your balance: <gold><balance>"
+    no-listings:
+      name: "<gray>You have nothing listed"
+      lore: ["<gray>Hold an item and type <white>/ah sell <price>"]
+    bin-empty:
+      name: "<gray>Your collection bin is empty"
+      lore: []
+    collect-all:
+      name: "<green><bold>Take everything"
+      lore: ["<gray>Takes as much as fits"]
+
+settings:
+  enabled: "<green>● Enabled"
+  disabled: "<red>● Disabled"
+  click-toggle: "<yellow>Click to toggle"
+  click-cycle: "<yellow>Left-click: next <gray>| <yellow>Right-click: back"
+  locked: "<red>🔒 You can't change this"
+  option: "<dark_gray>  <option>"
+  option-selected: "<green>▶ <white><option>"
+  menu:
+    title: "<dark_gray>Your Settings"
+  mobs:
+    name: "<red><bold>Mob Spawning Near Me"
+    lore:
+      - "<gray>When disabled, hostile mobs don't"
+      - "<gray>spawn naturally near you."
+      - "<dark_gray>Spawners still work."
+  weather:
+    name: "<aqua><bold>Personal Weather"
+    lore:
+      - "<gray>Only changes what <white>you</white> see."
+    options:
+      server: "Server weather"
+      clear: "Always clear"
+      rain: "Always raining"
+  time:
+    name: "<gold><bold>Personal Time"
+    lore:
+      - "<gray>Only changes what <white>you</white> see."
+    options:
+      server: "Server time"
+      day: "Morning"
+      noon: "Noon"
+      sunset: "Sunset"
+      night: "Night"
+  tpa:
+    name: "<light_purple><bold>Teleport Requests"
+    lore:
+      - "<gray>Let other players send you"
+      - "<gray>/tpa and /tpahere requests."
+  team-rtp:
+    name: "<green><bold>Team RTP"
+    lore:
+      - "<gray>Come along when a teammate"
+      - "<gray>starts a team random teleport."

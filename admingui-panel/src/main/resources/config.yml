@@ -1,0 +1,164 @@
+# Admin GUI Panel rank defaults. Existing keys in your own config.yml take precedence.
+ranks:
+  enabled: true
+  hierarchy:
+    - owner
+    - ceo
+    - co-owner
+    - developer
+    - manager
+    - admin
+    - moderator
+    - helper
+    - builder
+    - legendary
+    - champion
+    - hero
+    - mvp
+    - vip
+    - youtuber
+    - member
+    - default
+  display:
+    owner: "&4 &4&l[OWNER]"
+    ceo: "&6 &6&l[CEO]"
+    co-owner: "&c &c&l[CO-OWNER]"
+    developer: "&b &b&l[DEVELOPER]"
+    manager: "&d &d&l[MANAGER]"
+    admin: "&c &c&l[ADMIN]"
+    moderator: "&9 &9&l[MODERATOR]"
+    helper: "&a &a&l[HELPER]"
+    builder: "&e &e&l[BUILDER]"
+    legendary: "&6 &6&l[LEGENDARY]"
+    champion: "&5 &5&l[CHAMPION]"
+    hero: "&d &d&l[HERO]"
+    mvp: "&b &b&l[MVP]"
+    vip: "&e &e&l[VIP]"
+    youtuber: "&c &c&l[YOUTUBER]"
+    member: "&7 &7&l[MEMBER]"
+    default: "&8 &8&l[DEFAULT]"
+  # With LuckPerms installed, a rank change sets the player's LuckPerms group (other groups and permissions stay)
+  # and, if set-prefix is true, a LuckPerms prefix with the rank's display text above, for LPC to show in chat.
+  luckperms:
+    set-prefix: true
+    # Add a space after the prefix so the name doesn't touch it in chat.
+    prefix-trailing-space: true
+    # Prefix priority base; the rank's priority is this plus its place in the hierarchy (highest rank = highest).
+    # Keep it above any prefixes your groups have, so the rank's display text is the one that shows.
+    prefix-priority: 10000
+
+# Authentication safeguards (all default to enabled).
+auth:
+  enabled: true
+  only-when-offline-mode: false
+  freeze-until-auth: true
+  block-commands-until-auth: true
+  block-chat-until-auth: true
+  max-attempts: 4
+  lockout-seconds: 120
+  min-password-length: 7
+
+# Kits (/kit). Create kits in-game with /kit create <name> [cooldown seconds] [permission].
+kits:
+  # Hide kits a player has no permission for, instead of showing them as locked.
+  hide-locked: false
+
+# Teams (/team). Players: /team opens the menu. Admins: /team admin disband <team>, /team admin addxp <team> <xp>.
+teams:
+  enabled: true
+  # Money to create a team (needs Vault + an economy plugin). 0 = free.
+  create-cost: 0
+  announce-create: true
+  default-color: gray
+  name:
+    min-length: 3
+    max-length: 16
+    # Team names containing any of these are refused.
+    blocked: [admin, staff, owner, mod]
+  tag:
+    max-length: 5
+  description-max-length: 64
+  # Members a team starts with room for (the members upgrade adds more).
+  max-members: 8
+  max-allies: 3
+  # Chest rows a team starts with, 1-6 (the chest upgrade adds more).
+  chest-rows: 2
+  invite-expire-seconds: 300
+  home-warmup-seconds: 3
+  home-disabled-worlds: []
+  # Show [TAG] in front of names in public chat.
+  chat-tag: true
+  # Start a message with this to send it to team chat without toggling. "" turns it off.
+  quick-chat-prefix: "!"
+  # Allow allies to hurt each other.
+  ally-damage: false
+  xp:
+    player-kill: 25
+    # Killing a member of a team you've declared an enemy gives this many times the XP.
+    enemy-multiplier: 2.0
+    mob-kill: 1
+    # Killing the same player again within this time gives no XP (stops farming).
+    same-victim-cooldown-seconds: 600
+  levels:
+    # XP for level 1 -> 2. Each level after needs `growth` times more.
+    base-xp: 500
+    growth: 1.25
+    max-level: 50
+  # Bought from the team bank in /team -> Upgrades. One entry in `costs` per level.
+  upgrades:
+    members:
+      per-level: 2
+      costs: [5000, 15000, 40000, 100000]
+      team-level: [2, 5, 10, 15]
+    chest:
+      per-level: 1
+      costs: [2500, 7500, 20000, 50000]
+      team-level: [1, 3, 6, 10]
+    xp-boost:
+      per-level: 10
+      costs: [10000, 30000, 75000]
+      team-level: [3, 8, 12]
+
+# Built-in economy (/balance, /pay, /baltop, /eco, /shop, /sell). If Vault is installed it registers as the
+# server economy, but a dedicated economy plugin (EssentialsX, CMI...) always takes priority.
+economy:
+  enabled: true
+  register-with-vault: true
+  starting-balance: 500
+  symbol: "$"
+  currency-singular: coin
+  currency-plural: coins
+  min-payment: 1
+  # If another plugin (e.g. EssentialsX) also has /pay, make /pay use AdminGUIPanel's, which understands amounts like
+  # 2.5k, 100m, 1b and 1t. Payments still go through whatever economy Vault uses.
+  take-over-pay-command: true
+  max-balance: 1000000000000
+
+# Auction house (/ah). Needs an economy (the built-in one or a Vault economy plugin).
+# /settings: personal toggles for each player.
+settings:
+  # Players who turn off mob spawning stop natural hostile spawns within this many blocks of themselves.
+  # Spawners, spawn eggs and other plugins' spawns are not affected.
+  mob-spawn-radius: 64
+
+auction:
+  enabled: true
+  # How long a listing stays up before it goes back to the seller's collection bin.
+  duration-hours: 48
+  min-price: 1
+  max-price: 1000000000
+  # Paid by the seller when listing (not refunded). 0 = free.
+  listing-fee-percent: 2
+  # Taken from the money the seller gets when an item sells.
+  sales-tax-percent: 5
+  # Listings a player can have at once, by permission adminpanel.auction.limit.<name>. Highest wins.
+  limits:
+    default: 5
+    vip: 10
+    mvp: 20
+  # Players in creative mode can't list items (stops creative items being sold for real money).
+  block-creative: true
+  # Tell everyone online when something is listed.
+  announce-listings: false
+  blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW,
+    LIGHT, DEBUG_STICK, KNOWLEDGE_BOOK, SPAWNER, TRIAL_SPAWNER, END_PORTAL_FRAME]

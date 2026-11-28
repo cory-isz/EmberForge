@@ -1,0 +1,10 @@
+# LungeTweaks
+
+# Attribute swapping: switching hotbar slots in the same tick as an attack uses the new
+# item's damage/enchantments while keeping the old item's attack charge (vanilla behaviour).
+# Paper blocks this by default with "unsupported-settings.update-equipment-on-player-actions".
+# true = this plugin turns that Paper setting off so attribute swapping works.
+attribute-swapping: true
+
+# The no-hunger Lunge is a built-in data pack ("LungeTweaks/lungepack") that replaces
+# minecraft:lunge. To turn it off, run:  /datapack disable "file/..."  (see /datapack list)

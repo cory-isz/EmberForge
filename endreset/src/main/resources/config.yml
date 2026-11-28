@@ -1,0 +1,5 @@
+# Name of the End world. Leave empty to use the first End world found.
+end-world: ""
+
+# Message shown to players who try to enter the End while it is locked.
+locked-message: "&cThe End is locked right now. Check back later!"

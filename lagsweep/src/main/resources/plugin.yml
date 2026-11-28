@@ -1,0 +1,25 @@
+name: LagSweep
+version: '1.2.1'
+main: emberforge.antiLag.AntiLag
+api-version: '1.21'
+author: Emberforge
+description: Clears ground items, arrows and XP orbs on a timer.
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  antilag:
+    description: LagSweep command
+    usage: /antilag [cleanup|reload|status]
+    aliases: [lagsweep]
+
+permissions:
+  antilag.use:
+    default: op
+  antilag.cleanup:
+    default: op
+  antilag.reload:
+    default: op
+  antilag.status:
+    default: op

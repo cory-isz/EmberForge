@@ -1,0 +1,145 @@
+# AdminGUIPanel random teleport (/rtp). Run /agp reload after editing.
+#
+# /rtp                      open the menu
+# /rtp <destination>        go straight to a destination, e.g. /rtp nether
+# /rtp team [destination]   take your nearby team members with you
+# /rtp player <name> [destination]   (staff/console) send someone, e.g. from an NPC or portal plugin
+
+# Seconds to stand still before teleporting. 0 = instant. Bypass: adminpanel.rtp.bypass.countdown
+countdown-seconds: 3
+cancel-on-move: true
+cancel-on-damage: true
+# No damage (including fall damage) for this long after landing.
+invulnerable-seconds: 5
+# Random spots tried per teleport before giving up.
+max-attempts: 40
+# Never land further than this many blocks from the world's spawn, whatever the destinations say. Destinations that
+# reach further are squeezed to fit (they keep their order). The world border is always respected too. 0 = no limit.
+max-distance-from-spawn: 6500
+
+# Cooldowns in seconds, by permission. A player with adminpanel.rtp.cooldown.vip gets the "vip" value.
+# The lowest value a player has wins. "default" applies to everyone. Bypass: adminpanel.rtp.bypass.cooldown
+cooldowns:
+  default: 180
+  vip: 90
+  mvp: 30
+
+# Cost per teleport (needs Vault + an economy plugin), by permission adminpanel.rtp.cost.<name>. Lowest wins.
+# A destination can set its own cost. Bypass: adminpanel.rtp.bypass.cost
+costs:
+  default: 0
+
+# Don't land inside protected areas.
+avoid-claims:
+  worldguard: true
+  griefprevention: true
+  # Stay this many blocks away from other teams' homes. 0 = off.
+  team-home-radius: 64
+
+# Never land in these biomes (all destinations).
+blocked-biomes: [ocean, deep_ocean, cold_ocean, deep_cold_ocean, frozen_ocean, deep_frozen_ocean,
+  lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, river, frozen_river]
+
+# Keep this many safe spots ready per destination, found in the background, so teleports are instant.
+# 0 = off (search when someone teleports).
+cache-size: 3
+
+# /rtp team: everyone in your team within this many blocks comes along.
+team:
+  enabled: true
+  radius: 50
+  # Team roles allowed to start a team RTP: owner, admin, mod, member, recruit
+  roles: [owner, admin]
+
+menu:
+  title: "<dark_gray>Random Teleport"
+  rows: 4
+  filler: GRAY_STAINED_GLASS_PANE
+  # Slot for the "bring my team" toggle. -1 hides it.
+  team-slot: 31
+
+# Each destination is a menu button.
+#   world        world name (must be loaded)
+#   center       "border" (world border center), "spawn", or "x,z"
+#   min-radius / max-radius   distance from the center
+#   permission   needed to use it ("" = everyone)
+#   cost / cooldown   override the tiers above for this destination (-1 = use tiers)
+#   biomes       only land in these biomes (empty = any not blocked)
+#   min-y        lowest surface height accepted (overworld/end)
+destinations:
+  near:
+    world: world
+    center: border
+    min-radius: 300
+    max-radius: 2000
+    slot: 10
+    icon: OAK_SAPLING
+    name: "<green><bold>Nearby"
+    lore:
+      - "<gray>A spot close to spawn."
+      - "<gray><min> - <max> blocks out."
+  medium:
+    world: world
+    center: border
+    min-radius: 2000
+    max-radius: 6000
+    slot: 11
+    icon: GRASS_BLOCK
+    name: "<green><bold>Wilderness"
+    lore:
+      - "<gray>Away from the crowds."
+      - "<gray><min> - <max> blocks out."
+  far:
+    world: world
+    center: border
+    min-radius: 6000
+    max-radius: 15000
+    slot: 12
+    icon: SPRUCE_LOG
+    name: "<dark_green><bold>Far lands"
+    lore:
+      - "<gray>Untouched land, far from everyone."
+      - "<gray><min> - <max> blocks out."
+  desert:
+    world: world
+    center: border
+    min-radius: 1000
+    max-radius: 10000
+    slot: 14
+    icon: SAND
+    name: "<yellow><bold>Desert"
+    biomes: [desert]
+    lore:
+      - "<gray>Somewhere hot and sandy."
+  snow:
+    world: world
+    center: border
+    min-radius: 1000
+    max-radius: 10000
+    slot: 15
+    icon: SNOW_BLOCK
+    name: "<aqua><bold>Snowy lands"
+    biomes: [snowy_plains, snowy_taiga, ice_spikes, snowy_slopes, grove, frozen_peaks, jagged_peaks]
+    lore:
+      - "<gray>Somewhere cold."
+  jungle:
+    world: world
+    center: border
+    min-radius: 1000
+    max-radius: 10000
+    slot: 16
+    icon: JUNGLE_SAPLING
+    name: "<dark_green><bold>Jungle"
+    biomes: [jungle, bamboo_jungle, sparse_jungle]
+    lore:
+      - "<gray>Dense trees and parrots."
+  nether:
+    world: world_nether
+    center: border
+    min-radius: 200
+    max-radius: 3000
+    slot: 22
+    icon: NETHERRACK
+    name: "<red><bold>Nether"
+    lore:
+      - "<gray>A safe spot under the nether roof."

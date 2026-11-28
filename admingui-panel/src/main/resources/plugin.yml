@@ -1,0 +1,581 @@
+main: admingui.panel.tpa.TpaMain
+name: AdminGUIPanel
+description: Admin GUI Panel
+version: '${version}'
+# Keep this at the oldest supported API. Newer capabilities are detected at runtime.
+api-version: '1.21'
+folia-supported: false
+softdepend: [JoinLeaveManagerFree, LuckPerms, Vault, PlaceholderAPI]
+
+commands:
+
+  tpa:
+    description: Ask to teleport to a player
+    usage: /tpa <player>
+  tpahere:
+    description: Ask a player to teleport to you
+    usage: /tpahere <player>
+  tpaccept:
+    description: Accept a teleport request
+    usage: /tpaccept [player]
+    aliases: [tpyes]
+  tpdeny:
+    description: Deny a teleport request
+    usage: /tpdeny [player]
+    aliases: [tpno]
+  tpacancel:
+    description: Cancel your outgoing teleport request
+    usage: /tpacancel [player]
+  tpatoggle:
+    description: Turn incoming teleport requests on or off
+
+  maintenance:
+    description: Toggle maintenance mode
+  case:
+    description: Staff case notes
+  timeline:
+    description: Player timeline
+  trust:
+    description: Staff trust snapshot
+  live:
+    description: Toggle LIVE badge
+
+  staffmode:
+    description: Toggle staff mode
+    aliases: [sm]
+  staffchat:
+    description: Toggle staff chat
+    aliases: [sc]
+  stafftp:
+    description: Emergency staff teleport
+  watch:
+    description: Spectate a player
+  invsee:
+    description: View a player inventory
+  warp:
+    description: Warps GUI or teleport
+    aliases: [warps]
+  setwarp:
+    description: Set a warp
+  delwarp:
+    description: Delete a warp
+  jail:
+    description: Jail a player
+  unjail:
+    description: Unjail a player
+  setjail:
+    description: Set jail location
+  skit:
+    description: Suite kit manager
+    aliases: [suitekit]
+  kick:
+    description: Kick a player
+  clear:
+    description: Clear inventory
+  history:
+    description: Punishment history
+  echest:
+    description: Open ender chest
+    aliases: [ec, enderchest]
+  craft:
+    description: Open crafting table
+    aliases: [workbench]
+  anvil:
+    description: Open anvil
+  heal:
+    description: Heal
+  hat:
+    description: Wear held item as hat
+  flyspeed:
+    description: Set fly speed
+  repairitems:
+    description: Repair all items
+  gm:
+    description: Change gamemode
+    aliases: [gamemode]
+  broadcast:
+    description: Broadcast a message
+    aliases: [bc]
+  rules:
+    description: Server rules
+  discord:
+    description: Discord invite
+  steal:
+    description: Anti-steal PIN tools
+  deepscan:
+    description: Server deep scan
+  resetseason:
+    description: Wipe season suite data
+  lobby:
+    description: Go to lobby
+  setlobby:
+    description: Set lobby location
+  rtp:
+    description: Random teleport
+  settings:
+    description: Your personal settings (mob spawns, weather, time, TPA, team RTP)
+    aliases: [preferences, prefs]
+  combat:
+    description: Check your combat-tag timer
+  kit:
+    description: Kits
+    aliases: [kits]
+  team:
+    description: Team menu and commands (/team help)
+    aliases: [teams, clan]
+  teamchat:
+    description: Team chat (/tc <message>, or /tc to toggle)
+    aliases: [tc]
+  allychat:
+    description: Ally chat (/ac <message>, or /ac to toggle)
+    aliases: [ac]
+  balance:
+    description: Check your balance (/balance [player])
+    aliases: [bal, money]
+  pay:
+    description: Pay another player
+  baltop:
+    description: Richest players
+    aliases: [balancetop, moneytop]
+  eco:
+    description: Economy admin (/eco give|take|set <player> <amount>)
+    aliases: [economy]
+  shop:
+    description: Open the shop
+  sell:
+    description: Sell items (/sell, /sell hand, /sell all)
+  worth:
+    description: How much the item in your hand sells for
+  daily:
+    description: Daily rewards
+    aliases: [rewards, dailyreward]
+  quests:
+    description: Daily and weekly quests
+    aliases: [quest, missions]
+  auction:
+    description: Auction house (/ah sell <price>, /ah search <text>, /ah collect)
+    aliases: [ah, auctionhouse, auctions]
+  menu:
+    description: Open the server menu (or /menu <name> for a custom menu)
+    aliases: [servermenu, cmenu]
+  agp:
+    description: AdminGUIPanel admin (/agp reload)
+    aliases: [agpreload]
+  namecolor:
+    description: Name color GUI
+  ranks:
+    description: Rank manager GUI
+  admintools:
+    description: Open the Admin GUI Panel
+    permission: adminpanel.panel
+    permission-message: '&cYou do not have permission to open the panel.'
+    aliases: [at, admin, panel, apanel, adminpanel, adminguipanel, agpanel]
+  worldmanager:
+    description: World manager GUI
+    aliases: [wm, worlds]
+  god:
+    description: God mode on/off (/god [player])
+  fly:
+    description: Flying on/off (/fly [player])
+  speed:
+    description: Fly or walk speed (/speed <1-10> [fly|walk] [player])
+  player:
+    description: Player manager GUI (/player [name])
+    aliases: [players]
+  repair:
+    description: Repair the item in your hand (/repair all for everything)
+    aliases: [fix]
+  workbench:
+    description: Portable crafting table
+    aliases: [wb]
+  kickall:
+    description: Kick everyone except staff
+  effects:
+    description: Potion effects GUI (/effects [player])
+  timeweather:
+    description: Time and weather GUI
+    aliases: [tw]
+  servermanager:
+    description: Server manager GUI
+  mobspawn:
+    description: Spawn mobs (/mobspawn [mob] [amount])
+    aliases: [spawnmob]
+  top:
+    description: Teleport to the highest block above you
+  tppos:
+    description: Teleport to coordinates (/tppos <x> <y> <z> [world])
+  tpw:
+    description: Teleport to another world (/tpw <world>)
+  tptome:
+    description: Teleport a player to you
+    aliases: [tphere, s]
+  exp:
+    description: Show, set or give levels (/exp <show|set|give> <player> [levels])
+  clearinv:
+    description: Clear an inventory (/clearinv [player])
+    aliases: [clearinventory, ci]
+  clearchat:
+    description: Clear chat for everyone
+    aliases: [cc]
+  cleararrows:
+    description: Remove arrows stuck in a player
+  showinv:
+    description: Open a player's inventory
+  ban:
+    description: Ban a player (/ban <player> [time] [reason])
+  unban:
+    description: Unban a player
+    aliases: [pardon]
+  mute:
+    description: Mute a player (/mute <player> [time])
+  unmute:
+    description: Unmute a player
+  enderchest:
+    description: Open an ender chest (/enderchest [player])
+    aliases: [ec]
+  gamerules:
+    description: Gamerules GUI for your world
+    aliases: [gr]
+
+  login:
+    description: Log in with your password
+    usage: /login <password>
+  register:
+    description: Create your password
+    usage: /register <password> <password>
+  logout:
+    description: Log out
+  authadmin:
+    description: Staff/console password tools (/authadmin forcelogin|resetpassword|status <player>)
+    aliases: [cpauth]
+  changepassword:
+    description: Change your password
+    usage: /changepassword <old> <new> <new>
+
+permissions:
+  adminpanel.auth.admin:
+    description: /authadmin - log players in, reset passwords, check login status
+    default: op
+  adminpanel.settings:
+    description: Open /settings
+    default: true
+  adminpanel.settings.mobspawn:
+    description: Turn off natural hostile mob spawns near yourself
+    default: true
+  adminpanel.settings.weather:
+    description: Choose your own weather
+    default: true
+  adminpanel.settings.time:
+    description: Choose your own time of day
+    default: true
+  adminpanel.settings.teamrtp:
+    description: Choose whether teammates' team RTPs take you along
+    default: true
+  adminpanel.auction.use:
+    description: Browse and buy in the auction house
+    default: true
+  adminpanel.auction.sell:
+    description: List items in the auction house
+    default: true
+  adminpanel.auction.admin:
+    description: Remove anyone's auction listing
+    default: op
+  adminpanel.economy.balance.others:
+    description: See other players' balances
+    default: op
+  adminpanel.economy.admin:
+    description: /eco give, take and set
+    default: op
+  adminpanel.quests.admin:
+    description: /quests reset <player>
+    default: op
+  adminpanel.rtp.use:
+    description: Use /rtp
+    default: true
+  adminpanel.rtp.team:
+    description: Take your team along with /rtp team
+    default: true
+  adminpanel.rtp.others:
+    description: /rtp player <name> [destination]
+    default: op
+  adminpanel.rtp.bypass.cooldown:
+    description: No RTP cooldown
+    default: op
+  adminpanel.rtp.bypass.cost:
+    description: RTP for free
+    default: op
+  adminpanel.rtp.bypass.countdown:
+    description: Skip the RTP countdown
+    default: op
+  adminpanel.rtp.bypass:
+    description: Old RTP bypass permission (kept for existing setups)
+    default: op
+    children:
+      adminpanel.rtp.bypass.cooldown: true
+  adminpanel.teams.use:
+    description: Use /team, team chat and the team menu
+    default: true
+  adminpanel.teams.create:
+    description: Create a team
+    default: true
+  adminpanel.teams.free:
+    description: Create a team without paying teams.create-cost
+    default: op
+  adminpanel.teams.hexcolor:
+    description: Use hex colors (#ff8800) for your team tag
+    default: op
+  adminpanel.teams.home.instant:
+    description: Skip the team home warmup
+    default: op
+  adminpanel.teams.spy:
+    description: See all team and ally chat
+    default: op
+  adminpanel.teams.admin:
+    description: /team admin commands
+    default: op
+  adminpanel.panel:
+    description: Open the Admin GUI Panel (/panel, /admin, /at ...)
+    default: op
+  adminpanel.gm:
+    description: Use /gm and /gamemode (admin and above only)
+    default: false
+  adminpanel.staff:
+    description: Moderator and above - Ranks and Name Color panels
+    default: false
+    children:
+      adminpanel.ranks: true
+      adminpanel.namecolor: true
+  adminpanel.ranks:
+    description: Opens the Ranks manager from the panel
+    default: false
+  adminpanel.namecolor:
+    description: Opens the Name Color GUI from the panel
+    default: false
+  group.ceo:
+    description: Staff rank link (ceo)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.owner:
+    description: Staff rank link (owner)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.coowner:
+    description: Staff rank link (coowner)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.dev:
+    description: Staff rank link (dev)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.developer:
+    description: Staff rank link (developer)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.admin:
+    description: Staff rank link (admin)
+    default: false
+    children:
+      adminpanel.tools.*: true
+      adminpanel.panel: true
+      adminpanel.staff: true
+      adminpanel.gm: true
+  group.mod:
+    description: Staff rank link (mod)
+    default: false
+    children:
+      adminpanel.panel: true
+      adminpanel.staff: true
+  group.moderator:
+    description: Staff rank link (moderator)
+    default: false
+    children:
+      adminpanel.panel: true
+      adminpanel.staff: true
+  group.helper:
+    description: Staff rank link (helper)
+    default: false
+    children:
+      adminpanel.panel: true
+      adminpanel.tools.players: true
+      adminpanel.tools.fly: true
+      adminpanel.tools.god: true
+      adminpanel.tools.heal: true
+      adminpanel.tools.enderchest: true
+      adminpanel.tools.cleararrows: true
+      adminpanel.tools.clearchat: true
+      adminpanel.tools.repair: true
+      adminpanel.tools.top: true
+      adminpanel.tools.tppos: true
+      adminpanel.tools.tpw: true
+      adminpanel.tools.effects: true
+      adminpanel.tools.workbench: true
+      adminpanel.tools.tp: true
+      adminpanel.tools.tptome: true
+      adminpanel.tools.mute: true
+      adminpanel.tools.kick: true
+      adminpanel.tools.speed: true
+  group.trainee:
+    description: Staff rank link (trainee)
+    default: false
+    children:
+      adminpanel.panel: true
+
+  adminpanel.maintenance.bypass:
+    default: op
+  adminpanel.staff:
+    default: op
+
+  adminpanel.tpa:
+    description: Use /tpa, /tpaccept, /tpdeny, /tpacancel and /tpatoggle
+    default: true
+  adminpanel.tpa.here:
+    description: Use /tpahere
+    default: true
+  adminpanel.tpa.bypass:
+    description: Skip the TPA warmup and cooldown
+    default: op
+  adminpanel.tools.*:
+    description: Every admin tool in the panel and its commands
+    default: op
+    children:
+      adminpanel.tools.players: true
+      adminpanel.tools.worlds: true
+      adminpanel.tools.server: true
+      adminpanel.tools.gamerules: true
+      adminpanel.tools.timeweather: true
+      adminpanel.tools.effects: true
+      adminpanel.tools.mobspawn: true
+      adminpanel.tools.fly: true
+      adminpanel.tools.god: true
+      adminpanel.tools.heal: true
+      adminpanel.tools.gamemode: true
+      adminpanel.tools.speed: true
+      adminpanel.tools.repair: true
+      adminpanel.tools.top: true
+      adminpanel.tools.workbench: true
+      adminpanel.tools.enderchest: true
+      adminpanel.tools.clearchat: true
+      adminpanel.tools.kickall: true
+      adminpanel.tools.cleararrows: true
+      adminpanel.tools.clearinv: true
+      adminpanel.tools.tp: true
+      adminpanel.tools.tptome: true
+      adminpanel.tools.tppos: true
+      adminpanel.tools.tpw: true
+      adminpanel.tools.showinv: true
+      adminpanel.tools.exp: true
+      adminpanel.tools.mute: true
+      adminpanel.tools.kick: true
+      adminpanel.tools.ban: true
+      adminpanel.tools.kill: true
+      adminpanel.tools.op: true
+      adminpanel.tools.fly.others: true
+      adminpanel.tools.god.others: true
+      adminpanel.tools.gamemode.others: true
+      adminpanel.tools.speed.others: true
+      adminpanel.tools.clearinv.others: true
+      adminpanel.tools.cleararrows.others: true
+      adminpanel.tools.kill.others: true
+  adminpanel.tools.players:
+    default: op
+  adminpanel.tools.worlds:
+    default: op
+  adminpanel.tools.server:
+    default: op
+  adminpanel.tools.gamerules:
+    default: op
+  adminpanel.tools.timeweather:
+    default: op
+  adminpanel.tools.effects:
+    default: op
+  adminpanel.tools.mobspawn:
+    default: op
+  adminpanel.tools.fly:
+    default: op
+  adminpanel.tools.god:
+    default: op
+  adminpanel.tools.heal:
+    default: op
+  adminpanel.tools.gamemode:
+    default: op
+  adminpanel.tools.speed:
+    default: op
+  adminpanel.tools.repair:
+    default: op
+  adminpanel.tools.top:
+    default: op
+  adminpanel.tools.workbench:
+    default: op
+  adminpanel.tools.enderchest:
+    default: op
+  adminpanel.tools.clearchat:
+    default: op
+  adminpanel.tools.kickall:
+    default: op
+  adminpanel.tools.cleararrows:
+    default: op
+  adminpanel.tools.clearinv:
+    default: op
+  adminpanel.tools.tp:
+    default: op
+  adminpanel.tools.tptome:
+    default: op
+  adminpanel.tools.tppos:
+    default: op
+  adminpanel.tools.tpw:
+    default: op
+  adminpanel.tools.showinv:
+    default: op
+  adminpanel.tools.exp:
+    default: op
+  adminpanel.tools.mute:
+    default: op
+  adminpanel.tools.kick:
+    default: op
+  adminpanel.tools.ban:
+    default: op
+  adminpanel.tools.kill:
+    default: op
+  adminpanel.tools.op:
+    default: op
+  adminpanel.tools.fly.others:
+    description: Use the fly command on other players
+    default: op
+  adminpanel.tools.god.others:
+    description: Use the god command on other players
+    default: op
+  adminpanel.tools.gamemode.others:
+    description: Use the gamemode command on other players
+    default: op
+  adminpanel.tools.speed.others:
+    description: Use the speed command on other players
+    default: op
+  adminpanel.tools.clearinv.others:
+    description: Use the clearinv command on other players
+    default: op
+  adminpanel.tools.cleararrows.others:
+    description: Use the cleararrows command on other players
+    default: op
+  adminpanel.tools.kill.others:
+    description: Use the kill command on other players
+    default: op

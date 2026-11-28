@@ -1,0 +1,103 @@
+# Prices generated from AdminGUIPanel's shop.yml. If you change shop.yml sell prices, update these too.
+# SmartSpawner sell integration
+# Full guide: https://docs.smartspawner.site/docs/configuration
+# Everything here applies on /ss reload.
+
+enabled: true
+
+# Economy plugin: VAULT or EXCELLENTECONOMY.
+currency: VAULT
+
+# Currency name, EXCELLENTECONOMY only.
+excellenteconomy_currency: money
+
+# Where prices come from: SHOP_ONLY, SHOP_PRIORITY, CUSTOM_ONLY or CUSTOM_PRIORITY.
+price_source_mode: CUSTOM_ONLY
+
+shop_integration:
+  enabled: true
+  # auto, EconomyShopGUI, EconomyShopGUI-Premium, ShopGUIPlus or zShop.
+  preferred_plugin: auto
+
+custom_prices:
+  enabled: true
+  # Matches AdminGUIPanel's shop.yml sell prices, so selling spawner storage pays exactly what /sell pays.
+  # Anything the shop won't buy can't be sold here either (0.0 = not sellable).
+  default_price: 0.0
+  prices:
+    ACACIA_LOG: 0.4375
+    AMETHYST_SHARD: 4.5
+    ANCIENT_DEBRIS: 630.0
+    ANDESITE: 0.0625
+    BAMBOO: 0.125
+    BEETROOT: 0.4375
+    BIRCH_LOG: 0.4375
+    BLAZE_ROD: 11.25
+    BONE: 0.5625
+    CACTUS: 0.2812
+    CARROT: 0.4375
+    CHERRY_LOG: 0.4375
+    COAL: 1.6875
+    COBBLED_DEEPSLATE: 0.0625
+    COBBLESTONE: 0.0625
+    COCOA_BEANS: 0.4375
+    COD: 0.5625
+    COPPER_INGOT: 2.25
+    CRIMSON_STEM: 0.4375
+    DARK_OAK_LOG: 0.4375
+    DIAMOND: 146.0
+    DIORITE: 0.0625
+    DIRT: 0.0625
+    EGG: 0.2812
+    EMERALD: 36.0
+    ENDER_PEARL: 9.0
+    FEATHER: 0.5625
+    GHAST_TEAR: 34.0
+    GLOWSTONE_DUST: 2.25
+    GLOW_INK_SAC: 2.25
+    GOLD_INGOT: 13.5
+    GRANITE: 0.0625
+    GRAVEL: 0.125
+    GUNPOWDER: 1.6875
+    INK_SAC: 0.875
+    IRON_INGOT: 7.875
+    JUNGLE_LOG: 0.4375
+    KELP: 3.375
+    LAPIS_LAZULI: 2.25
+    LEATHER: 2.25
+    MAGMA_CREAM: 3.375
+    MANGROVE_LOG: 0.4375
+    MELON_SLICE: 0.2812
+    NETHERITE_INGOT: 2925.0
+    NETHERITE_SCRAP: 675.0
+    NETHER_STAR: 2250.0
+    NETHER_WART: 0.5625
+    OAK_LOG: 0.4375
+    OBSIDIAN: 5.5
+    PHANTOM_MEMBRANE: 9.0
+    POTATO: 0.4375
+    PRISMARINE_SHARD: 0.8438
+    PUMPKIN: 1.125
+    QUARTZ: 2.8125
+    RABBIT_FOOT: 13.5
+    RAW_COPPER: 1.375
+    RAW_GOLD: 9.0
+    RAW_IRON: 5.625
+    REDSTONE: 1.6875
+    RED_SAND: 0.125
+    ROTTEN_FLESH: 0.2812
+    SALMON: 0.8438
+    SAND: 0.125
+    SHULKER_SHELL: 225.0
+    SLIME_BALL: 2.75
+    SPIDER_EYE: 1.125
+    SPRUCE_LOG: 0.4375
+    STONE: 0.125
+    STRING: 0.5625
+    SUGAR_CANE: 0.5625
+    SWEET_BERRIES: 0.2812
+    TOTEM_OF_UNDYING: 338.0
+    TUFF: 0.0625
+    WARPED_STEM: 0.4375
+    WHEAT: 0.4375
+    WITHER_SKELETON_SKULL: 450.0

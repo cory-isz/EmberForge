@@ -1,0 +1,35 @@
+{
+  "pack": {
+    "description": "LungeTweaks: Lunge I-III no longer costs hunger",
+    "min_format": [
+      94,
+      1
+    ],
+    "max_format": [
+      121,
+      0
+    ]
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "o_1_21_11",
+        "min_format": [
+          94,
+          1
+        ],
+        "max_format": 100
+      },
+      {
+        "directory": "o_26_1",
+        "min_format": 101,
+        "max_format": 106
+      },
+      {
+        "directory": "o_26_2",
+        "min_format": 107,
+        "max_format": 120
+      }
+    ]
+  }
+}

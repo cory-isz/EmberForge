@@ -1,0 +1,169 @@
+# Quests (/quests). Every day each player gets `count` random quests from the daily pool, and every week
+# `count` from the weekly pool. Progress is tracked automatically; rewards are claimed in /quests.
+# Run /agp reload after editing (players keep the quests they already have until the next reset).
+#
+# Types and what `targets` means (leave targets empty for "anything"):
+#   break / place     block names, e.g. [stone, deepslate]      (blocks you placed yourself don't count)
+#   kill-mob          mob names, e.g. [zombie, skeleton]
+#   kill-player       (no targets)
+#   fish              caught item names, e.g. [cod, salmon]
+#   craft / smelt     item names
+#   eat               food names
+#   breed             animal names, e.g. [cow, sheep]
+#   enchant           item names
+#   playtime          minutes played (AFK players don't count)
+#   walk              blocks walked on foot
+#
+# Rewards: money, items (MATERIAL:amount), commands (<player> = name), team-xp.
+# In names/descriptions, <amount> is the goal.
+
+reset-hour: 0
+timezone: server
+# Give rewards automatically on completion instead of clicking in /quests.
+auto-claim: false
+# Players in creative mode don't make progress.
+ignore-creative: true
+
+menu:
+  title: "<gradient:#70a1ff:#5352ed><bold>Quests</bold></gradient>"
+
+daily:
+  count: 3
+  pool:
+    stone-miner:
+      type: break
+      targets: [stone, deepslate, cobblestone, cobbled_deepslate, andesite, diorite, granite, tuff]
+      amount: 256
+      icon: STONE_PICKAXE
+      name: "Stone Miner"
+      description: "Mine <amount> stone-type blocks"
+      rewards: {money: 300, team-xp: 15}
+    ore-hunter:
+      type: break
+      targets: [coal_ore, iron_ore, copper_ore, gold_ore, redstone_ore, lapis_ore, deepslate_coal_ore, deepslate_iron_ore,
+        deepslate_copper_ore, deepslate_gold_ore, deepslate_redstone_ore, deepslate_lapis_ore]
+      amount: 32
+      icon: IRON_ORE
+      name: "Ore Hunter"
+      description: "Mine <amount> ores"
+      rewards: {money: 400, team-xp: 20}
+    lumberjack:
+      type: break
+      targets: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log]
+      amount: 64
+      icon: IRON_AXE
+      name: "Lumberjack"
+      description: "Chop <amount> logs"
+      rewards: {money: 240, team-xp: 10}
+    monster-slayer:
+      type: kill-mob
+      targets: [zombie, skeleton, spider, creeper, husk, drowned, stray, cave_spider]
+      amount: 25
+      icon: IRON_SWORD
+      name: "Monster Slayer"
+      description: "Kill <amount> hostile mobs"
+      rewards: {money: 400, team-xp: 25}
+    angler:
+      type: fish
+      amount: 10
+      icon: FISHING_ROD
+      name: "Angler"
+      description: "Catch <amount> fish"
+      rewards: {money: 300, items: [COOKED_COD:8]}
+    farmer:
+      type: break
+      targets: [wheat, carrots, potatoes, beetroots, sugar_cane, pumpkin, melon]
+      amount: 96
+      icon: IRON_HOE
+      name: "Farmer"
+      description: "Harvest <amount> crops"
+      rewards: {money: 240, team-xp: 10}
+    builder:
+      type: place
+      amount: 200
+      icon: BRICKS
+      name: "Builder"
+      description: "Place <amount> blocks"
+      rewards: {money: 240}
+    explorer:
+      type: walk
+      amount: 2000
+      icon: LEATHER_BOOTS
+      name: "Explorer"
+      description: "Walk <amount> blocks"
+      rewards: {money: 200}
+    dedicated:
+      type: playtime
+      amount: 60
+      icon: CLOCK
+      name: "Dedicated"
+      description: "Play for <amount> minutes"
+      rewards: {money: 300}
+    rancher:
+      type: breed
+      amount: 10
+      icon: WHEAT
+      name: "Rancher"
+      description: "Breed <amount> animals"
+      rewards: {money: 240, team-xp: 10}
+
+weekly:
+  count: 3
+  pool:
+    deep-miner:
+      type: break
+      targets: [diamond_ore, deepslate_diamond_ore]
+      amount: 16
+      icon: DIAMOND_PICKAXE
+      name: "Deep Miner"
+      description: "Mine <amount> diamond ore"
+      rewards: {money: 3000, items: [DIAMOND:4], team-xp: 150}
+    warrior:
+      type: kill-player
+      amount: 10
+      icon: NETHERITE_SWORD
+      name: "Warrior"
+      description: "Defeat <amount> players"
+      rewards: {money: 4000, team-xp: 250}
+    exterminator:
+      type: kill-mob
+      amount: 300
+      icon: DIAMOND_SWORD
+      name: "Exterminator"
+      description: "Kill <amount> mobs"
+      rewards: {money: 3000, team-xp: 150}
+    master-chef:
+      type: smelt
+      amount: 128
+      icon: FURNACE
+      name: "Master Chef"
+      description: "Smelt <amount> items"
+      rewards: {money: 2000, items: [GOLDEN_CARROT:32]}
+    enchanter:
+      type: enchant
+      amount: 10
+      icon: ENCHANTING_TABLE
+      name: "Enchanter"
+      description: "Enchant <amount> items"
+      rewards: {money: 2400, items: [LAPIS_LAZULI:32], team-xp: 100}
+    marathon:
+      type: walk
+      amount: 25000
+      icon: DIAMOND_BOOTS
+      name: "Marathon"
+      description: "Walk <amount> blocks"
+      rewards: {money: 2000, team-xp: 100}
+    regular:
+      type: playtime
+      amount: 600
+      icon: RECOVERY_COMPASS
+      name: "Regular"
+      description: "Play for <amount> minutes"
+      rewards: {money: 4000, team-xp: 200}
+    crafter:
+      type: craft
+      amount: 500
+      icon: CRAFTING_TABLE
+      name: "Crafter"
+      description: "Craft <amount> items"
+      rewards: {money: 2000}

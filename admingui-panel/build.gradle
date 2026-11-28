@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+}
+
+group = 'admingui.panel'
+version = '1.0.1'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+// Stand-ins for Vault and PlaceholderAPI classes: compiled against, never shipped (the real plugins provide them).
+sourceSets {
+    stubs
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    compileOnly 'net.luckperms:api:5.4'
+    stubsCompileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+    compileOnly sourceSets.stubs.output
+
+    testImplementation 'io.papermc.paper:paper-api:26.3.build.241-stable'
+    testImplementation 'net.luckperms:api:5.4'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.119.0'
+    testImplementation sourceSets.stubs.output
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+// The plugin itself is built for Java 21 against the oldest supported API (1.21.1), so one jar runs on
+// Paper 1.21.1 through 26.x. Newer server features are used only where they exist. Tests run on Java 25.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+tasks.named('compileTestJava') {
+    options.release = 25
+}
+
+processResources {
+    filesMatching('plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+jar {
+    archiveBaseName = 'AdminGUIPanel'
+}

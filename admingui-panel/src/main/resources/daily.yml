@@ -1,0 +1,49 @@
+# Daily rewards (/daily). Players claim one reward per day; coming back on consecutive days builds a streak.
+# Run /agp reload after editing.
+
+# The day changes at this hour, in this timezone ("server" = the server's own, or e.g. America/New_York).
+reset-hour: 0
+timezone: server
+# After the last day: "loop" starts over at day 1, "repeat-last" keeps giving the last day's reward.
+after-last-day: loop
+# Days a player can miss without losing their streak.
+grace-days: 0
+# Remind players on join if today's reward is waiting.
+join-reminder: true
+
+menu:
+  title: "<gradient:#7bed9f:#2ed573><bold>Daily Rewards</bold></gradient>"
+
+# Each day: money, items (MATERIAL:amount), commands (run by console, <player> = name), team-xp, icon.
+days:
+  1:
+    icon: BREAD
+    money: 250
+    items: [BREAD:16]
+  2:
+    icon: IRON_INGOT
+    money: 350
+    items: [IRON_INGOT:8]
+  3:
+    icon: EXPERIENCE_BOTTLE
+    money: 500
+    items: [EXPERIENCE_BOTTLE:16]
+    team-xp: 25
+  4:
+    icon: GOLDEN_CARROT
+    money: 650
+    items: [GOLDEN_CARROT:16]
+  5:
+    icon: DIAMOND
+    money: 800
+    items: [DIAMOND:2]
+    team-xp: 50
+  6:
+    icon: ENDER_PEARL
+    money: 1000
+    items: [ENDER_PEARL:8]
+  7:
+    icon: GOLDEN_APPLE
+    money: 2500
+    items: [GOLDEN_APPLE:3, DIAMOND:5]
+    team-xp: 150

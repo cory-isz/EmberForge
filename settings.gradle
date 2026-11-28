@@ -1,0 +1,8 @@
+plugins {
+    // Downloads the JDK 25 used to build if it isn't installed
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'Emberforge'
+
+include 'admingui-panel', 'lagsweep', 'endreset', 'lungetweaks', 'instantxp'

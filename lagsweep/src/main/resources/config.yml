@@ -1,0 +1,19 @@
+settings:
+  # Seconds between automatic cleanups (360 = 6 minutes)
+  cleanup-interval: 360
+
+  # Seconds before a cleanup to warn players (0 = no warning)
+  warning-before: 30
+
+  remove-items: true
+  remove-arrows: true
+  remove-xp: true
+
+  # Tell everyone in chat when the ground is cleared
+  broadcast: true
+
+messages:
+  no-permission: "&cYou don't have permission!"
+  reload: "&aLagSweep config reloaded!"
+  warning: "&e[LagSweep] &fGround items will be cleared in &c%seconds% &fseconds!"
+  cleared: "&e[LagSweep] &aRemoved &f%removed% &aentities from the ground."

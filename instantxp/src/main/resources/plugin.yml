@@ -1,0 +1,10 @@
+name: InstantXP
+version: '1.0.0'
+main: emberforge.instantxp.InstantXP
+api-version: '1.21'
+description: XP goes straight into the player's bar - no orbs left on the ground.
+permissions:
+  instantxp.use:
+    description: Receive XP instantly
+    default: true
+author: Emberforge

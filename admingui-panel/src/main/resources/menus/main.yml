@@ -1,0 +1,176 @@
+# A custom menu. Every .yml file in this folder is a menu, opened with /menu <file name>.
+# This one is "main", so plain /menu opens it.
+#
+# title       MiniMessage or & codes
+# rows        1-6
+# permission  needed to open (optional)
+# open-command  extra commands that open this menu, e.g. [hub, servermenu] (optional)
+# filler      item for empty slots, or "none"
+#
+# Items:
+#   slot / slots   0 = top-left, 8 = top-right, 9 = start of row 2, ...
+#   material       any item name, e.g. DIAMOND_SWORD. PLAYER_HEAD with own-head: true shows the viewer's head
+#   name / lore    text; <player> is the viewer's name. PlaceholderAPI %placeholders% work if it's installed
+#   glow, amount, model-data   optional
+#   permission     hide the item from players without it (optional)
+#   actions        run on click. Use left-actions / right-actions / shift-actions for different clicks
+#
+# Actions:
+#   [player] <command>     run as the player        [console] <command>   run as console (<player> = clicker)
+#   [message] <text>       send a message           [menu] <id>           open another menu
+#   [sound] <sound> [volume] [pitch]                [refresh]             redraw this menu
+#   [close]                close the menu
+
+title: "<gradient:#ffb347:#ff5e3a><bold>Server Menu</bold></gradient>"
+rows: 4
+filler: BLACK_STAINED_GLASS_PANE
+
+items:
+  profile:
+    slot: 4
+    material: PLAYER_HEAD
+    own-head: true
+    name: "<yellow><bold><player>"
+    lore:
+      - "<gray>Welcome back!"
+
+  team:
+    slot: 13
+    material: WHITE_BANNER
+    name: "<gold><bold>Your Team"
+    lore:
+      - "<gray>Team: <white>%adminpanel_team_name%"
+      - "<gray>(shows once PlaceholderAPI is installed)"
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] team"
+
+  warps:
+    slot: 20
+    material: ENDER_PEARL
+    name: "<aqua><bold>Warps"
+    lore:
+      - "<gray>Server locations."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] warps"
+
+  rtp:
+    slot: 22
+    material: GRASS_BLOCK
+    name: "<green><bold>Random Teleport"
+    lore:
+      - "<gray>Head somewhere new."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] rtp"
+
+  kits:
+    slot: 24
+    material: CHEST
+    name: "<gold><bold>Kits"
+    lore:
+      - "<gray>Claim your kits."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] kit"
+
+  lobby:
+    slot: 25
+    material: COMPASS
+    name: "<yellow><bold>Lobby"
+    lore:
+      - "<gray>Back to the lobby."
+      - ""
+      - "<yellow>Click to teleport"
+    actions:
+      - "[close]"
+      - "[player] lobby"
+
+  daily:
+    slot: 28
+    material: SUNFLOWER
+    name: "<green><bold>Daily Rewards"
+    lore:
+      - "<gray>Claim a reward every day."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] daily"
+
+  quests:
+    slot: 29
+    material: WRITABLE_BOOK
+    name: "<aqua><bold>Quests"
+    lore:
+      - "<gray>Daily and weekly challenges."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] quests"
+
+  shop:
+    slot: 33
+    material: GOLD_INGOT
+    name: "<gold><bold>Shop"
+    lore:
+      - "<gray>Buy and sell items."
+      - "<gray>Balance: <white>%vault_eco_balance_formatted%"
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] shop"
+
+  auction:
+    slot: 34
+    material: GOLDEN_HORSE_ARMOR
+    name: "<yellow><bold>Auction House"
+    lore:
+      - "<gray>Buy and sell with other players."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] ah"
+
+  namecolor:
+    slot: 31
+    material: NAME_TAG
+    permission: adminpanel.namecolor
+    name: "<light_purple><bold>Name Color"
+    lore:
+      - "<gray>Change your name color."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[player] namecolor"
+
+  settings:
+    slot: 32
+    material: COMPARATOR
+    name: "<gray><bold>Settings"
+    lore:
+      - "<gray>Mob spawns, weather, time, TPA..."
+      - ""
+      - "<yellow>Click to open"
+    actions:
+      - "[sound] ui.button.click"
+      - "[player] settings"
+
+  close:
+    slot: 35
+    material: BARRIER
+    name: "<red><bold>Close"
+    actions:
+      - "[close]"

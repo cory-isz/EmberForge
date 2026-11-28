@@ -1,0 +1,15 @@
+# InstantXP - XP goes straight to the player, no orbs on the ground.
+
+# XP from mobs you kill goes to you (even from far away, e.g. with a bow).
+mob-kills: true
+# XP from blocks you mine (ores, spawners, sculk...) goes to you.
+block-breaking: true
+# XP from fishing, breeding, smelting, bottles o' enchanting, grindstones etc:
+# any XP orb that appears is given to the nearest player within this many blocks.
+other-xp: true
+other-xp-radius: 16
+
+# Repair items with Mending first, like picking up a normal orb would.
+apply-mending: true
+# Play the orb pickup sound.
+sound: true

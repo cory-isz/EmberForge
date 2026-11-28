@@ -1,0 +1,22 @@
+Copyright (c) 2026 Emberforge. All rights reserved.
+
+The source code in this repository is published so people can read it, learn from
+it, check what the plugins do and report problems. It is NOT open-source licensed.
+
+Without written permission from Emberforge you may not:
+  - copy, modify, merge or redistribute this code or any part of it,
+  - publish builds of it (modified or not) on Modrinth, CurseForge, SpigotMC,
+    Hangar, GitHub releases or anywhere else,
+  - sell it or include it in another plugin, mod or product.
+
+You may:
+  - read the code and build it for use on your own Minecraft server,
+  - link to this repository,
+  - open issues and suggest changes (suggested changes become part of the project
+    under these same terms).
+
+Official downloads: https://modrinth.com/organization/emberforge
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+ARISING FROM THE USE OF THE SOFTWARE.
