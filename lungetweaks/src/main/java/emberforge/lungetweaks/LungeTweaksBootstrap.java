@@ -5,10 +5,10 @@ import io.papermc.paper.datapack.DatapackRegistrar;
 import io.papermc.paper.plugin.bootstrap.BootstrapContext;
 import io.papermc.paper.plugin.bootstrap.PluginBootstrap;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import java.net.URI;
-import java.util.Objects;
+import java.nio.file.Path;
+import org.bukkit.configuration.file.YamlConfiguration;
 
-/** Adds the built-in no-hunger Lunge data pack, on Minecraft 1.21.11 and newer (the versions with spears). */
+/** Builds the Lunge data pack from config.yml and adds it, on Minecraft 1.21.11 and newer (the versions with spears). */
 public final class LungeTweaksBootstrap implements PluginBootstrap {
     @Override
     public void bootstrap(BootstrapContext context) {
@@ -17,13 +17,31 @@ public final class LungeTweaksBootstrap implements PluginBootstrap {
             context.getLogger().warn("Minecraft " + version + " has no spears or Lunge yet (added in 1.21.11), so the no-hunger Lunge data pack is skipped.");
             return;
         }
+        Path dataDir = context.getDataDirectory();
+        YamlConfiguration config;
+        try {
+            config = LungePack.loadConfig(dataDir);
+        } catch (Exception e) {
+            context.getLogger().error("Could not read LungeTweaks/config.yml, using vanilla Lunge", e);
+            return;
+        }
+        if (!config.getBoolean("lunge.enabled", true)) {
+            context.getLogger().info("Lunge changes are turned off in config.yml (lunge.enabled: false), using vanilla Lunge.");
+            return;
+        }
+        Path packDir = dataDir.resolve("lungepack");
+        try {
+            LungePack.write(config, packDir);
+        } catch (Exception e) {
+            context.getLogger().error("Could not build the Lunge data pack, using vanilla Lunge", e);
+            return;
+        }
         context.getLifecycleManager().registerEventHandler(LifecycleEvents.DATAPACK_DISCOVERY.newHandler(event -> {
             try {
-                URI pack = Objects.requireNonNull(this.getClass().getResource("/lungepack"), "lungepack missing").toURI();
-                ((DatapackRegistrar) event.registrar()).discoverPack(pack, "lungepack");
-                context.getLogger().info("Registered no-hunger Lunge data pack");
+                ((DatapackRegistrar) event.registrar()).discoverPack(packDir, "lungepack");
+                context.getLogger().info("Registered the Lunge data pack built from config.yml");
             } catch (Exception e) {
-                context.getLogger().error("Could not register the no-hunger Lunge data pack", e);
+                context.getLogger().error("Could not register the Lunge data pack", e);
             }
         }));
     }

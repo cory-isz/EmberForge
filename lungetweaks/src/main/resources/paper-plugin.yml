@@ -1,6 +1,11 @@
 name: LungeTweaks
-version: '1.0.1'
+version: '1.1.0'
 main: emberforge.lungetweaks.LungeTweaks
 bootstrapper: emberforge.lungetweaks.LungeTweaksBootstrap
 api-version: '1.21.11'
-description: Spear Lunge without hunger, and attribute swapping on Paper.
+description: Fully configurable spear Lunge, and attribute swapping on Paper.
+
+permissions:
+  lungetweaks.admin:
+    description: Use /lungetweaks
+    default: op

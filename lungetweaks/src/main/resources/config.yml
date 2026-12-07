@@ -1,10 +1,62 @@
-# LungeTweaks
+# LungeTweaks - everything here is editable.
+#
+# Changes to the "lunge" section need a full server RESTART (Minecraft only loads
+# enchantments at startup). "/lungetweaks reload" re-reads the file, rebuilds the
+# data pack and applies attribute-swapping straight away.
+# Vanilla values are shown in brackets.
 
 # Attribute swapping: switching hotbar slots in the same tick as an attack uses the new
 # item's damage/enchantments while keeping the old item's attack charge (vanilla behaviour).
 # Paper blocks this by default with "unsupported-settings.update-equipment-on-player-actions".
 # true = this plugin turns that Paper setting off so attribute swapping works.
+# false = leave Paper's setting alone.
 attribute-swapping: true
 
-# The no-hunger Lunge is a built-in data pack ("LungeTweaks/lungepack") that replaces
-# minecraft:lunge. To turn it off, run:  /datapack disable "file/..."  (see /datapack list)
+lunge:
+  # false = don't touch Lunge at all, use vanilla.
+  enabled: true
+
+  # Highest Lunge level. [3]
+  max-level: 3
+
+  hunger:
+    # Exhaustion added per lunge (4 exhaustion = 1 hunger point). [4.0 + 4.0 per level]
+    exhaustion: 0.0
+    exhaustion-per-level: 0.0
+    # Minimum food level (0-20) needed to lunge. 0 = no requirement. [7]
+    # Ignored on 1.21.11, which doesn't support this check.
+    min-food: 0
+    # Creative players can lunge regardless of food. [true]
+    creative-ignores-food: true
+
+  # Durability used per lunge. 0 = free. [1]
+  durability-cost: 1
+
+  push:
+    # How far a lunge throws you forward. [0.458 + 0.458 per level]
+    strength: 0.458
+    strength-per-level: 0.458
+    # true = the lunge follows where you look, so looking up launches you upwards.
+    # false = always flat, like vanilla. [false]
+    follow-look-vertical: false
+
+  sound:
+    enabled: true
+    volume: 1.0
+    pitch: 1.0
+
+  # Where lunging is allowed. [all false]
+  allow-while-riding: false
+  allow-while-gliding: false
+  allow-in-water: false
+
+  # Enchanting table / anvil behaviour.
+  enchanting:
+    weight: 5               # how common at the enchanting table [5]
+    anvil-cost: 2           # [2]
+    min-cost: 5             # [5]
+    min-cost-per-level: 8   # [8]
+    max-cost: 25            # [25]
+    max-cost-per-level: 8   # [8]
+    # Items that can get Lunge. A tag (#namespace:tag) or a single item id. [#minecraft:enchantable/lunge]
+    supported-items: "#minecraft:enchantable/lunge"

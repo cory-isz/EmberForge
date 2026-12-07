@@ -89,6 +89,9 @@ public final class FightResetter {
         }
 
         battle.setPreviouslyKilled(false);
+        if (plugin.getConfig().getBoolean("fight.announce-respawn", true)) {
+            org.bukkit.Bukkit.broadcast(plugin.prefixed("dragon-respawned"));
+        }
         out.add("&aDragon respawn started! The pillars and crystals will rebuild and a new dragon will spawn.");
         out.add("&aWhen it dies it will drop a brand-new dragon egg.");
         if (end.getPlayers().isEmpty()) {
@@ -107,7 +110,11 @@ public final class FightResetter {
             out.add("&eEnd world: &f" + end.getName());
             out.add("&eDragon alive: &f" + (dragon != null && !dragon.isDead()));
             out.add("&eRespawn phase: &f" + battle.getRespawnPhase());
-            out.add("&eNext kill drops an egg: &f" + !battle.hasBeenPreviouslyKilled());
+            out.add("&eNext kill drops an egg: &f" + (battle.hasBeenPreviouslyKilled() ? "no" : "yes"));
+            if (dragon != null && !dragon.isDead()) {
+                out.add("&eDragon health: &f" + Math.round(dragon.getHealth()) + " &7/ " + Math.round(dragon.getMaxHealth()));
+            }
+            out.add("&ePlayers in the End: &f" + end.getPlayers().size());
             return out;
         } else {
             out.add("&cNo End world / dragon fight found.");

@@ -26,11 +26,19 @@ import org.bukkit.inventory.meta.BundleMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 
 public final class EggScanner {
+    /** One egg location. {@code location} is where to teleport (may be null), {@code holder} the player who has it (may be null). */
+    public record Found(String text, Location location, String holder) {
+        @Override
+        public String toString() {
+            return text;
+        }
+    }
+
     private EggScanner() {
     }
 
-    public static List<String> scanEverything(boolean remove) {
-        List<String> found = new ArrayList<>();
+    public static List<Found> scanEverything(boolean remove) {
+        List<Found> found = new ArrayList<>();
 
         for (Player player : Bukkit.getOnlinePlayers()) {
             found.addAll(scanPlayer(player, remove));
@@ -43,32 +51,33 @@ public final class EggScanner {
         return found;
     }
 
-    public static List<String> scanPlayer(Player player, boolean remove) {
-        List<String> found = new ArrayList<>();
+    public static List<Found> scanPlayer(Player player, boolean remove) {
+        List<Found> found = new ArrayList<>();
         String name = player.getName();
-        scanInventory(player.getInventory(), name + "'s inventory", remove, found);
-        scanInventory(player.getEnderChest(), name + "'s ender chest", remove, found);
+        Location at = player.getLocation();
+        scanInventory(player.getInventory(), name + "'s inventory", at, name, remove, found);
+        scanInventory(player.getEnderChest(), name + "'s ender chest", at, name, remove, found);
         ItemStack cursor = player.getItemOnCursor();
-        ItemStack newCursor = scanItem(cursor, name + "'s cursor", remove, found);
+        ItemStack newCursor = scanItem(cursor, name + "'s cursor", at, name, remove, found);
         if (remove && newCursor != cursor) {
             player.setItemOnCursor(newCursor);
         }
 
         Inventory top = player.getOpenInventory().getTopInventory();
         if (top.getHolder() == player) {
-            scanInventory(top, name + "'s crafting grid", remove, found);
+            scanInventory(top, name + "'s crafting grid", at, name, remove, found);
         }
 
         return found;
     }
 
-    private static void scanWorld(World world, boolean remove, List<String> found) {
+    private static void scanWorld(World world, boolean remove, List<Found> found) {
         BlockData eggData = Material.DRAGON_EGG.createBlockData();
 
         for (Chunk chunk : world.getLoadedChunks()) {
             for (BlockState state : chunk.getTileEntities()) {
                 if (state instanceof Container container) {
-                    scanInventory(container.getInventory(), "a " + pretty(state.getType()) + " at " + loc(state.getLocation()), remove, found);
+                    scanInventory(container.getInventory(), "a " + pretty(state.getType()) + " at " + loc(state.getLocation()), state.getLocation(), null, remove, found);
                 }
             }
 
@@ -81,7 +90,7 @@ public final class EggScanner {
                         for (int y = minY; y < maxY; y++) {
                             Block block = chunk.getBlock(x, y, z);
                             if (block.getType() == Material.DRAGON_EGG) {
-                                found.add("placed egg block at " + loc(block.getLocation()));
+                                found.add(new Found("placed egg block at " + loc(block.getLocation()), block.getLocation(), null));
                                 if (remove) {
                                     block.setType(Material.AIR, false);
                                 }
@@ -97,7 +106,7 @@ public final class EggScanner {
                 String where = pretty(entity.getType().name()) + " at " + loc(entity.getLocation());
                 if (entity instanceof Item item) {
                     ItemStack stack = item.getItemStack();
-                    ItemStack result = scanItem(stack, "dropped item at " + loc(entity.getLocation()), remove, found);
+                    ItemStack result = scanItem(stack, "dropped item at " + loc(entity.getLocation()), entity.getLocation(), null, remove, found);
                     if (remove && result != stack) {
                         if (result == null) {
                             item.remove();
@@ -107,13 +116,13 @@ public final class EggScanner {
                     }
                 } else if (entity instanceof ItemFrame frame) {
                     ItemStack stack = frame.getItem();
-                    ItemStack result = scanItem(stack, where, remove, found);
+                    ItemStack result = scanItem(stack, where, entity.getLocation(), null, remove, found);
                     if (remove && result != stack) {
                         frame.setItem(result);
                     }
                 } else {
                     if (entity instanceof InventoryHolder holder) {
-                        scanInventory(holder.getInventory(), where, remove, found);
+                        scanInventory(holder.getInventory(), where, entity.getLocation(), null, remove, found);
                     }
 
                     if (entity instanceof LivingEntity living && living.getEquipment() != null) {
@@ -122,7 +131,7 @@ public final class EggScanner {
                         for (EquipmentSlot slot : EquipmentSlot.values()) {
                             if (living.canUseEquipmentSlot(slot)) {
                                 ItemStack stack = eq.getItem(slot);
-                                ItemStack result = scanItem(stack, where + " (held/worn)", remove, found);
+                                ItemStack result = scanItem(stack, where + " (held/worn)", entity.getLocation(), null, remove, found);
                                 if (remove && result != stack) {
                                     eq.setItem(slot, result);
                                 }
@@ -134,13 +143,13 @@ public final class EggScanner {
         }
     }
 
-    private static void scanInventory(Inventory inventory, String where, boolean remove, List<String> found) {
+    private static void scanInventory(Inventory inventory, String where, Location at, String holder, boolean remove, List<Found> found) {
         ItemStack[] contents = inventory.getContents();
         boolean changed = false;
 
         for (int i = 0; i < contents.length; i++) {
             ItemStack original = contents[i];
-            ItemStack result = scanItem(original, where, remove, found);
+            ItemStack result = scanItem(original, where, at, holder, remove, found);
             if (result != original) {
                 contents[i] = result;
                 changed = true;
@@ -152,10 +161,10 @@ public final class EggScanner {
         }
     }
 
-    private static ItemStack scanItem(ItemStack item, String where, boolean remove, List<String> found) {
+    private static ItemStack scanItem(ItemStack item, String where, Location at, String holder, boolean remove, List<Found> found) {
         if (item != null && !item.getType().isAir()) {
             if (item.getType() == Material.DRAGON_EGG) {
-                found.add(item.getAmount() + "x dragon egg in " + where);
+                found.add(new Found(item.getAmount() + "x dragon egg in " + where, at, holder));
                 return remove ? null : item;
             }
 
@@ -171,7 +180,7 @@ public final class EggScanner {
                 boolean changed = false;
 
                 for (int i = 0; i < contents.length; i++) {
-                    ItemStack r = scanItem(contents[i], pretty(item.getType()) + " in " + where, remove, found);
+                    ItemStack r = scanItem(contents[i], pretty(item.getType()) + " in " + where, at, holder, remove, found);
                     if (r != contents[i]) {
                         contents[i] = r;
                         changed = true;
@@ -190,7 +199,7 @@ public final class EggScanner {
                 boolean changed = false;
 
                 for (ItemStack inner : bundle.getItems()) {
-                    ItemStack r = scanItem(inner, "bundle in " + where, remove, found);
+                    ItemStack r = scanItem(inner, "bundle in " + where, at, holder, remove, found);
                     if (r != inner) {
                         changed = true;
                     }

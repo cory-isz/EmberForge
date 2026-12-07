@@ -1,5 +1,47 @@
+# EndReset config. Colors: &a, &c ... and hex like &#ff8800.
+# /endreset reload applies changes without a restart.
+
 # Name of the End world. Leave empty to use the first End world found.
 end-world: ""
 
-# Message shown to players who try to enter the End while it is locked.
-locked-message: "&cThe End is locked right now. Check back later!"
+lock:
+  # Push players back out of the End portal when it's locked.
+  knockback: true
+  # Seconds between "the End is locked" messages for the same player.
+  message-cooldown: 3
+  # For timed locks (/endreset lock 30m): announce how long until the End opens, at these many seconds left.
+  announce-before: [600, 300, 60, 30, 10]
+  # Tell everyone when the End opens.
+  announce-unlock: true
+  unlock-sound: "entity.ender_dragon.growl"
+
+fight:
+  # Tell everyone when the dragon is respawned with /endreset fight
+  announce-respawn: true
+  # Tell everyone who killed the dragon
+  announce-kill: true
+
+egg:
+  # Dropped dragon eggs never despawn and can't be burned, blown up or destroyed by cactus.
+  protect-dropped: true
+  # Stop the egg hunt (join check) automatically as soon as a new egg is made, so the new owner keeps it.
+  stop-hunt-on-new-egg: true
+
+deep-scan:
+  # Save all worlds before /endreset deepscan so recent changes are on disk (can cause a short lag spike).
+  save-first: true
+
+messages:
+  prefix: "&6[EndReset] &f"
+  locked: "&cThe End is locked%time%. %reason%"
+  locked-time: " for another &f%time%&c"
+  locked-broadcast: "&cThe End has been locked%time%. %reason%"
+  opens-in: "&eThe End opens in &f%time%&e!"
+  unlocked-broadcast: "&aThe End is now open!"
+  unlocked-title: "&5The End is open"
+  unlocked-subtitle: "&dGood luck with the dragon"
+  dragon-respawned: "&dThe Ender Dragon has been respawned!"
+  dragon-killed: "&d%player% &fkilled the Ender Dragon!"
+  dragon-killed-unknown: "&fThe Ender Dragon has been killed!"
+  egg-reserved: "&cThat dragon egg is reserved for &f%player%&c."
+  egg-claimed: "&d%player% &fclaimed the dragon egg!"

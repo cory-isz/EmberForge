@@ -1,14 +1,18 @@
 name: EndReset
-version: '1.0.1'
+version: '${version}'
 main: emberforge.endReset.EndReset
 api-version: '1.21'
 author: Emberforge
-description: Resets the dragon fight, finds/removes dragon eggs and can lock the End.
+description: Reset the dragon fight, find, protect or reserve dragon eggs, and lock the End.
+
+softdepend:
+  - PlaceholderAPI
 
 commands:
   endreset:
     description: End reset and dragon egg tools
-    usage: /endreset <find|clear|fight|all|lock|unlock|hunt|status>
+    usage: /endreset help
+    aliases: [er]
 
 permissions:
   endreset.admin:
@@ -18,5 +22,5 @@ permissions:
     description: See dragon egg alerts
     default: op
   endreset.bypass:
-    description: Enter the End while it is locked
+    description: Enter the End while it is locked, and take a reserved egg
     default: op

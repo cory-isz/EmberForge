@@ -1,9 +1,9 @@
 name: LagSweep
-version: '1.2.1'
+version: '${version}'
 main: emberforge.antiLag.AntiLag
 api-version: '1.21'
 author: Emberforge
-description: Clears ground items, arrows and XP orbs on a timer.
+description: Clears ground items, arrows and XP orbs on a timer, with a countdown and Lost & Found.
 
 softdepend:
   - PlaceholderAPI
@@ -11,8 +11,13 @@ softdepend:
 commands:
   antilag:
     description: LagSweep command
-    usage: /antilag [cleanup|reload|status]
+    usage: /antilag help
     aliases: [lagsweep]
+  lostitems:
+    description: Take back items removed by the last cleanup
+    usage: /lostitems
+    aliases: [lostandfound]
+    permission: antilag.lostitems
 
 permissions:
   antilag.use:
@@ -22,4 +27,17 @@ permissions:
   antilag.reload:
     default: op
   antilag.status:
+    description: /antilag status and preview
     default: op
+  antilag.timer:
+    description: /antilag pause, resume, skip, timer, interval
+    default: op
+  antilag.chunks:
+    description: /antilag chunks and teleporting to them
+    default: op
+  antilag.lostitems:
+    description: Open Lost & Found
+    default: true
+  antilag.bar:
+    description: Hide/show the countdown boss bar
+    default: true

@@ -1,19 +1,83 @@
+# LagSweep config. Colors: &a, &c ... and hex like &#ff8800.
+# /antilag reload applies changes without a restart.
+
 settings:
   # Seconds between automatic cleanups (360 = 6 minutes)
   cleanup-interval: 360
 
-  # Seconds before a cleanup to warn players (0 = no warning)
-  warning-before: 30
+  # false = no automatic cleanups (you can still run /antilag cleanup). Also toggled with /antilag pause.
+  auto-cleanup: true
 
-  remove-items: true
-  remove-arrows: true
-  remove-xp: true
+  # Skip an automatic cleanup when fewer than this many entities would be removed. 0 = always run.
+  min-entities: 0
+
+  # Worlds that are never cleaned.
+  disabled-worlds: []
 
   # Tell everyone in chat when the ground is cleared
   broadcast: true
 
+  # Kept for older configs: one warning this many seconds before. Ignored when "warnings" below is set.
+  warning-before: 30
+
+# What gets removed
+remove:
+  items: true
+  arrows: true          # tridents are never removed
+  xp: true
+  # Extra entity types to remove too, e.g. [FALLING_BLOCK, SNOWBALL, EGG, ENDER_PEARL]
+  extra-entities: []
+
+# Items that are never removed
+protect:
+  # Items that were renamed in an anvil
+  named-items: true
+  # Items younger than this many seconds (gives players time to pick up death drops). 0 = off.
+  min-age-seconds: 10
+  # Items within this many blocks of a player. 0 = off.
+  near-player-radius: 0
+  # Materials that are never removed
+  materials:
+    - DRAGON_EGG
+    - NETHER_STAR
+    - ELYTRA
+    - BEACON
+    - TOTEM_OF_UNDYING
+    - NETHERITE_BLOCK
+
+# Countdown before each automatic cleanup
+countdown:
+  # Seconds before the cleanup to warn at
+  warnings: [60, 30, 10, 5, 4, 3, 2, 1]
+  chat: true
+  actionbar: true
+  # Big title on screen for the last few seconds (0 = never)
+  title-last-seconds: 3
+  # Minecraft sound id, or "" for none
+  sound: "block.note_block.pling"
+  # Boss bar counting down from the first warning. Players can hide it with /antilag bar.
+  bossbar: true
+  bossbar-color: YELLOW   # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+
+# Lost & Found: removed items can be taken back with /lostitems for a while after each cleanup.
+lost-and-found:
+  enabled: true
+  # How long items stay claimable after a cleanup, in seconds.
+  keep-seconds: 120
+  # Most item stacks kept (the rest are deleted).
+  max-stacks: 540
+
 messages:
+  prefix: "&e[LagSweep] "
   no-permission: "&cYou don't have permission!"
   reload: "&aLagSweep config reloaded!"
-  warning: "&e[LagSweep] &fGround items will be cleared in &c%seconds% &fseconds!"
-  cleared: "&e[LagSweep] &aRemoved &f%removed% &aentities from the ground."
+  warning: "&fGround items will be cleared in &c%time%&f!"
+  actionbar: "&eGround items clear in &c%time%"
+  title: "&c%seconds%"
+  subtitle: "&fGround items clearing..."
+  bossbar: "&eGround items clear in &f%time%"
+  cleared: "&aRemoved &f%removed% &aentities from the ground."
+  cleared-lost: " &7Lost something? &e/lostitems"
+  skipped: "&7Cleanup skipped: only %removed% entities on the ground."
+  lost-empty: "&7There are no lost items right now."
+  lost-title: "Lost & Found"
