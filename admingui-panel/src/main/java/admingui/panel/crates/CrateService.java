@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardOpenOption;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -73,7 +72,7 @@ import org.bukkit.scheduler.BukkitTask;
 
 /**
  * Crates and keys. Owns the definitions ({@code crates.yml}), player data ({@code crate-data.yml}), opening
- * (the prize is always picked here, on the server, before any animation starts), buying and selling keys, and
+ * (the prize is always picked here, on the server, before any animation starts), buying keys (virtual or physical), and
  * physical crates in the world. Main thread only.
  */
 public final class CrateService implements Listener {
@@ -108,9 +107,7 @@ public final class CrateService implements Listener {
    int logSize = 500;
    Rarity broadcastRarity = Rarity.LEGENDARY;
    boolean shopEnabled = true;
-   int shopCratesSlot = 6;
-   int shopBuySlot = 7;
-   int shopSellSlot = 8;
+   int shopSlot = 24;
 
    public CrateService(JavaPlugin plugin) {
       this.plugin = plugin;
@@ -184,9 +181,7 @@ public final class CrateService implements Listener {
       String broadcast = yaml.getString("settings.broadcast-rarity", "LEGENDARY");
       this.broadcastRarity = "NONE".equalsIgnoreCase(broadcast) ? null : Rarity.parse(broadcast, Rarity.LEGENDARY);
       this.shopEnabled = yaml.getBoolean("settings.shop.enabled", true);
-      this.shopCratesSlot = yaml.getInt("settings.shop.crates-slot", 6);
-      this.shopBuySlot = yaml.getInt("settings.shop.buy-keys-slot", 7);
-      this.shopSellSlot = yaml.getInt("settings.shop.sell-keys-slot", 8);
+      this.shopSlot = yaml.getInt("settings.shop.slot", 24);
 
       this.keys.clear();
       ConfigurationSection keys = yaml.getConfigurationSection("keys");
@@ -244,9 +239,7 @@ public final class CrateService implements Listener {
          yaml.set("settings.log-size", this.logSize);
          yaml.set("settings.broadcast-rarity", this.broadcastRarity == null ? "NONE" : this.broadcastRarity.name());
          yaml.set("settings.shop.enabled", this.shopEnabled);
-         yaml.set("settings.shop.crates-slot", this.shopCratesSlot);
-         yaml.set("settings.shop.buy-keys-slot", this.shopBuySlot);
-         yaml.set("settings.shop.sell-keys-slot", this.shopSellSlot);
+         yaml.set("settings.shop.slot", this.shopSlot);
          ConfigurationSection keys = yaml.createSection("keys");
          for (CrateKey key : this.keys.values()) {
             key.save(keys.createSection(key.id));
@@ -428,8 +421,40 @@ public final class CrateService implements Listener {
       return moved;
    }
 
-   /** Buys one offer of {@code key}. {@code offer} must still be one of the key's current offers. */
+   /**
+    * Turns physical key items into virtual (stored) keys: up to {@code amount} of {@code key}, or of every key when
+    * {@code key} is null. Only genuine keys are taken. Returns how many were moved.
+    */
+   public int depositKeys(Player player, CrateKey key, int amount) {
+      int moved = 0;
+      for (CrateKey each : key == null ? List.copyOf(this.keys.values()) : List.of(key)) {
+         int taken = this.keyItems.take(player.getInventory(), each.id, Math.max(0, amount - (key == null ? 0 : moved)));
+         if (taken > 0) {
+            this.addStored(player.getUniqueId(), each.id, taken);
+            moved += taken;
+            this.logLine("DEPOSIT " + player.getName() + " (" + player.getUniqueId() + ") key=" + each.id + " amount=" + taken);
+         }
+      }
+      if (moved <= 0) {
+         Messages.send(player, "crates.no-keys-to-deposit");
+         return 0;
+      }
+      this.rememberName(player);
+      this.data.save();
+      Messages.send(player, "crates.keys-deposited", "amount", String.valueOf(moved));
+      return moved;
+   }
+
+   /** Buys one offer of {@code key} as key items. {@code offer} must still be one of the key's current offers. */
    public boolean buy(Player player, CrateKey key, CrateKey.Bundle offer) {
+      return this.buy(player, key, offer, true);
+   }
+
+   /**
+    * Buys one offer of {@code key}. {@code physical} hands the keys over as items (anything that doesn't fit is
+    * stored); otherwise they go straight into the player's virtual key storage.
+    */
+   public boolean buy(Player player, CrateKey key, CrateKey.Bundle offer, boolean physical) {
       if (this.keys.get(key.id) != key || !key.offers().contains(offer)) {
          Messages.send(player, "crates.offer-changed");
          return false;
@@ -443,89 +468,21 @@ public final class CrateService implements Listener {
          Messages.send(player, "crates.cannot-afford", "price", money(price), "balance", money(VaultHook.balance(player)));
          return false;
       }
-      int stored = this.deliverKeys(player, key, offer.amount());
-      this.log("BUY", player, key.id, offer.amount(), price, player.getName());
-      Messages.send(player, "crates.bought", "amount", String.valueOf(offer.amount()), "!key", Text.legacyToMini(key.name), "price", money(price));
+      int stored;
+      if (physical) {
+         stored = this.deliverKeys(player, key, offer.amount());
+      } else {
+         this.addStored(player.getUniqueId(), key.id, offer.amount());
+         this.rememberName(player);
+         this.data.save();
+         stored = 0;
+      }
+      this.log(physical ? "BUY" : "BUY_VIRTUAL", player, key.id, offer.amount(), price, player.getName());
+      Messages.send(player, physical ? "crates.bought" : "crates.bought-virtual", "amount", String.valueOf(offer.amount()),
+         "!key", Text.legacyToMini(key.name), "price", money(price));
       if (stored > 0) {
          Messages.send(player, "crates.keys-stored", "amount", String.valueOf(stored));
       }
-      return true;
-   }
-
-   /** How many {@code key}s the player could sell right now (carried + stored, capped by the sale and daily limits). */
-   public int sellable(Player player, CrateKey key) {
-      if (!key.sellable()) {
-         return 0;
-      }
-      int have = this.totalKeys(player, key.id);
-      int max = Math.min(have, key.maxPerSale);
-      if (key.maxPerDay > 0) {
-         max = Math.min(max, Math.max(0, key.maxPerDay - this.soldToday(player.getUniqueId(), key.id)));
-      }
-      return Math.max(0, max);
-   }
-
-   private int soldToday(UUID player, String keyId) {
-      CrateData.PlayerData data = this.data.existing(player);
-      if (data == null || !LocalDate.now().toString().equals(data.soldDay)) {
-         return 0;
-      }
-      return data.soldToday.getOrDefault(keyId, 0);
-   }
-
-   /** Sells up to {@code amount} genuine keys (carried first, then stored). */
-   public boolean sell(Player player, CrateKey key, int amount) {
-      if (this.keys.get(key.id) != key || !key.sellable()) {
-         Messages.send(player, "crates.not-sellable");
-         return false;
-      }
-      if (this.blockCreative && player.getGameMode() == GameMode.CREATIVE && !isAdmin(player)) {
-         Messages.send(player, "crates.creative");
-         return false;
-      }
-      if (!VaultHook.available()) {
-         Messages.send(player, "economy.unavailable");
-         return false;
-      }
-      int limit = this.sellable(player, key);
-      int count = Math.min(amount, limit);
-      if (count <= 0) {
-         if (key.maxPerDay > 0 && this.soldToday(player.getUniqueId(), key.id) >= key.maxPerDay) {
-            Messages.send(player, "crates.sell-daily-limit", "limit", String.valueOf(key.maxPerDay));
-         } else {
-            Messages.send(player, "crates.no-keys-to-sell");
-         }
-         return false;
-      }
-      int fromInventory = this.keyItems.take(player.getInventory(), key.id, count);
-      int fromStore = count - fromInventory;
-      if (fromStore > 0) {
-         this.addStored(player.getUniqueId(), key.id, -fromStore);
-      }
-      double total = round(key.sellPrice * count);
-      if (!VaultHook.deposit(player, total)) {
-         // give everything back exactly where it came from
-         if (fromStore > 0) {
-            this.addStored(player.getUniqueId(), key.id, fromStore);
-         }
-         if (fromInventory > 0) {
-            this.deliverKeys(player, key, fromInventory);
-         }
-         this.data.save();
-         Messages.send(player, "shop.payment-failed");
-         return false;
-      }
-      CrateData.PlayerData data = this.data.player(player.getUniqueId());
-      String today = LocalDate.now().toString();
-      if (!today.equals(data.soldDay)) {
-         data.soldDay = today;
-         data.soldToday.clear();
-      }
-      data.soldToday.merge(key.id, count, Integer::sum);
-      this.rememberName(player);
-      this.data.save();
-      this.log("SELL", player, key.id, count, total, player.getName());
-      Messages.send(player, "crates.sold", "amount", String.valueOf(count), "!key", Text.legacyToMini(key.name), "price", money(total));
       return true;
    }
 
@@ -1047,19 +1004,19 @@ public final class CrateService implements Listener {
       }
    }
 
-   /** Crates, Buy Keys and Sell Keys buttons for the main /shop menu. */
+   /** The one Crates & Keys button for the main /shop menu: left-click opens the crates, right-click buys keys. */
    public List<ShopButton> shopButtons(Player viewer, Menu parent) {
       if (!this.shopEnabled) {
          return List.of();
       }
-      List<ShopButton> buttons = new ArrayList<>();
-      buttons.add(new ShopButton(this.shopCratesSlot, ItemBuilder.of(Material.ENDER_CHEST).name(Messages.raw("crates.shop.crates-name"))
-         .lore(Messages.rawList("crates.shop.crates-lore")).glow(true).build(), click -> new PlayerMenus.CratesMenu(this, viewer, parent).open()));
-      buttons.add(new ShopButton(this.shopBuySlot, ItemBuilder.of(Material.TRIPWIRE_HOOK).name(Messages.raw("crates.shop.buy-name"))
-         .lore(Messages.rawList("crates.shop.buy-lore")).build(), click -> new PlayerMenus.BuyKeysMenu(this, viewer, parent).open()));
-      buttons.add(new ShopButton(this.shopSellSlot, ItemBuilder.of(Material.GOLD_NUGGET).name(Messages.raw("crates.shop.sell-name"))
-         .lore(Messages.rawList("crates.shop.sell-lore")).build(), click -> new PlayerMenus.SellKeysMenu(this, viewer, parent).open()));
-      return buttons;
+      return List.of(new ShopButton(this.shopSlot, ItemBuilder.of(Material.ENDER_CHEST).name(Messages.raw("crates.shop.button-name"))
+         .lore(Messages.rawList("crates.shop.button-lore")).glow(true).build(), click -> {
+            if (click.right()) {
+               new PlayerMenus.BuyKeysMenu(this, viewer, parent).open();
+            } else {
+               new PlayerMenus.CratesMenu(this, viewer, parent).open();
+            }
+         }));
    }
 
    // ---------------------------------------------------------------- logging

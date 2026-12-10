@@ -120,15 +120,15 @@ final class AdminMenus {
             this.service.saveDefinitions();
             this.refresh();
          });
-         this.set(22, button(Material.REPEATER, "reload"), click -> {
+         this.set(26, button(Material.REPEATER, "reload"), click -> {
             this.service.reload();
             Messages.send(this.viewer, "crates.admin.reloaded");
             this.refresh();
          });
          if (this.parent != null) {
-            this.set(18, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
+            this.set(22, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
          } else {
-            this.set(18, Gui.close(), click -> this.close());
+            this.set(22, Gui.close(), click -> this.close());
          }
          this.fillEmpty(Gui.filler());
       }
@@ -299,7 +299,7 @@ final class AdminMenus {
          this.set(33, button(Material.COMPASS, "crate-locations", "count", String.valueOf(c.locations.size())),
             click -> new LocationList(this.service, this.viewer, c, this).open());
 
-         this.set(45, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
+         this.set(49, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
          this.set(53, button(Material.BARRIER, "crate-delete"), click -> ConfirmMenu.open(this.viewer, button(Material.BARRIER, "crate-delete"), () -> {
             for (Crate.Spot spot : new ArrayList<>(c.locations)) {
                this.service.unlink(c, spot);
@@ -511,7 +511,7 @@ final class AdminMenus {
             r.broadcast = r.broadcast == null ? Boolean.TRUE : r.broadcast ? Boolean.FALSE : null;
             this.changed();
          });
-         this.set(27, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
+         this.set(31, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
          this.set(35, button(Material.BARRIER, "reward-delete"), click -> ConfirmMenu.open(this.viewer, r.icon(), () -> {
             this.crate.rewards.remove(r.id, r);
             this.service.saveDefinitions();
@@ -539,8 +539,7 @@ final class AdminMenus {
       @Override
       protected ItemStack icon(CrateKey key) {
          return ItemBuilder.of(this.service.keyItem(key, 1))
-            .lore(Messages.rawList("crates.admin.key-entry"), "id", key.id, "buy", key.buyable() ? CrateService.money(key.buyPrice) : "-",
-               "sell", key.sellable() ? CrateService.money(key.sellPrice) : "-")
+            .lore(Messages.rawList("crates.admin.key-entry"), "id", key.id, "buy", key.buyable() ? CrateService.money(key.buyPrice) : "-")
             .build();
       }
 
@@ -617,23 +616,23 @@ final class AdminMenus {
             k.glow = !k.glow;
             this.changed();
          });
-         this.set(14, button(Material.CHEST, "key-give-self"), click -> {
+         this.set(15, button(Material.CHEST, "key-give-self"), click -> {
             this.service.giveKeys(this.viewer, k, click.shift() ? 16 : 1, this.viewer.getName());
             this.refresh();
          });
          this.set(16, button(Material.WRITABLE_BOOK, "key-log"), click -> new LogMenu(this.service, this.viewer, k.id, null, this).open());
 
-         this.set(19, button(k.buyEnabled ? Material.LIME_DYE : Material.GRAY_DYE, "key-buy-toggle", "state", onOff(k.buyEnabled)), click -> {
+         this.set(20, button(k.buyEnabled ? Material.LIME_DYE : Material.GRAY_DYE, "key-buy-toggle", "state", onOff(k.buyEnabled)), click -> {
             k.buyEnabled = !k.buyEnabled;
             this.changed();
          });
-         this.set(20, button(Material.EMERALD, "key-buy-price", "value", CrateService.money(k.buyPrice)),
+         this.set(22, button(Material.EMERALD, "key-buy-price", "value", CrateService.money(k.buyPrice)),
             click -> this.askNumber("price", 0.0, 1_000_000_000.0, value -> k.buyPrice = value));
          StringBuilder bundles = new StringBuilder();
          for (CrateKey.Bundle bundle : k.bundles) {
             bundles.append(bundles.isEmpty() ? "" : ", ").append(bundle.amount()).append(" = ").append(CrateService.money(bundle.price()));
          }
-         this.set(21, button(Material.BUNDLE, "key-bundles", "value", bundles.isEmpty() ? "-" : bundles.toString()),
+         this.set(24, button(Material.BUNDLE, "key-bundles", "value", bundles.isEmpty() ? "-" : bundles.toString()),
             click -> ask(this.viewer, "bundles", this, input -> {
                List<CrateKey.Bundle> parsed = parseBundles(input);
                if (parsed == null) {
@@ -644,18 +643,7 @@ final class AdminMenus {
                this.service.saveDefinitions();
             }));
 
-         this.set(23, button(k.sellEnabled ? Material.LIME_DYE : Material.GRAY_DYE, "key-sell-toggle", "state", onOff(k.sellEnabled)), click -> {
-            k.sellEnabled = !k.sellEnabled;
-            this.changed();
-         });
-         this.set(24, button(Material.GOLD_NUGGET, "key-sell-price", "value", CrateService.money(k.sellPrice)),
-            click -> this.askNumber("price", 0.0, 1_000_000_000.0, value -> k.sellPrice = value));
-         this.set(25, button(Material.HOPPER, "key-max-sale", "value", String.valueOf(k.maxPerSale)),
-            click -> this.askNumber("max-sale", 1, 100_000, value -> k.maxPerSale = value.intValue()));
-         this.set(26, button(Material.CLOCK, "key-max-day", "value", k.maxPerDay <= 0 ? "-" : String.valueOf(k.maxPerDay)),
-            click -> this.askNumber("max-day", 0, 1_000_000, value -> k.maxPerDay = value.intValue()));
-
-         this.set(36, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
+         this.set(40, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
          this.set(44, button(Material.BARRIER, "key-delete"), click -> {
             for (Crate crate : this.service.crates.values()) {
                if (crate.keyId.equals(k.id)) {
@@ -725,7 +713,7 @@ final class AdminMenus {
       protected ItemStack icon(CrateData.Transaction t) {
          Material icon = switch (t.type()) {
             case "BUY" -> Material.EMERALD;
-            case "SELL" -> Material.GOLD_NUGGET;
+            case "BUY_VIRTUAL" -> Material.ENDER_EYE;
             case "OPEN" -> Material.CHEST;
             case "GIVE" -> Material.LIME_DYE;
             case "TAKE" -> Material.RED_DYE;
@@ -845,7 +833,7 @@ final class AdminMenus {
          this.set(37, button(Material.BOOK, "player-history"),
             click -> new PlayerMenus.HistoryMenu(this.service, this.viewer, this.target, this.name, this).open());
          this.set(38, button(Material.WRITABLE_BOOK, "player-log"), click -> new LogMenu(this.service, this.viewer, null, this.target, this).open());
-         this.set(40, button(Material.MILK_BUCKET, "player-reset-wins", "count", String.valueOf(data == null ? 0 : data.won.size())), click -> {
+         this.set(42, button(Material.MILK_BUCKET, "player-reset-wins", "count", String.valueOf(data == null ? 0 : data.won.size())), click -> {
             CrateData.PlayerData current = this.service.data.existing(this.target);
             if (current != null && !current.won.isEmpty()) {
                current.won.clear();
@@ -854,7 +842,7 @@ final class AdminMenus {
             }
             this.refresh();
          });
-         this.set(36, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
+         this.set(40, Gui.back(), click -> PlayerMenus.back(this.viewer, this.parent));
          this.fillEmpty(Gui.filler());
       }
    }

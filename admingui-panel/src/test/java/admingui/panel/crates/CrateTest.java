@@ -86,7 +86,7 @@ class CrateTest extends TestServer {
       Crate common = this.crates.crate("common");
       assertEquals(5, common.rewards.size());
       assertEquals(100.0, common.totalWeight(), 0.001);
-      assertEquals(40.0, common.chance(common.rewards.get("bread")), 0.001);
+      assertEquals(30.0, common.chance(common.rewards.get("bread")), 0.001);
       assertEquals(3, this.common().offers().size());
    }
 
@@ -141,36 +141,45 @@ class CrateTest extends TestServer {
    }
 
    @Test
-   void sellRespectsSettingsAndLimits() {
-      CrateKey common = this.common();
-      this.crates.giveKeys(this.alice, common, 5, "test");
-      assertTrue(this.crates.sell(this.alice, common, 3));
-      assertEquals(100_000 + 3 * 400, VaultHook.balance(this.alice), 0.001);
-      assertEquals(2, this.crates.totalKeys(this.alice, "common"));
-      assertFalse(this.crates.sell(this.alice, common, 0));
+   void buyVirtualOrPhysical() {
+      CrateKey key = this.common();
+      // virtual: nothing in the inventory, all in storage
+      assertTrue(this.crates.buy(this.alice, key, new CrateKey.Bundle(5, 4500), false));
+      assertEquals(5, this.crates.storedKeys(this.alice.getUniqueId(), "common"));
+      assertEquals(0, this.crates.carriedKeys(this.alice, "common"));
+      // physical: key items
+      assertTrue(this.crates.buy(this.alice, key, key.offers().get(0), true));
+      assertEquals(1, this.crates.carriedKeys(this.alice, "common"));
+      assertEquals(5, this.crates.storedKeys(this.alice.getUniqueId(), "common"));
+      assertEquals(100_000 - 4500 - 1000, VaultHook.balance(this.alice), 0.001);
+      assertEquals(1, this.crates.data.transactions().stream().filter(t -> t.type().equals("BUY_VIRTUAL")).count());
+   }
 
-      // legendary keys can't be sold
-      CrateKey legendary = this.crates.key("legendary");
-      this.crates.giveKeys(this.alice, legendary, 1, "test");
-      assertFalse(this.crates.sell(this.alice, legendary, 1));
-      assertEquals(1, this.crates.totalKeys(this.alice, "legendary"));
-
-      // rare: 16 at once, 32 a day
-      CrateKey rare = this.crates.key("rare");
-      this.crates.giveKeys(this.alice, rare, 50, "test");
-      assertEquals(16, this.crates.sellable(this.alice, rare));
-      assertTrue(this.crates.sell(this.alice, rare, 16));
-      assertTrue(this.crates.sell(this.alice, rare, 16));
-      assertEquals(0, this.crates.sellable(this.alice, rare));
-      assertFalse(this.crates.sell(this.alice, rare, 1));
-      assertEquals(18, this.crates.totalKeys(this.alice, "rare"));
-
-      // a look-alike item is never bought back
-      ItemStack fake = new ItemStack(Material.TRIPWIRE_HOOK, 10);
-      this.alice.getInventory().addItem(fake);
-      this.crates.takeKeys(this.alice, common, 100, "test");
-      assertEquals(0, this.crates.sellable(this.alice, common));
-      assertFalse(this.crates.sell(this.alice, common, 1));
+   @Test
+   void physicalKeysTurnIntoVirtualKeys() {
+      this.crates.giveKeys(this.alice, this.common(), 6, "test");
+      this.crates.giveKeys(this.alice, this.crates.key("rare"), 2, "test");
+      // look-alikes are left alone
+      this.alice.getInventory().addItem(new ItemStack(Material.TRIPWIRE_HOOK, 5));
+      assertEquals(2, this.crates.depositKeys(this.alice, this.common(), 2));
+      assertEquals(4, this.crates.carriedKeys(this.alice, "common"));
+      assertEquals(2, this.crates.storedKeys(this.alice.getUniqueId(), "common"));
+      // everything at once
+      assertEquals(6, this.crates.depositKeys(this.alice, null, Integer.MAX_VALUE));
+      assertEquals(0, this.crates.carriedKeys(this.alice, "common"));
+      assertEquals(6, this.crates.storedKeys(this.alice.getUniqueId(), "common"));
+      assertEquals(2, this.crates.storedKeys(this.alice.getUniqueId(), "rare"));
+      assertTrue(this.alice.getInventory().contains(Material.TRIPWIRE_HOOK, 5), "plain hooks stay");
+      // nothing left to move
+      assertEquals(0, this.crates.depositKeys(this.alice, null, Integer.MAX_VALUE));
+      // and back again
+      assertEquals(3, this.crates.withdrawKeys(this.alice, this.common(), 3));
+      assertEquals(3, this.crates.carriedKeys(this.alice, "common"));
+      // virtual keys open crates too
+      this.crates.takeKeys(this.alice, this.common(), 100, "test");
+      this.crates.buy(this.alice, this.common(), this.common().offers().get(0), false);
+      assertTrue(this.crates.open(this.alice, this.testCrate(), false));
+      assertEquals(0, this.crates.totalKeys(this.alice, "common"));
    }
 
    @Test
@@ -347,7 +356,7 @@ class CrateTest extends TestServer {
    void adminEditsAreSaved() {
       Crate crate = this.testCrate();
       crate.name = "<red>Renamed";
-      this.common().sellPrice = 123;
+      this.common().buyPrice = 123;
       this.crates.saveDefinitions();
       this.crates.shutdown();
       AsyncYamlSaver.flushAll();
@@ -356,7 +365,7 @@ class CrateTest extends TestServer {
       this.crates.start();
       assertEquals("<red>Renamed", this.crates.crate("test").name);
       assertEquals(2, this.crates.crate("test").rewards.get("diamond").item.getAmount());
-      assertEquals(123, this.crates.key("common").sellPrice, 0.001);
+      assertEquals(123, this.crates.key("common").buyPrice, 0.001);
    }
 
    @Test
@@ -373,11 +382,47 @@ class CrateTest extends TestServer {
       ShopService shop = new ShopService(this.plugin);
       shop.start();
       shop.openShop(this.alice);
-      for (int slot : new int[]{6, 7, 8}) {
-         ItemStack item = this.alice.getOpenInventory().getTopInventory().getItem(slot);
-         assertNotNull(item);
-         assertTrue(item.getType() != Material.GRAY_STAINED_GLASS_PANE && item.getType() != Material.BLACK_STAINED_GLASS_PANE, "slot " + slot);
-      }
+      org.bukkit.inventory.Inventory top = this.alice.getOpenInventory().getTopInventory();
+      // exactly one crate section, on slot 24
+      assertEquals(Material.ENDER_CHEST, top.getItem(24).getType());
+      long crateButtons = java.util.stream.IntStream.range(0, top.getSize())
+         .filter(slot -> top.getItem(slot) != null && (top.getItem(slot).getType() == Material.ENDER_CHEST || top.getItem(slot).getType() == Material.TRIPWIRE_HOOK))
+         .count();
+      assertEquals(1, crateButtons);
+      // left-click: crates, right-click: buy keys
+      this.alice.simulateInventoryClick(this.alice.getOpenInventory(), org.bukkit.event.inventory.ClickType.LEFT, 24);
+      assertTrue(this.alice.getOpenInventory().getTopInventory().getHolder() instanceof PlayerMenus.CratesMenu);
+      shop.openShop(this.alice);
+      this.alice.simulateInventoryClick(this.alice.getOpenInventory(), org.bukkit.event.inventory.ClickType.RIGHT, 24);
+      assertTrue(this.alice.getOpenInventory().getTopInventory().getHolder() instanceof PlayerMenus.BuyKeysMenu);
+   }
+
+   @Test
+   void oldShopFileGetsTheNewLayout() throws Exception {
+      java.io.File file = new java.io.File(this.plugin.getDataFolder(), "shop.yml");
+      org.bukkit.configuration.file.YamlConfiguration old = new org.bukkit.configuration.file.YamlConfiguration();
+      old.set("rows", 4);
+      old.set("categories.blocks.slot", 10);
+      old.set("categories.blocks.icon", "BRICKS");
+      old.set("categories.blocks.items", List.of(java.util.Map.of("material", "STONE", "amount", 16, "buy", 50, "sell", -1)));
+      old.set("categories.utility.slot", 24);
+      old.set("categories.spawners.slot", 4);
+      old.set("categories.keys.slot", 2);
+      old.set("categories.mine.slot", 30);
+      old.save(file);
+      ShopService shop = new ShopService(this.plugin);
+      shop.start();
+      assertEquals(22, shop.categories().get("utility").slot());
+      assertEquals(23, shop.categories().get("spawners").slot());
+      assertEquals(-1, shop.categories().get("keys").slot(), "old crate keys section hidden");
+      assertEquals(30, shop.categories().get("mine").slot(), "own categories stay put");
+      assertEquals(1, shop.categories().get("blocks").items().size(), "items untouched");
+      assertTrue(new java.io.File(this.plugin.getDataFolder(), "shop.yml.old").exists());
+      assertEquals(2, org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(file).getInt("layout-version"));
+      shop.openShop(this.alice);
+      assertEquals(Material.ENDER_CHEST, this.alice.getOpenInventory().getTopInventory().getItem(24).getType());
+      file.delete();
+      new java.io.File(this.plugin.getDataFolder(), "shop.yml.old").delete();
    }
 
    /** Clicks every slot (left, right, shift) in every crate menu and fails on any logged error. */
@@ -420,8 +465,6 @@ class CrateTest extends TestServer {
       menus.add(() -> new PlayerMenus.KeysMenu(this.crates, this.alice, null));
       menus.add(() -> new PlayerMenus.BuyKeysMenu(this.crates, this.alice, null));
       menus.add(() -> new PlayerMenus.BuyOffersMenu(this.crates, this.alice, this.common(), null));
-      menus.add(() -> new PlayerMenus.SellKeysMenu(this.crates, this.alice, null));
-      menus.add(() -> new PlayerMenus.SellAmountMenu(this.crates, this.alice, this.crates.key("rare"), null));
       menus.add(() -> new AdminMenus.Hub(this.crates, this.alice, null));
       menus.add(() -> new AdminMenus.CrateList(this.crates, this.alice, null));
       menus.add(() -> new AdminMenus.CrateEdit(this.crates, this.alice, this.crates.crate("rare"), null));

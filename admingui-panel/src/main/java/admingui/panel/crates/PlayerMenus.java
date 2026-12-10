@@ -19,7 +19,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-/** The player menus: crate list, reward preview, history, stored keys, and buying and selling keys. */
+/** The player menus: crate list, reward preview, history, your keys, and buying keys. */
 final class PlayerMenus {
    static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d, HH:mm", Locale.ENGLISH).withZone(ZoneId.systemDefault());
 
@@ -53,8 +53,13 @@ final class PlayerMenus {
       private final CrateService service;
 
       CratesMenu(CrateService service, Player viewer, Menu parent) {
-         super(viewer, 5, Messages.get(viewer, "crates.menu-title"), parent);
+         super(viewer, rowsFor(service.crates.size()), Messages.get(viewer, "crates.menu-title"), parent);
          this.service = service;
+      }
+
+      @Override
+      protected boolean tidy() {
+         return true;
       }
 
       @Override
@@ -108,10 +113,8 @@ final class PlayerMenus {
             });
          }
          if (this.service.shopEnabled) {
-            this.set(this.footer(6), ItemBuilder.of(Material.EMERALD).name(Messages.raw("crates.shop.buy-name")).build(),
+            this.set(this.footer(7), ItemBuilder.of(Material.EMERALD).name(Messages.raw("crates.shop.buy-name")).build(),
                click -> new BuyKeysMenu(this.service, this.viewer, this).open());
-            this.set(this.footer(7), ItemBuilder.of(Material.GOLD_NUGGET).name(Messages.raw("crates.shop.sell-name")).build(),
-               click -> new SellKeysMenu(this.service, this.viewer, this).open());
          }
          this.set(this.footer(8), balanceIcon(this.viewer));
       }
@@ -209,8 +212,13 @@ final class PlayerMenus {
       private final CrateService service;
 
       KeysMenu(CrateService service, Player viewer, Menu parent) {
-         super(viewer, 4, Messages.get(viewer, "crates.keys-title"), parent);
+         super(viewer, rowsFor(service.keys.size()), Messages.get(viewer, "crates.keys-title"), parent);
          this.service = service;
+      }
+
+      @Override
+      protected boolean tidy() {
+         return true;
       }
 
       @Override
@@ -228,7 +236,13 @@ final class PlayerMenus {
 
       @Override
       protected void onEntryClick(CrateKey key, Click click) {
-         this.service.withdrawKeys(this.viewer, key, click.shift() ? Integer.MAX_VALUE : 1);
+         // left: virtual -> physical, right: physical -> virtual; shift moves them all
+         int amount = click.shift() ? Integer.MAX_VALUE : 1;
+         if (click.right()) {
+            this.service.depositKeys(this.viewer, key, amount);
+         } else {
+            this.service.withdrawKeys(this.viewer, key, amount);
+         }
          this.refresh();
       }
 
@@ -243,6 +257,11 @@ final class PlayerMenus {
                this.refresh();
             });
          }
+         this.set(this.footer(7), ItemBuilder.of(Material.ENDER_EYE).name(Messages.raw("crates.keys.deposit-all-name"))
+            .lore(Messages.rawList("crates.keys.deposit-all-lore")).build(), click -> {
+            this.service.depositKeys(this.viewer, null, Integer.MAX_VALUE);
+            this.refresh();
+         });
       }
    }
 
@@ -252,8 +271,13 @@ final class PlayerMenus {
       private final CrateService service;
 
       BuyKeysMenu(CrateService service, Player viewer, Menu parent) {
-         super(viewer, 4, Messages.get(viewer, "crates.buy-title"), parent);
+         super(viewer, rowsFor((int) service.keys.values().stream().filter(CrateKey::buyable).count()), Messages.get(viewer, "crates.buy-title"), parent);
          this.service = service;
+      }
+
+      @Override
+      protected boolean tidy() {
+         return true;
       }
 
       @Override
@@ -281,12 +305,16 @@ final class PlayerMenus {
       }
    }
 
-   /** Single key and bundles for one key type. Every purchase goes through a confirm screen. */
+   /**
+    * Single key and bundles for one key type, plus a switch for how the keys arrive (virtual or physical). Every
+    * purchase goes through a confirm screen.
+    */
    static final class BuyOffersMenu extends Menu {
       private static final int[] SLOTS = {10, 11, 12, 13, 14, 15, 16};
       private final CrateService service;
       private final CrateKey key;
       private final Menu parent;
+      private boolean physical;
 
       BuyOffersMenu(CrateService service, Player viewer, CrateKey key, Menu parent) {
          super(viewer, 3, Messages.get(viewer, "crates.buy-offers-title", "!key", mini(key.name)));
@@ -297,17 +325,26 @@ final class PlayerMenus {
 
       @Override
       protected void render() {
-         this.set(4, balanceIcon(this.viewer));
+         this.set(26, balanceIcon(this.viewer));
          List<CrateKey.Bundle> offers = this.key.offers();
-         for (int i = 0; i < offers.size() && i < SLOTS.length; i++) {
+         int skip = Math.max(0, (SLOTS.length - offers.size()) / 2);
+         for (int i = 0; i < offers.size() && i + skip < SLOTS.length; i++) {
             CrateKey.Bundle offer = offers.get(i);
             ItemStack icon = this.offerIcon(offer);
-            this.set(SLOTS[i], icon, click -> ConfirmMenu.open(this.viewer, icon, () -> {
-               this.service.buy(this.viewer, this.key, offer);
+            boolean physical = this.physical;
+            this.set(SLOTS[i + skip], icon, click -> ConfirmMenu.open(this.viewer, icon, () -> {
+               this.service.buy(this.viewer, this.key, offer, physical);
                this.open();
             }, this::open));
          }
-         this.set(18, Gui.back(), click -> back(this.viewer, this.parent));
+         this.set(4, ItemBuilder.of(this.physical ? Material.TRIPWIRE_HOOK : Material.ENDER_EYE)
+            .name(Messages.raw(this.physical ? "crates.buy.mode-physical" : "crates.buy.mode-virtual"))
+            .lore(Messages.rawList(this.physical ? "crates.buy.mode-physical-lore" : "crates.buy.mode-virtual-lore"))
+            .lore(Messages.raw("crates.buy.mode-switch")).glow(true).build(), click -> {
+            this.physical = !this.physical;
+            this.refresh();
+         });
+         this.set(22, Gui.back(), click -> back(this.viewer, this.parent));
          this.fillEmpty(Gui.filler());
       }
 
@@ -316,109 +353,8 @@ final class PlayerMenus {
             .name(Messages.raw("crates.buy.offer-name"), "amount", String.valueOf(offer.amount()), "!key", mini(this.key.name))
             .lore(Messages.rawList("crates.buy.offer-lore"), "price", CrateService.money(offer.price()),
                "each", CrateService.money(offer.price() / offer.amount()), "balance", VaultHook.format(VaultHook.balance(this.viewer)))
+            .lore(Messages.raw(this.physical ? "crates.buy.delivered-physical" : "crates.buy.delivered-virtual"))
             .build();
-      }
-   }
-
-   // ---------------------------------------------------------------- sell keys
-
-   static final class SellKeysMenu extends PagedMenu<CrateKey> {
-      private final CrateService service;
-
-      SellKeysMenu(CrateService service, Player viewer, Menu parent) {
-         super(viewer, 4, Messages.get(viewer, "crates.sell-title"), parent);
-         this.service = service;
-      }
-
-      @Override
-      protected List<CrateKey> entries() {
-         return this.service.keys.values().stream().filter(CrateKey::sellable).toList();
-      }
-
-      @Override
-      protected ItemStack icon(CrateKey key) {
-         int have = this.service.totalKeys(this.viewer, key.id);
-         ItemBuilder builder = ItemBuilder.of(this.service.keyItem(key, 1)).amount(Math.max(1, Math.min(64, have))).lore("")
-            .lore(Messages.rawList("crates.sell.lore"), "price", CrateService.money(key.sellPrice), "have", String.valueOf(have),
-               "can", String.valueOf(this.service.sellable(this.viewer, key)), "max", String.valueOf(key.maxPerSale));
-         if (key.maxPerDay > 0) {
-            builder.lore(Messages.raw("crates.sell.daily-line"), "limit", String.valueOf(key.maxPerDay));
-         }
-         return builder.build();
-      }
-
-      @Override
-      protected void onEntryClick(CrateKey key, Click click) {
-         if (this.service.sellable(this.viewer, key) <= 0) {
-            Messages.send(this.viewer, "crates.no-keys-to-sell");
-            return;
-         }
-         new SellAmountMenu(this.service, this.viewer, key, this).open();
-      }
-
-      @Override
-      protected ItemStack emptyIcon() {
-         return ItemBuilder.of(Material.STRUCTURE_VOID).name(Messages.raw("crates.sell.none")).build();
-      }
-
-      @Override
-      protected void renderFooter() {
-         this.set(this.footer(8), balanceIcon(this.viewer));
-      }
-   }
-
-   /** Pick how many keys to sell; the total is shown on the confirm button before anything is sold. */
-   static final class SellAmountMenu extends Menu {
-      private final CrateService service;
-      private final CrateKey key;
-      private final Menu parent;
-      private int count = 1;
-
-      SellAmountMenu(CrateService service, Player viewer, CrateKey key, Menu parent) {
-         super(viewer, 3, Messages.get(viewer, "crates.sell-amount-title", "!key", mini(key.name)));
-         this.service = service;
-         this.key = key;
-         this.parent = parent;
-      }
-
-      @Override
-      protected void render() {
-         int max = this.service.sellable(this.viewer, this.key);
-         this.count = Math.max(1, Math.min(this.count, Math.max(1, max)));
-         String total = CrateService.money(this.key.sellPrice * this.count);
-         this.set(4, balanceIcon(this.viewer));
-         this.set(10, this.step(Material.RED_CONCRETE, -10), click -> this.change(-10));
-         this.set(11, this.step(Material.RED_STAINED_GLASS_PANE, -1), click -> this.change(-1));
-         this.set(13, ItemBuilder.of(this.service.keyItem(this.key, 1)).amount(Math.min(64, this.count))
-            .lore("").lore(Messages.rawList("crates.sell.amount-lore"), "count", String.valueOf(this.count), "price", total, "can", String.valueOf(max)).build());
-         this.set(15, this.step(Material.LIME_STAINED_GLASS_PANE, 1), click -> this.change(1));
-         this.set(16, this.step(Material.LIME_CONCRETE, 10), click -> this.change(10));
-         this.set(18, Gui.back(), click -> back(this.viewer, this.parent));
-         this.set(24, ItemBuilder.of(Material.CHEST).name(Messages.raw("shop.amount.max-name")).build(), click -> {
-            this.count = Math.max(1, this.service.sellable(this.viewer, this.key));
-            this.refresh();
-         });
-         if (max > 0) {
-            this.set(22, ItemBuilder.of(Material.GOLD_BLOCK).name(Messages.raw("crates.sell.confirm"), "count", String.valueOf(this.count), "!key", mini(this.key.name))
-               .lore(Messages.raw("crates.sell.confirm-lore"), "price", total).glow(true).build(), click -> {
-               this.service.sell(this.viewer, this.key, this.count);
-               if (this.service.sellable(this.viewer, this.key) <= 0) {
-                  back(this.viewer, this.parent);
-               } else {
-                  this.refresh();
-               }
-            });
-         }
-         this.fillEmpty(Gui.filler());
-      }
-
-      private ItemStack step(Material icon, int by) {
-         return ItemBuilder.of(icon).amount(Math.abs(by)).name(Messages.raw(by > 0 ? "shop.amount.add" : "shop.amount.remove"), "step", String.valueOf(Math.abs(by))).build();
-      }
-
-      private void change(int by) {
-         this.count += by;
-         this.refresh();
       }
    }
 }

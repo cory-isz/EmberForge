@@ -17,11 +17,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * {@code /crates} opens the crate menu. {@code /crate <preview|history|keys|claim|open|buy|sell>} for players, and
+ * {@code /crates} opens the crate menu. {@code /crate <preview|history|keys|deposit|claim|open|buy>} for players, and
  * {@code /crate <give|take|balance|set|remove|reload|admin>} for staff with {@code adminpanel.tools.crates}.
  */
 public final class CrateCommands implements TabExecutor {
-   private static final List<String> PLAYER = List.of("preview", "history", "keys", "claim", "open", "buy", "sell");
+   private static final List<String> PLAYER = List.of("preview", "history", "keys", "deposit", "claim", "open", "buy");
    private static final List<String> ADMIN = List.of("give", "take", "balance", "set", "remove", "reload", "admin");
    private final CrateService service;
 
@@ -80,6 +80,18 @@ public final class CrateCommands implements TabExecutor {
             }
          }
          case "keys" -> new PlayerMenus.KeysMenu(this.service, player, null).open();
+         case "deposit" -> {
+            // /crate deposit [key]: turns carried key items into virtual keys
+            CrateKey key = null;
+            if (args.length >= 2 && !args[1].equalsIgnoreCase("all")) {
+               key = this.service.keyOrCrateKey(args[1]);
+               if (key == null) {
+                  Messages.send(player, "crates.unknown-key", "key", args[1]);
+                  return true;
+               }
+            }
+            this.service.depositKeys(player, key, Integer.MAX_VALUE);
+         }
          case "claim" -> this.service.claim(player);
          case "open" -> {
             Crate crate = this.crateArg(player, args, 1);
@@ -87,13 +99,11 @@ public final class CrateCommands implements TabExecutor {
                this.service.open(player, crate, false);
             }
          }
-         case "buy", "sell" -> {
+         case "buy" -> {
             if (!this.service.shopEnabled) {
                Messages.send(player, "crates.shop-disabled");
-            } else if (sub.equals("buy")) {
-               new PlayerMenus.BuyKeysMenu(this.service, player, null).open();
             } else {
-               new PlayerMenus.SellKeysMenu(this.service, player, null).open();
+               new PlayerMenus.BuyKeysMenu(this.service, player, null).open();
             }
          }
          default -> Messages.send(player, admin ? "crates.usage-admin" : "crates.usage");
@@ -226,6 +236,9 @@ public final class CrateCommands implements TabExecutor {
          String sub = args[0].toLowerCase(Locale.ROOT);
          if (args.length == 2 && Stream.of("preview", "open", "set").anyMatch(sub::equals)) {
             options.addAll(this.service.crates.keySet());
+         } else if (args.length == 2 && sub.equals("deposit")) {
+            options.add("all");
+            options.addAll(this.service.keys.keySet());
          } else if (args.length == 2 && admin && Stream.of("give", "take", "balance", "history").anyMatch(sub::equals)) {
             Bukkit.getOnlinePlayers().forEach(p -> options.add(p.getName()));
          } else if (args.length == 3 && admin && (sub.equals("give") || sub.equals("take"))) {

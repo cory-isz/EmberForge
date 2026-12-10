@@ -6,7 +6,7 @@ import java.util.Map;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
-/** A kind of key: how it looks, and how it is bought from and sold back to the shop. */
+/** A kind of key: how it looks and how it is bought from the shop. */
 public final class CrateKey {
    /** One shop offer: {@code amount} keys for {@code price}. */
    public record Bundle(int amount, double price) {
@@ -23,13 +23,6 @@ public final class CrateKey {
    double buyPrice = 1000.0;
    /** Extra offers besides a single key, e.g. 5 keys for a discount. */
    List<Bundle> bundles = new ArrayList<>();
-
-   boolean sellEnabled;
-   double sellPrice;
-   /** Most keys sold in one sale. */
-   int maxPerSale = 64;
-   /** Most keys one player may sell per day (server time), 0 for no limit. */
-   int maxPerDay;
 
    CrateKey(String id) {
       this.id = id;
@@ -48,16 +41,8 @@ public final class CrateKey {
       return this.buyEnabled && this.buyPrice >= 0.0;
    }
 
-   public boolean sellable() {
-      return this.sellEnabled && this.sellPrice >= 0.0;
-   }
-
    public double buyPrice() {
       return this.buyPrice;
-   }
-
-   public double sellPrice() {
-      return this.sellPrice;
    }
 
    /** Every buy offer: a single key first, then the bundles. */
@@ -92,10 +77,6 @@ public final class CrateKey {
             key.bundles.add(new Bundle(Math.min(amount, 2304), price));
          }
       }
-      key.sellEnabled = section.getBoolean("sell.enabled", false);
-      key.sellPrice = section.getDouble("sell.price", 0.0);
-      key.maxPerSale = Math.max(1, section.getInt("sell.max-per-sale", 64));
-      key.maxPerDay = Math.max(0, section.getInt("sell.max-per-day", 0));
       return key;
    }
 
@@ -112,9 +93,5 @@ public final class CrateKey {
          bundles.add(Map.of("amount", bundle.amount(), "price", bundle.price()));
       }
       section.set("buy.bundles", bundles);
-      section.set("sell.enabled", this.sellEnabled);
-      section.set("sell.price", this.sellPrice);
-      section.set("sell.max-per-sale", this.maxPerSale);
-      section.set("sell.max-per-day", this.maxPerDay);
    }
 }

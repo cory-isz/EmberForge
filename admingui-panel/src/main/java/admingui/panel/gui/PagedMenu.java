@@ -33,6 +33,29 @@ public abstract class PagedMenu<T> extends Menu {
       return Gui.empty();
    }
 
+   /**
+    * Return true to lay entries out neatly: each row of entries is centered, and when the page has spare rows
+    * the entries sit in the middle instead of the top. Pair it with {@link #rowsFor(int)} for a menu that fits.
+    */
+   protected boolean tidy() {
+      return false;
+   }
+
+   /** Menu rows that fit {@code count} entries with a spare row above them and the button row below (3 to 6). */
+   public static int rowsFor(int count) {
+      int used = Math.max(1, (count + 8) / 9);
+      return Math.min(6, used + 2);
+   }
+
+   /** Where entry {@code index} (of {@code shown} on this page) goes when the menu is tidy. */
+   static int tidySlot(int index, int shown, int entryRows) {
+      int usedRows = (shown + 8) / 9;
+      int top = Math.max(0, (entryRows - usedRows + 1) / 2);
+      int row = index / 9;
+      int inRow = Math.min(9, shown - row * 9);
+      return (top + row) * 9 + (9 - inRow) / 2 + index % 9;
+   }
+
    /** Slot in the bottom row, 0-8. */
    protected final int footer(int column) {
       return this.size() - 9 + column;
@@ -46,12 +69,14 @@ public abstract class PagedMenu<T> extends Menu {
       this.page = Math.max(0, Math.min(this.page, pages - 1));
 
       int start = this.page * perPage;
-      for (int i = 0; i < perPage && start + i < entries.size(); i++) {
+      int shown = Math.max(0, Math.min(perPage, entries.size() - start));
+      boolean tidy = this.tidy();
+      for (int i = 0; i < shown; i++) {
          T entry = entries.get(start + i);
-         this.set(i, this.icon(entry), click -> this.onEntryClick(entry, click));
+         this.set(tidy ? tidySlot(i, shown, perPage / 9) : i, this.icon(entry), click -> this.onEntryClick(entry, click));
       }
       if (entries.isEmpty()) {
-         this.set(perPage / 2, this.emptyIcon());
+         this.set(tidy ? (perPage / 9 / 2) * 9 + 4 : perPage / 2, this.emptyIcon());
       }
 
       if (this.page > 0) {

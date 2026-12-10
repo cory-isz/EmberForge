@@ -42,8 +42,6 @@ final class CrateData {
       final Deque<History> history = new ArrayDeque<>();
       final Set<String> won = new HashSet<>();
       Pending pending;
-      String soldDay = "";
-      final Map<String, Integer> soldToday = new HashMap<>();
       int opened;
 
       int keys(String key) {
@@ -171,13 +169,6 @@ final class CrateData {
       if (section.isConfigurationSection("pending")) {
          data.pending = new Pending(section.getString("pending.crate"), section.getString("pending.reward"), section.getString("pending.key"));
       }
-      data.soldDay = section.getString("sold-day", "");
-      ConfigurationSection sold = section.getConfigurationSection("sold-today");
-      if (sold != null) {
-         for (String key : sold.getKeys(false)) {
-            data.soldToday.put(key, sold.getInt(key));
-         }
-      }
       data.opened = section.getInt("opened");
       return data;
    }
@@ -224,12 +215,6 @@ final class CrateData {
             section.set("pending.crate", data.pending.crate());
             section.set("pending.reward", data.pending.reward());
             section.set("pending.key", data.pending.key());
-         }
-         if (!data.soldToday.isEmpty()) {
-            section.set("sold-day", data.soldDay);
-            for (Map.Entry<String, Integer> sold : data.soldToday.entrySet()) {
-               section.set("sold-today." + sold.getKey(), sold.getValue());
-            }
          }
          if (data.opened > 0) {
             section.set("opened", data.opened);
