@@ -556,6 +556,15 @@ public final class CrateService implements Listener {
       return pool.get(pool.size() - 1);
    }
 
+   static boolean hasFreeSlot(Player player) {
+      for (ItemStack item : player.getInventory().getStorageContents()) {
+         if (item == null || item.getType().isAir()) {
+            return true;
+         }
+      }
+      return false;
+   }
+
    /** Why the player can't open the crate (a messages.yml key), or null if they can (ignoring keys). */
    String blocker(Player player, Crate crate, boolean atCrate) {
       if (this.opening.containsKey(player.getUniqueId())) {
@@ -579,7 +588,7 @@ public final class CrateService implements Listener {
       if (this.pool(player.getUniqueId(), crate).isEmpty()) {
          return "crates.empty";
       }
-      if (this.requireFreeSlot && player.getInventory().firstEmpty() < 0) {
+      if (this.requireFreeSlot && !hasFreeSlot(player)) {
          return "crates.inventory-full";
       }
       return null;
@@ -1029,7 +1038,7 @@ public final class CrateService implements Listener {
    public static void openAdmin(Player viewer, Menu parent) {
       CrateService service = instance;
       if (service == null) {
-         Messages.send(viewer, "crates.off");
+         Messages.send(viewer, "crates.turned-off");
       } else if (AdminMenus.guard(viewer)) {
          new AdminMenus.Hub(service, viewer, parent).open();
       }

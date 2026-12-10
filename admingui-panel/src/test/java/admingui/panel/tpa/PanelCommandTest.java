@@ -84,13 +84,14 @@ class PanelCommandTest {
       expected.put(10, org.bukkit.Material.PLAYER_HEAD);
       expected.put(12, org.bukkit.Material.COMMAND_BLOCK);
       expected.put(28, org.bukkit.Material.CRAFTING_TABLE);
+      expected.put(34, org.bukkit.Material.ENDER_CHEST);
       expected.forEach((slot, material) -> org.junit.jupiter.api.Assertions.assertEquals(material, panel.getItem(slot).getType(), "slot " + slot));
 
-      // no two buttons share a slot: header + 20 tools + 6 extras + close are all on screen
+      // no two buttons share a slot: header + 21 tools (crates included) + 6 extras + close are all on screen
       long buttons = java.util.stream.IntStream.range(0, panel.getSize())
          .filter(slot -> panel.getItem(slot) != null && !panel.getItem(slot).getType().name().endsWith("STAINED_GLASS_PANE"))
          .count();
-      org.junit.jupiter.api.Assertions.assertEquals(28, buttons);
+      org.junit.jupiter.api.Assertions.assertEquals(29, buttons);
    }
 
    @Test

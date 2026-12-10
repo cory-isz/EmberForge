@@ -905,7 +905,7 @@ crates:
   unknown-player: "<prefix><red><white><player></white> has never played here."
   bad-amount: "<prefix><red>The amount has to be a whole number from 1 to 100000."
   no-permission: "<prefix><red>You don't have permission to use that crate."
-  off: "<prefix><red>Crates are turned off in config.yml (crates.enabled)."
+  turned-off: "<prefix><red>Crates are turned off in config.yml (crates.enabled)."
   shop-disabled: "<prefix><red>Buying and selling keys is turned off right now."
   balance-header: "<prefix><gold>Keys of <white><player></white>:"
   balance-line: "<dark_gray> - <key><gray>: <white><stored></white> stored, <white><carried></white> in inventory"
