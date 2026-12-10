@@ -96,7 +96,7 @@ public final class VanishService implements Listener {
          this.data.setVanished(this.vanished);
       }
       this.refresh(player);
-      Messages.send(player, on ? "vanish.on" : "vanish.off");
+      Messages.send(player, on ? "vanish.hidden" : "vanish.visible");
       if (changed) {
          for (Player staff : Bukkit.getOnlinePlayers()) {
             if (staff != player && staff.hasPermission("adminpanel.vanish.see")) {

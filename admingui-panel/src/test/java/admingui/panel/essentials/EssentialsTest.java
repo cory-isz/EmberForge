@@ -29,11 +29,36 @@ class EssentialsTest {
    private PlayerMock player;
    private PlayerMock admin;
 
+   private final List<String> log = new ArrayList<>();
+   private final java.util.logging.Handler logHandler = new java.util.logging.Handler() {
+      @Override
+      public void publish(java.util.logging.LogRecord record) {
+         if (record.getLevel().intValue() >= java.util.logging.Level.WARNING.intValue()) {
+            EssentialsTest.this.log.add(record.getMessage() + (record.getThrown() == null ? "" : " " + record.getThrown()));
+         }
+      }
+
+      @Override
+      public void flush() {
+      }
+
+      @Override
+      public void close() {
+      }
+   };
+
+   /** What the player got and what the plugin logged, for failure messages. */
+   private String why(PlayerMock p) {
+      return "messages=" + drain(p) + " log=" + this.log;
+   }
+
    @BeforeEach
    void start() {
+      java.util.logging.Logger.getLogger("").addHandler(this.logHandler);
       this.server = MockBukkit.mock();
       this.plugin = MockBukkit.load(TpaMain.class);
       this.plugin.getConfig().set("essentials.warmup-seconds", 0);
+      this.plugin.getConfig().set("auth.enabled", false); // the login system would freeze the test players
       this.world = this.server.addSimpleWorld("essentials_test");
       this.player = this.server.addPlayer("Steve");
       this.admin = this.server.addPlayer("Admin");
@@ -45,6 +70,7 @@ class EssentialsTest {
 
    @AfterEach
    void stop() {
+      java.util.logging.Logger.getLogger("").removeHandler(this.logHandler);
       MockBukkit.unmock();
    }
 
@@ -70,7 +96,7 @@ class EssentialsTest {
       HomeService homes = EssentialsModule.get().homes();
       this.player.teleport(this.at(10, 64, 10));
       this.player.performCommand("sethome");
-      assertEquals(List.of("home"), homes.homes(this.player.getUniqueId()));
+      assertEquals(List.of("home"), homes.homes(this.player.getUniqueId()), () -> this.why(this.player));
 
       this.player.teleport(this.at(100, 70, 100));
       this.player.performCommand("home");
@@ -106,7 +132,7 @@ class EssentialsTest {
       this.admin.performCommand("setspawn");
       this.player.teleport(this.at(-20, 64, 30));
       this.player.performCommand("spawn");
-      assertTrue(same(this.at(50, 80, 50), this.player.getLocation()), "at spawn");
+      assertTrue(same(this.at(50, 80, 50), this.player.getLocation()), () -> "at spawn " + this.player.getLocation() + " " + this.why(this.player) + " admin=" + drain(this.admin));
 
       this.player.performCommand("back");
       assertTrue(same(this.at(-20, 64, 30), this.player.getLocation()), "back where they were");
@@ -117,7 +143,7 @@ class EssentialsTest {
       PlayerMock otherAdmin = this.server.addPlayer("Mod");
       otherAdmin.setOp(true);
       this.admin.performCommand("vanish");
-      assertFalse(this.player.canSee(this.admin), "players can't see vanished staff");
+      assertFalse(this.player.canSee(this.admin), () -> "players can't see vanished staff " + this.why(this.admin));
       assertTrue(otherAdmin.canSee(this.admin), "staff still see them");
 
       this.admin.performCommand("vanish");
@@ -130,7 +156,8 @@ class EssentialsTest {
       PlayerCommandPreprocessEvent event = new PlayerCommandPreprocessEvent(this.player, "/home");
       this.server.getPluginManager().callEvent(event);
       assertTrue(event.isCancelled());
-      assertTrue(String.join(" ", drain(this.player)).contains("turned off"));
+      List<String> got = drain(this.player);
+      assertTrue(String.join(" ", got).contains("turned off"), () -> got + " log=" + this.log);
 
       Features.set(Features.Module.HOMES, true);
       PlayerCommandPreprocessEvent again = new PlayerCommandPreprocessEvent(this.player, "/home");
@@ -164,7 +191,8 @@ class EssentialsTest {
    @Test
    void staffChatOneMessage() {
       this.admin.performCommand("staffchat hello team");
-      assertTrue(String.join(" ", drain(this.admin)).contains("hello team"), "staff see it");
+      List<String> got = drain(this.admin);
+      assertTrue(String.join(" ", got).contains("hello team"), () -> "staff see it " + got + " log=" + this.log);
       assertFalse(String.join(" ", drain(this.player)).contains("hello team"), "players don't");
    }
 

@@ -1394,8 +1394,8 @@ back:
   teleported: "<prefix><green>Back to <white><place></white>."
 
 vanish:
-  on: "<prefix><green>You are vanished. Players can't see you."
-  off: "<prefix><yellow>You are visible again."
+  hidden: "<prefix><green>You are vanished. Players can't see you."
+  visible: "<prefix><yellow>You are visible again."
   other-on: "<prefix><green><white><player></white> is vanished."
   other-off: "<prefix><yellow><white><player></white> is visible again."
   staff-on: "<prefix><gray><white><player></white> vanished."
