@@ -34,6 +34,14 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class ShopService implements Listener {
    private static ShopService instance;
 
+   /** Bump when the default category layout changes; older shop.yml files get the new slots on load. */
+   static final int LAYOUT_VERSION = 2;
+   /** Where each default category sits in layout 2. {@code keys} (the old CoreCrates keys) is hidden: crates have one button now. */
+   private static final Map<String, Integer> LAYOUT_SLOTS = Map.ofEntries(
+      Map.entry("blocks", 10), Map.entry("wood", 11), Map.entry("decoration", 12), Map.entry("ores", 13), Map.entry("farming", 14),
+      Map.entry("food", 15), Map.entry("mobs", 16), Map.entry("redstone", 20), Map.entry("tools", 21), Map.entry("utility", 22),
+      Map.entry("spawners", 23), Map.entry("keys", -1));
+
    private final JavaPlugin plugin;
    private String title;
    private int rows;
@@ -107,6 +115,9 @@ public final class ShopService implements Listener {
          this.plugin.saveResource("shop.yml", false);
       }
       YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
+      if (yaml.getInt("layout-version", 1) < LAYOUT_VERSION) {
+         this.upgradeLayout(file, yaml);
+      }
       this.title = yaml.getString("title", "<dark_gray>Shop");
       this.rows = Math.max(1, Math.min(6, yaml.getInt("rows", 3)));
       this.categories.clear();
@@ -147,6 +158,31 @@ public final class ShopService implements Listener {
          }
          this.categories.put(id.toLowerCase(Locale.ROOT), new Category(id.toLowerCase(Locale.ROOT), category.getInt("slot", -1),
             category.getString("icon", "CHEST"), category.getString("name", id), List.copyOf(items)));
+      }
+   }
+
+   /**
+    * Moves the default categories of an older shop.yml to the tidy layout (prices and items are left alone).
+    * A copy of the old file is kept as shop.yml.old.
+    */
+   private void upgradeLayout(File file, YamlConfiguration yaml) {
+      ConfigurationSection section = yaml.getConfigurationSection("categories");
+      if (section != null) {
+         for (Map.Entry<String, Integer> entry : LAYOUT_SLOTS.entrySet()) {
+            if (section.isConfigurationSection(entry.getKey())) {
+               section.set(entry.getKey() + ".slot", entry.getValue());
+            }
+         }
+      }
+      yaml.set("rows", Math.max(4, yaml.getInt("rows", 3)));
+      yaml.set("layout-version", LAYOUT_VERSION);
+      try {
+         java.nio.file.Files.copy(file.toPath(), new File(file.getParentFile(), "shop.yml.old").toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+         yaml.save(file);
+         this.plugin.getLogger().info("shop.yml: moved the shop categories to the new layout (old file kept as shop.yml.old).");
+      } catch (java.io.IOException error) {
+         this.plugin.getLogger().log(java.util.logging.Level.WARNING, "shop.yml: couldn't save the new layout; using it until the next restart", error);
       }
    }
 
@@ -407,6 +443,14 @@ public final class ShopService implements Listener {
             .name(Messages.raw("shop.balance-name"), "balance", VaultHook.format(VaultHook.balance(this.viewer)))
             .build());
          this.set(this.size() - 1, Gui.close(), click -> this.close());
+         admingui.panel.crates.CrateService crates = admingui.panel.crates.CrateService.get();
+         if (crates != null) {
+            for (admingui.panel.crates.CrateService.ShopButton button : crates.shopButtons(this.viewer, this)) {
+               if (button.slot() >= 0 && button.slot() < this.size() && this.getInventory().getItem(button.slot()) == null) {
+                  this.set(button.slot(), button.icon(), button.action());
+               }
+            }
+         }
          this.fillEmpty(Gui.filler());
       }
    }
@@ -415,8 +459,13 @@ public final class ShopService implements Listener {
       private final Category category;
 
       ItemsMenu(Player viewer, Category category, Menu parent) {
-         super(viewer, 6, Text.parse(viewer, category.name()), parent);
+         super(viewer, rowsFor(category.items().size()), Text.parse(viewer, category.name()), parent);
          this.category = category;
+      }
+
+      @Override
+      protected boolean tidy() {
+         return true;
       }
 
       @Override

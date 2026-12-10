@@ -2,6 +2,8 @@ package admingui.panel.extras;
 
 import admingui.panel.auction.AuctionCommand;
 import admingui.panel.auction.AuctionHouse;
+import admingui.panel.crates.CrateCommands;
+import admingui.panel.crates.CrateService;
 import admingui.panel.economy.EconomyCommands;
 import admingui.panel.economy.EconomyStore;
 import admingui.panel.economy.ShopCommands;
@@ -17,7 +19,7 @@ import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Starts, reloads and stops the economy, shop, daily rewards and quests. */
+/** Starts, reloads and stops the economy, shop, auction house, crates, daily rewards and quests. */
 public final class Modules {
    private static EconomyStore economy;
    private static ShopService shop;
@@ -27,6 +29,7 @@ public final class Modules {
    private static QuestListener questListener;
    private static AuctionHouse auctions;
    private static admingui.panel.settings.PlayerSettings settings;
+   private static CrateService crates;
 
    private Modules() {
    }
@@ -70,6 +73,16 @@ public final class Modules {
       }
 
       try {
+         if (plugin.getConfig().getBoolean("crates.enabled", true)) {
+            crates = new CrateService(plugin);
+            crates.start();
+            new CrateCommands(crates).register(plugin);
+         }
+      } catch (Throwable error) {
+         plugin.getLogger().log(Level.SEVERE, "Crates failed to start", error);
+      }
+
+      try {
          settings = admingui.panel.settings.SettingsCommand.start(plugin);
       } catch (Throwable error) {
          plugin.getLogger().log(Level.SEVERE, "Player settings failed to start", error);
@@ -87,9 +100,16 @@ public final class Modules {
       if (quests != null) {
          quests.reload();
       }
+      if (crates != null) {
+         crates.reload();
+      }
    }
 
    public static void shutdown() {
+      if (crates != null) {
+         crates.shutdown();
+         crates = null;
+      }
       if (settings != null) {
          settings.shutdown();
       }

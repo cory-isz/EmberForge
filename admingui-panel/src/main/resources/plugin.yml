@@ -158,6 +158,11 @@ commands:
   menu:
     description: Open the server menu (or /menu <name> for a custom menu)
     aliases: [servermenu, cmenu]
+  crates:
+    description: Open the crate menu
+    aliases: [cratesmenu]
+  crate:
+    description: Crates and keys (/crate preview|open|history|keys|claim|buy|sell, staff give|take|balance|set|remove|reload|admin)
   agp:
     description: AdminGUIPanel admin (/agp reload)
     aliases: [agpreload]
@@ -288,6 +293,12 @@ permissions:
     default: op
   adminpanel.quests.admin:
     description: /quests reset <player>
+    default: op
+  adminpanel.crates.use:
+    description: Use /crates and open crates
+    default: true
+  adminpanel.tools.crates:
+    description: Crate Management in the panel and /crate give|take|balance|set|remove|reload|admin
     default: op
   adminpanel.rtp.use:
     description: Use /rtp
@@ -496,6 +507,7 @@ permissions:
       adminpanel.tools.clearinv.others: true
       adminpanel.tools.cleararrows.others: true
       adminpanel.tools.kill.others: true
+      adminpanel.tools.crates: true
   adminpanel.tools.players:
     default: op
   adminpanel.tools.worlds:

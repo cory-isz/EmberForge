@@ -74,7 +74,7 @@ class PanelCommandTest {
       org.bukkit.inventory.Inventory panel = this.admin.getOpenInventory().getTopInventory();
       java.util.Map<Integer, org.bukkit.Material> expected = new java.util.LinkedHashMap<>();
       // the panel's own extras buttons
-      expected.put(AdminMenu.SLOT_RANKS, org.bukkit.Material.NETHER_STAR);
+      expected.put(AdminMenu.SLOT_RANKS, org.bukkit.Material.GOLDEN_HELMET);
       expected.put(AdminMenu.SLOT_NAME_COLOR, org.bukkit.Material.NAME_TAG);
       expected.put(AdminMenu.SLOT_KITS, org.bukkit.Material.CHEST);
       expected.put(AdminMenu.SLOT_RTP, org.bukkit.Material.ENDER_PEARL);
@@ -84,13 +84,16 @@ class PanelCommandTest {
       expected.put(10, org.bukkit.Material.PLAYER_HEAD);
       expected.put(12, org.bukkit.Material.COMMAND_BLOCK);
       expected.put(28, org.bukkit.Material.CRAFTING_TABLE);
+      expected.put(16, org.bukkit.Material.TRIPWIRE_HOOK);
+      expected.put(29, org.bukkit.Material.ENDER_CHEST);
+      expected.put(9, org.bukkit.Material.LIGHT_BLUE_STAINED_GLASS_PANE);
       expected.forEach((slot, material) -> org.junit.jupiter.api.Assertions.assertEquals(material, panel.getItem(slot).getType(), "slot " + slot));
 
-      // no two buttons share a slot: header + 20 tools + 6 extras + close are all on screen
+      // no two buttons share a slot: header + 21 tools (crates included) + 6 extras + close are all on screen
       long buttons = java.util.stream.IntStream.range(0, panel.getSize())
          .filter(slot -> panel.getItem(slot) != null && !panel.getItem(slot).getType().name().endsWith("STAINED_GLASS_PANE"))
          .count();
-      org.junit.jupiter.api.Assertions.assertEquals(28, buttons);
+      org.junit.jupiter.api.Assertions.assertEquals(29, buttons);
    }
 
    @Test
