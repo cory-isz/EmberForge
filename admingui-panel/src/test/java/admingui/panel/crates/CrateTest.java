@@ -286,8 +286,10 @@ class CrateTest extends TestServer {
 
       // without that rule the prize waits in /crate claim
       this.crates.requireFreeSlot = false;
+      messages(this.alice);
       assertTrue(this.crates.open(this.alice, crate, false));
-      assertEquals(1, this.crates.data.existing(this.alice.getUniqueId()).unclaimed.size());
+      assertEquals(1, this.crates.data.existing(this.alice.getUniqueId()).unclaimed.size(),
+         () -> java.util.Arrays.toString(this.alice.getInventory().getContents()) + " " + messages(this.alice));
       this.crates.claim(this.alice);
       assertEquals(1, this.crates.data.existing(this.alice.getUniqueId()).unclaimed.size());
       this.alice.getInventory().setItem(0, null);
