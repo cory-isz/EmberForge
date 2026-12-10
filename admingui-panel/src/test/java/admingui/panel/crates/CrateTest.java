@@ -275,6 +275,10 @@ class CrateTest extends TestServer {
             this.alice.getInventory().setItem(slot, new ItemStack(Material.STONE, 64));
          }
       }
+      // the test server's addItem also uses armor and off-hand slots, so fill those too
+      this.alice.getInventory().setArmorContents(new ItemStack[]{new ItemStack(Material.STONE), new ItemStack(Material.STONE),
+         new ItemStack(Material.STONE), new ItemStack(Material.STONE)});
+      this.alice.getInventory().setItemInOffHand(new ItemStack(Material.STONE, 64));
       // needs a free slot by default, and the key isn't used
       int before = this.crates.totalKeys(this.alice, "common");
       assertFalse(this.crates.open(this.alice, crate, false));
