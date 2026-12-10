@@ -162,3 +162,7 @@ auction:
   announce-listings: false
   blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW,
     LIGHT, DEBUG_STICK, KNOWLEDGE_BOOK, SPAWNER, TRIAL_SPAWNER, END_PORTAL_FRAME]
+
+crates:
+  # Crates and keys (/crates, /crate). Crates, keys and prizes are set up in crates.yml or in game.
+  enabled: true

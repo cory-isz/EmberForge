@@ -407,6 +407,14 @@ public final class ShopService implements Listener {
             .name(Messages.raw("shop.balance-name"), "balance", VaultHook.format(VaultHook.balance(this.viewer)))
             .build());
          this.set(this.size() - 1, Gui.close(), click -> this.close());
+         admingui.panel.crates.CrateService crates = admingui.panel.crates.CrateService.get();
+         if (crates != null) {
+            for (admingui.panel.crates.CrateService.ShopButton button : crates.shopButtons(this.viewer, this)) {
+               if (button.slot() >= 0 && button.slot() < this.size() && this.getInventory().getItem(button.slot()) == null) {
+                  this.set(button.slot(), button.icon(), button.action());
+               }
+            }
+         }
          this.fillEmpty(Gui.filler());
       }
    }

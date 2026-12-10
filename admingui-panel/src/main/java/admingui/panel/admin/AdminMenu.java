@@ -114,6 +114,8 @@ public final class AdminMenu extends Menu {
       });
       this.tool(33, "clearinv", ItemBuilder.of(Material.LAVA_BUCKET).name("&4&lClear My Inventory").build(),
          c -> ConfirmMenu.open(p, ItemBuilder.of(Material.LAVA_BUCKET).name("&cClear your inventory?").build(), () -> p.getInventory().clear(), this::open));
+      this.tool(34, "crates", ItemBuilder.of(Material.ENDER_CHEST).name("&6&lCrate Management").lore("&7Crates, prizes, keys and players").build(),
+         c -> admingui.panel.crates.CrateService.openAdmin(p, this));
 
       this.set(49, Gui.close(), c -> this.close());
       MainMenuInjector.decorate(this.getInventory(), p);

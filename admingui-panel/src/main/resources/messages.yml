@@ -896,3 +896,462 @@ settings:
     lore:
       - "<gray>Come along when a teammate"
       - "<gray>starts a team random teleport."
+
+crates:
+  usage: "<prefix><gray>Usage: <white>/crates</white>, <white>/crate preview|open <crate></white>, <white>/crate history|keys|claim|buy|sell</white>"
+  usage-admin: "<prefix><gray>Usage: <white>/crate give|take <player> <crate|key> [amount]</white>, <white>/crate balance [player]</white>, <white>/crate set <crate></white>, <white>/crate remove|reload|admin</white>"
+  unknown-crate: "<prefix><red>There's no crate called <white><crate></white>."
+  unknown-key: "<prefix><red>There's no key or crate called <white><key></white>."
+  unknown-player: "<prefix><red><white><player></white> has never played here."
+  bad-amount: "<prefix><red>The amount has to be a whole number from 1 to 100000."
+  no-permission: "<prefix><red>You don't have permission to use that crate."
+  off: "<prefix><red>Crates are turned off in config.yml (crates.enabled)."
+  shop-disabled: "<prefix><red>Buying and selling keys is turned off right now."
+  balance-header: "<prefix><gold>Keys of <white><player></white>:"
+  balance-line: "<dark_gray> - <key><gray>: <white><stored></white> stored, <white><carried></white> in inventory"
+  keys-received: "<prefix><green>You got <white><amount>x</white> <key><green>."
+  keys-stored: "<prefix><yellow>Your inventory was full, so <white><amount></white> key(s) went to your key storage. Get them with <white>/crate keys</white>."
+  no-stored-keys: "<prefix><red>You have no stored keys of that type."
+  inventory-full: "<prefix><red>Make room in your inventory first."
+  keys-withdrawn: "<prefix><green>Took <white><amount>x</white> <key><green> out of storage."
+  offer-changed: "<prefix><red>That offer just changed. Please look at the new price."
+  cannot-afford: "<prefix><red>That costs <white><price></white>, but you have <white><balance></white>."
+  bought: "<prefix><green>You bought <white><amount>x</white> <key><green> for <white><price></white>."
+  not-sellable: "<prefix><red>These keys can't be sold."
+  creative: "<prefix><red>You can't do that in creative mode."
+  sell-daily-limit: "<prefix><red>You can sell at most <white><limit></white> of these keys a day. Try again tomorrow."
+  no-keys-to-sell: "<prefix><red>You don't have any of these keys to sell."
+  sold: "<prefix><green>You sold <white><amount>x</white> <key><green> for <white><price></white>."
+  already-opening: "<prefix><red>You're already opening a crate."
+  disabled: "<prefix><red><crate><red> is turned off right now."
+  open-at-crate: "<prefix><red>Open <crate><red> at the crate itself."
+  broken: "<prefix><red><crate><red> isn't set up right. Please tell staff."
+  empty: "<prefix><red><crate><red> has no prizes left for you."
+  no-key: "<prefix><red>You need a <key><red> to open <crate><red>."
+  won: "<prefix><green>You won <reward> <dark_gray>(<rarity><dark_gray>)<green> from <crate><green>!"
+  broadcast: "<prefix><white><player></white><gray> won <reward> <dark_gray>(<rarity><dark_gray>)<gray> from <crate><gray>!"
+  prize-stored: "<prefix><yellow>Your inventory was full, so your prize is waiting for you. Get it with <white>/crate claim</white>."
+  refunded: "<prefix><yellow>The prize you were opening was removed, so you got your key back."
+  nothing-to-claim: "<prefix><gray>You have no prizes waiting."
+  claimed: "<prefix><green>You claimed <white><amount></white> prize(s)."
+  claimed-some: "<prefix><yellow>You claimed <white><amount></white> prize(s). Make room for the rest and use <white>/crate claim</white> again."
+  protected: "<prefix><red>This crate is protected."
+  unclaimed-reminder: "<prefix><yellow>You have <white><amount></white> crate prize(s) waiting. Use <white>/crate claim</white>."
+  menu-title: "<dark_gray>Crates"
+  preview-title: "<dark_gray>Prizes: <crate>"
+  history-title: "<dark_gray>Crate history: <player>"
+  keys-title: "<dark_gray>Your keys"
+  buy-title: "<dark_gray>Buy keys"
+  buy-offers-title: "<dark_gray>Buy <key>"
+  sell-title: "<dark_gray>Sell keys"
+  sell-amount-title: "<dark_gray>Sell <key>"
+  opening-title: "<dark_gray>Opening <crate>"
+  opening-marker: "<yellow>▼ Your prize ▲"
+  preview-button: "<aqua>See all prizes"
+  open-again: "<green><bold>Open another"
+  open-again-lore:
+    - "<gray>Keys left: <white><keys>"
+  open-button: "<green><bold>Open this crate"
+  history-button: "<yellow><bold>Your history"
+  keys-button: "<yellow><bold>Your keys"
+  claim-button: "<gold><bold>Claim prizes <gray>(<white><amount></white>)"
+  list:
+    key-line: "<gray>Key: <key> <gray>(you have <white><keys></white>)"
+    rewards-line: "<gray>Prizes: <white><count>"
+    available: "<green>Available"
+    unavailable: "<red>Turned off"
+    at-crate-only: "<yellow>Open it at the crate"
+    help:
+      - "<dark_gray>Left-click to open, right-click to see prizes"
+  preview:
+    chance: "<gray>Chance: <white><chance>"
+    once: "<aqua>Can only be won once"
+    already-won: "<red>You already won this"
+  history:
+    crate: "<gray>Crate: <white><crate>"
+    time: "<gray>When: <white><time>"
+    total: "<gold>Crates opened: <white><opened>"
+  keys:
+    lore:
+      - ""
+      - "<gray>In your inventory: <white><carried>"
+      - "<gray>In storage: <white><stored>"
+      - "<dark_gray>Click to take 1 out of storage"
+      - "<dark_gray>Shift-click to take as many as fit"
+  buy:
+    offer-line: "<gray><white><amount>x</white> for <gold><price>"
+    help:
+      - "<dark_gray>Click to see offers"
+    offer-name: "<green><bold>Buy <amount>x</bold> <key>"
+    offer-lore:
+      - "<gray>Price: <gold><price>"
+      - "<gray>Each: <white><each>"
+      - "<gray>Your balance: <white><balance>"
+      - ""
+      - "<yellow>Click to buy (you'll confirm first)"
+  sell:
+    lore:
+      - "<gray>Sell price: <gold><price></gold> each"
+      - "<gray>You have: <white><have>"
+      - "<gray>You can sell now: <white><can></white> (max <max> at once)"
+    daily-line: "<gray>Daily limit: <white><limit>"
+    none: "<red>No keys can be sold right now"
+    amount-lore:
+      - "<gray>Selling: <white><count>"
+      - "<gray>You get: <gold><price>"
+      - "<gray>You can sell: <white><can>"
+    confirm: "<green><bold>Sell <count>x</bold> <key>"
+    confirm-lore: "<gray>You get <gold><price></gold>. Click to sell."
+  shop:
+    crates-name: "<light_purple><bold>Crates"
+    crates-lore:
+      - "<gray>See every crate and its prizes,"
+      - "<gray>and open the ones you have keys for."
+    buy-name: "<green><bold>Buy Keys"
+    buy-lore:
+      - "<gray>Buy crate keys with money."
+    sell-name: "<gold><bold>Sell Keys"
+    sell-lore:
+      - "<gray>Sell crate keys you don't need."
+  admin:
+    state-on: "<green>On"
+    state-off: "<red>Off"
+    by-rarity: "<yellow>By rarity"
+    prompt: "<prefix><yellow>Type the <what> in chat."
+    what:
+      name: "new name (colors work, e.g. <gold>Rare Crate)"
+      description: "new lines, split with | (type none to clear)"
+      permission: "permission needed to open it (type none for no permission)"
+      sound: "sound key, e.g. block.note_block.hat (type none for silence)"
+      hologram: "hologram lines, split with | (type none to remove it)"
+      particle: "particle name, e.g. HAPPY_VILLAGER (type none to turn off)"
+      command: "console command, use <player> for the player's name"
+      weight: "weight (bigger means more likely)"
+      price: "price"
+      bundles: "bundles as amount:price, e.g. 5:4500, 10:8000 (type none to clear)"
+      max-sale: "most keys a player can sell at once"
+      max-day: "most keys a player can sell a day (0 for no limit)"
+      crate-id: "id for the new crate (a-z, 0-9, _ and -)"
+      key-id: "id for the new key (a-z, 0-9, _ and -)"
+      player: "player name"
+    bad-number: "<prefix><red>Please type a number from <white><min></white> to <white><max></white>."
+    bad-id: "<prefix><red>Ids can only use a-z, 0-9, _ and -, up to 32 characters."
+    bad-particle: "<prefix><red><white><value></white> isn't a particle that works here."
+    bad-bundles: "<prefix><red>Write bundles like <white>5:4500, 10:8000</white>."
+    exists: "<prefix><red><white><id></white> already exists."
+    created: "<prefix><green>Created <white><id></white>."
+    deleted: "<prefix><green>Deleted <white><id></white>."
+    hold-item: "<prefix><red>Hold the item in your main hand first."
+    look-at-block: "<prefix><red>Look at a block within 6 blocks first."
+    block-taken: "<prefix><red>That block is already another crate."
+    not-a-crate: "<prefix><red>That block isn't a crate."
+    linked: "<prefix><green>Linked the crate to <white><location></white>."
+    unlinked: "<prefix><green>Removed the crate from this block."
+    world-missing: "<prefix><red>The world <white><world></white> isn't loaded."
+    key-in-use: "<prefix><red>Crate <white><crate></white> still uses this key. Change its key first."
+    gave: "<prefix><green>Gave <white><amount>x</white> <key><green> to <white><player></white>."
+    took: "<prefix><green>Took <white><amount>x</white> <key><green> from <white><player></white>."
+    player-unknown: "<prefix><red><white><player></white> has never played here."
+    wins-reset: "<prefix><green><white><player></white> can win once-only prizes again."
+    reloaded: "<prefix><green>Crates and keys reloaded."
+    hub-title: "<dark_gray>Crate management"
+    crates-title: "<dark_gray>Crates"
+    crate-title: "<dark_gray>Crate: <id>"
+    locations-title: "<dark_gray>Locations: <id>"
+    rewards-title: "<dark_gray>Prizes: <id>"
+    reward-title: "<dark_gray>Prize: <id>"
+    keys-title: "<dark_gray>Keys"
+    key-title: "<dark_gray>Key: <id>"
+    log-title: "<dark_gray>Key transactions"
+    players-title: "<dark_gray>Players"
+    player-title: "<dark_gray>Crates: <player>"
+    crate-entry:
+      - "<gray>Id: <white><id>"
+      - "<gray>Enabled: <state>"
+      - "<gray>Key: <white><key>"
+      - "<gray>Prizes: <white><rewards></white>, blocks: <white><locations>"
+      - "<dark_gray>Click to edit"
+    key-entry:
+      - ""
+      - "<gray>Id: <white><id>"
+      - "<gray>Buy: <white><buy></white>, sell: <white><sell>"
+      - "<dark_gray>Click to edit"
+    reward-entry:
+      - "<gray>Id: <white><id>"
+      - "<gray>Weight: <white><weight></white> (<chance>)"
+      - "<gray>Commands: <white><commands>"
+      - "<dark_gray>Click to edit"
+    location-entry:
+      - "<dark_gray>Left-click to teleport"
+      - "<dark_gray>Right-click to unlink"
+    log-entry:
+      - "<gray>Key: <white><key>"
+      - "<gray>Amount: <white><amount>"
+      - "<gray>Money: <white><money>"
+      - "<gray>By: <white><by>"
+      - "<gray>When: <white><time>"
+    player-entry:
+      - "<dark_gray>Click to manage keys and history"
+    player-summary:
+      - "<gray>Online: <online>"
+      - "<gray>Crates opened: <white><opened>"
+      - "<gray>Prizes waiting: <white><unclaimed>"
+    player-key:
+      - ""
+      - "<gray>Stored: <white><stored>"
+      - "<gray>In inventory: <white><carried>"
+      - "<dark_gray>Left-click: give 1 (shift: 10)"
+      - "<dark_gray>Right-click: take 1 (shift: 10)"
+    reward-rarity:
+      name: "<gray>Rarity: <value>"
+      lore:
+        - "<dark_gray>Left-click: next, right-click: back"
+    crates:
+      name: "<gold><bold>Crates"
+      lore:
+        - "<gray>Create and edit crates, prizes,"
+        - "<gray>animations and crate blocks."
+        - "<gray>Crates: <white><count>"
+    keys:
+      name: "<yellow><bold>Keys"
+      lore:
+        - "<gray>Key looks, buy and sell prices,"
+        - "<gray>bundles and sell limits."
+        - "<gray>Keys: <white><count>"
+    players:
+      name: "<aqua><bold>Players"
+      lore:
+        - "<gray>Give or take keys, see balances"
+        - "<gray>and opening history."
+    log:
+      name: "<white><bold>Transaction log"
+      lore:
+        - "<gray>Every key bought, sold, given,"
+        - "<gray>taken and used."
+    shop-toggle:
+      name: "<green><bold>Key shop: <state>"
+      lore:
+        - "<gray>Buy and sell keys in /shop."
+        - "<dark_gray>Click to switch"
+    open-menu-toggle:
+      name: "<light_purple><bold>Open from /crates: <state>"
+      lore:
+        - "<gray>Off means crates only open"
+        - "<gray>at their blocks."
+        - "<dark_gray>Click to switch"
+    reload:
+      name: "<red><bold>Reload"
+      lore:
+        - "<gray>Reload crates.yml."
+    create-crate:
+      name: "<green><bold>New crate"
+      lore:
+        - "<gray>Also makes a key with the same id"
+        - "<gray>if there isn't one yet."
+    create-key:
+      name: "<green><bold>New key"
+      lore: []
+    crate-name:
+      name: "<yellow>Name: <value>"
+      lore:
+        - "<dark_gray>Click to change"
+    crate-description:
+      name: "<yellow>Description <gray>(<count> lines)"
+      lore:
+        - "<dark_gray>Click to change"
+    crate-icon:
+      name: "<yellow>Icon: <white><value>"
+      lore:
+        - "<dark_gray>Click while holding the new icon"
+    crate-enabled:
+      name: "<yellow>Enabled: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    crate-key:
+      name: "<yellow>Key: <white><value>"
+      lore:
+        - "<dark_gray>Left-click: next key, right-click: back"
+    crate-permission:
+      name: "<yellow>Permission: <white><value>"
+      lore:
+        - "<gray>Extra permission to open it."
+        - "<dark_gray>Click to change"
+    crate-animation:
+      name: "<yellow>Animation: <white><value>"
+      lore:
+        - "<gray>ROULETTE, SHUFFLE or INSTANT."
+        - "<dark_gray>Click to switch"
+    crate-duration:
+      name: "<yellow>Animation length: <white><value>s"
+      lore:
+        - "<dark_gray>Left: +0.5s, right: -0.5s (shift: 2s)"
+    crate-tick-sound:
+      name: "<yellow>Spin sound: <white><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    crate-win-sound:
+      name: "<yellow>Win sound: <white><value>"
+      lore:
+        - "<gray>Empty means a sound per rarity."
+        - "<dark_gray>Click to change"
+    crate-hologram:
+      name: "<yellow>Hologram <gray>(<count> lines)"
+      lore:
+        - "<dark_gray>Click to change"
+    crate-particle:
+      name: "<yellow>Particles: <white><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    crate-left-click:
+      name: "<yellow>Left-click on block: <white><value>"
+      lore:
+        - "<dark_gray>Click to switch"
+    crate-right-click:
+      name: "<yellow>Right-click on block: <white><value>"
+      lore:
+        - "<dark_gray>Click to switch"
+    crate-rewards:
+      name: "<aqua><bold>Prizes <gray>(<count>)"
+      lore:
+        - "<dark_gray>Click to add and edit prizes"
+    crate-preview:
+      name: "<aqua>Preview"
+      lore:
+        - "<dark_gray>See it like a player does"
+    crate-link:
+      name: "<green><bold>Link block"
+      lore:
+        - "<gray>Makes the block you look at"
+        - "<gray>this crate."
+    crate-locations:
+      name: "<green>Crate blocks <gray>(<count>)"
+      lore:
+        - "<dark_gray>Click to see or unlink"
+    crate-delete:
+      name: "<red><bold>Delete crate"
+      lore:
+        - "<gray>Removes it and its blocks."
+    reward-add-hand:
+      name: "<green><bold>Add held item"
+      lore:
+        - "<gray>Hold an item and click."
+    reward-add-command:
+      name: "<green><bold>Add command prize"
+      lore:
+        - "<gray>A prize that runs a command."
+    reward-item:
+      name: "<yellow>Item"
+      lore:
+        - "<dark_gray>Click while holding the new item"
+    reward-name:
+      name: "<yellow>Name: <value>"
+      lore:
+        - "<gray>Type none to use the item's name."
+        - "<dark_gray>Click to change"
+    reward-description:
+      name: "<yellow>Description <gray>(<count> lines)"
+      lore:
+        - "<dark_gray>Click to change"
+    reward-weight:
+      name: "<yellow>Weight: <white><value></white> <gray>(<chance>)"
+      lore:
+        - "<dark_gray>Left: +1, right: -1"
+        - "<dark_gray>Shift-click to type a number"
+    reward-amount:
+      name: "<yellow>Amount: <white><value>"
+      lore:
+        - "<dark_gray>Left: +1, right: -1 (shift: 8)"
+    reward-commands:
+      name: "<yellow>Commands <gray>(<count>)"
+      lore:
+        - "<gray><list>"
+        - "<dark_gray>Left: add, right: remove last"
+        - "<dark_gray>Shift-right: remove all"
+    reward-give-item:
+      name: "<yellow>Give the item: <state>"
+      lore:
+        - "<gray>Off for command-only prizes."
+        - "<dark_gray>Click to switch"
+    reward-once:
+      name: "<yellow>Once per player: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    reward-broadcast:
+      name: "<yellow>Announce: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    reward-delete:
+      name: "<red><bold>Delete prize"
+      lore: []
+    key-name:
+      name: "<yellow>Name: <value>"
+      lore:
+        - "<dark_gray>Click to change"
+    key-lore:
+      name: "<yellow>Lore <gray>(<count> lines)"
+      lore:
+        - "<dark_gray>Click to change"
+    key-material:
+      name: "<yellow>Item: <white><value></white> <gray>(model <model>)"
+      lore:
+        - "<gray>Keys already given keep their look."
+        - "<dark_gray>Click while holding the new item"
+    key-glow:
+      name: "<yellow>Glow: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    key-give-self:
+      name: "<green>Give yourself one"
+      lore:
+        - "<dark_gray>Shift-click for 16"
+    key-log:
+      name: "<white>Transactions"
+      lore:
+        - "<dark_gray>Every sale and use of this key"
+    key-buy-toggle:
+      name: "<yellow>Can be bought: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    key-buy-price:
+      name: "<yellow>Price: <gold><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    key-bundles:
+      name: "<yellow>Bundles"
+      lore:
+        - "<gray><value>"
+        - "<dark_gray>Click to change"
+    key-sell-toggle:
+      name: "<yellow>Can be sold: <state>"
+      lore:
+        - "<dark_gray>Click to switch"
+    key-sell-price:
+      name: "<yellow>Sell price: <gold><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    key-max-sale:
+      name: "<yellow>Most per sale: <white><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    key-max-day:
+      name: "<yellow>Most per day: <white><value>"
+      lore:
+        - "<dark_gray>Click to change"
+    key-delete:
+      name: "<red><bold>Delete key"
+      lore:
+        - "<gray>Keys players have stop working."
+    player-search:
+      name: "<yellow><bold>Find a player"
+      lore:
+        - "<gray>Also works for offline players."
+    player-history:
+      name: "<yellow>Opening history"
+      lore: []
+    player-log:
+      name: "<white>Transactions"
+      lore: []
+    player-reset-wins:
+      name: "<yellow>Reset once-only prizes <gray>(<count>)"
+      lore:
+        - "<gray>Lets them win those again."
