@@ -120,6 +120,8 @@ class EssentialsTest {
    void homesSurviveARestartOfTheData() {
       this.player.teleport(this.at(5, 64, 5));
       this.player.performCommand("sethome base");
+      this.server.getScheduler().performTicks(2);
+      admingui.panel.extras.AsyncYamlSaver.flushAll();
       EssentialsData reloaded = new EssentialsData(this.plugin);
       reloaded.load();
       assertTrue(reloaded.hasHome(this.player.getUniqueId(), "base"));
