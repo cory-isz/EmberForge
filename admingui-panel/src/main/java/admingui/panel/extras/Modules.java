@@ -19,7 +19,7 @@ import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Starts, reloads and stops the economy, shop, auction house, crates, daily rewards and quests. */
+/** Starts, reloads and stops the economy, shop, auction house, crates, daily rewards, quests, homes, spawn, /back and vanish. */
 public final class Modules {
    private static EconomyStore economy;
    private static ShopService shop;
@@ -30,6 +30,7 @@ public final class Modules {
    private static AuctionHouse auctions;
    private static admingui.panel.settings.PlayerSettings settings;
    private static CrateService crates;
+   private static admingui.panel.essentials.EssentialsModule essentials;
 
    private Modules() {
    }
@@ -83,6 +84,12 @@ public final class Modules {
       }
 
       try {
+         essentials = admingui.panel.essentials.EssentialsModule.start(plugin);
+      } catch (Throwable error) {
+         plugin.getLogger().log(Level.SEVERE, "Homes, spawn, /back and vanish failed to start", error);
+      }
+
+      try {
          settings = admingui.panel.settings.SettingsCommand.start(plugin);
       } catch (Throwable error) {
          plugin.getLogger().log(Level.SEVERE, "Player settings failed to start", error);
@@ -103,9 +110,16 @@ public final class Modules {
       if (crates != null) {
          crates.reload();
       }
+      if (essentials != null) {
+         essentials.reload();
+      }
    }
 
    public static void shutdown() {
+      if (essentials != null) {
+         essentials.shutdown();
+         essentials = null;
+      }
       if (crates != null) {
          crates.shutdown();
          crates = null;

@@ -265,6 +265,9 @@ public final class TpaService implements CommandExecutor, TabCompleter, Listener
          return true;
       } else {
          Player var5 = Bukkit.getPlayerExact(var2[0]);
+         if (var5 != null && admingui.panel.essentials.VanishService.hiddenFrom(var1, var5)) {
+            var5 = null; // vanished players look offline
+         }
          if (var5 != null && var5.isOnline()) {
             if (var5.getUniqueId().equals(var1.getUniqueId())) {
                this.msg(var1, "&cYou can't send a teleport request to yourself.");

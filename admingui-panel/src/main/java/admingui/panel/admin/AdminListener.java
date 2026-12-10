@@ -9,9 +9,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import java.util.Locale;
 
-/** God mode (no damage, no hunger, mobs ignore you) and muted chat. */
+/** God mode (no damage, no hunger, mobs ignore you) and muted chat (including /msg and similar commands). */
 final class AdminListener implements Listener {
    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
    public void onDamage(EntityDamageEvent event) {
@@ -39,6 +41,21 @@ final class AdminListener implements Listener {
    public void onChat(AsyncChatEvent event) {
       Player player = event.getPlayer();
       if (Tools.muted(player.getUniqueId())) {
+         event.setCancelled(true);
+         long left = Tools.muteMinutesLeft(player.getUniqueId());
+         Messages.send(player, left < 0 ? "tools.muted-forever" : "tools.muted", "minutes", String.valueOf(left));
+      }
+   }
+
+   @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+   public void onMutedCommand(PlayerCommandPreprocessEvent event) {
+      Player player = event.getPlayer();
+      if (!Tools.muted(player.getUniqueId())) {
+         return;
+      }
+      String label = event.getMessage().substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
+      label = label.substring(label.indexOf(':') + 1);
+      if (Tools.plugin() != null && Tools.plugin().getConfig().getStringList("moderation.muted-blocked-commands").contains(label)) {
          event.setCancelled(true);
          long left = Tools.muteMinutesLeft(player.getUniqueId());
          Messages.send(player, left < 0 ? "tools.muted-forever" : "tools.muted", "minutes", String.valueOf(left));

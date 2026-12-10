@@ -31,7 +31,7 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
    static final List<String> NAMES = List.of(
       "admintools", "worldmanager", "god", "fly", "speed", "player", "repair", "workbench", "kickall", "effects", "timeweather",
       "servermanager", "mobspawn", "top", "tppos", "tpw", "tptome", "exp", "clearinv", "clearchat", "cleararrows",
-      "showinv", "ban", "unban", "mute", "unmute", "enderchest", "gamerules");
+      "showinv", "ban", "unban", "mute", "unmute", "enderchest", "gamerules", "tempban", "tempmute");
 
    @Override
    public boolean onCommand(CommandSender s, Command command, String label, String[] a) {
@@ -118,20 +118,17 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
                p.openInventory(t.getEnderChest());
             }
          });
-         case "ban" -> this.ban(s, a);
+         case "ban" -> this.ban(s, a, false);
+         case "tempban" -> this.ban(s, a, true);
          case "unban" -> this.unban(s, a);
-         case "mute" -> this.mute(s, a);
+         case "mute" -> this.mute(s, a, false);
+         case "tempmute" -> this.mute(s, a, true);
          case "unmute" -> {
             if (Tools.check(s, "mute")) {
                if (a.length < 1) {
                   Tools.usage(s, "/unmute <player>");
                } else {
-                  OfflinePlayer t = Bukkit.getOfflinePlayer(a[0]);
-                  Tools.unmute(t.getUniqueId());
-                  if (t.getPlayer() != null) {
-                     Messages.send(t.getPlayer(), "tools.unmuted");
-                  }
-                  Tools.ok(s, a[0] + " can talk again.");
+                  Tools.applyUnmute(s, Bukkit.getOfflinePlayer(a[0]));
                }
             }
          }
@@ -281,17 +278,45 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
    }
 
    static void kick(CommandSender by, Player t, String reason) {
+      if (Tools.exempt(by, t)) {
+         Tools.error(by, t.getName() + " can't be kicked.");
+         return;
+      }
       t.kick(Messages.get("tools.kick-screen", "reason", reason));
+      Tools.history(t.getName(), "KICK: " + reason + " by " + by.getName());
       Tools.ok(by, t.getName() + " was kicked.");
    }
 
+   /** Bans (null time = for good). Exempt players are refused. */
    static void ban(CommandSender by, OfflinePlayer t, String reason, Duration time) {
+      String name = t.getName() == null ? "That player" : t.getName();
+      if (Tools.exempt(by, t)) {
+         Tools.error(by, name + " can't be banned.");
+         return;
+      }
       ProfileBanList bans = Bukkit.getBanList(BanListType.PROFILE);
       bans.addBan(t.getPlayerProfile(), reason, time, by.getName());
       if (t.getPlayer() != null) {
-         t.getPlayer().kick(Messages.get("tools.ban-screen", "reason", reason));
+         t.getPlayer().kick(time == null
+            ? Messages.get("tools.ban-screen", "reason", reason)
+            : Messages.get("tools.tempban-screen", "reason", reason, "time", Tools.describe(time)));
       }
-      Tools.ok(by, (t.getName() == null ? "That player" : t.getName()) + " was banned" + (time == null ? "." : " for " + time.toMinutes() + " minutes."));
+      Tools.history(t.getName(), (time == null ? "BAN: " : "TEMPBAN " + Tools.describe(time) + ": ") + reason + " by " + by.getName());
+      Tools.ok(by, name + " was banned" + (time == null ? "." : " for " + Tools.describe(time) + "."));
+   }
+
+   /** The named player if they're online or have joined before; otherwise tells {@code s} and returns null. */
+   private static OfflinePlayer known(CommandSender s, String name) {
+      Player online = Bukkit.getPlayerExact(name);
+      if (online != null) {
+         return online;
+      }
+      OfflinePlayer t = Bukkit.getOfflinePlayer(name);
+      if (!t.hasPlayedBefore()) {
+         Tools.error(s, name + " has never joined this server.");
+         return null;
+      }
+      return t;
    }
 
    static int spawn(Player p, EntityType type, int count) {
@@ -464,15 +489,18 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
       }
    }
 
-   private void ban(CommandSender s, String[] a) {
+   private void ban(CommandSender s, String[] a, boolean temp) {
       if (!Tools.check(s, "ban")) {
          return;
       }
-      if (a.length < 1) {
-         Tools.usage(s, "/ban <player> [time like 1h, 7d] [reason]");
+      if (a.length < 1 || (temp && (a.length < 2 || parseTime(a[1]) == null))) {
+         Tools.usage(s, temp ? "/tempban <player> <time like 1h, 7d> [reason]" : "/ban <player> [time like 1h, 7d] [reason]");
          return;
       }
-      OfflinePlayer t = Bukkit.getOfflinePlayer(a[0]);
+      OfflinePlayer t = known(s, a[0]);
+      if (t == null) {
+         return;
+      }
       Duration time = a.length > 1 ? parseTime(a[1]) : null;
       int reasonStart = time == null ? 1 : 2;
       String reason = a.length > reasonStart ? String.join(" ", Arrays.copyOfRange(a, reasonStart, a.length)) : "Banned by staff";
@@ -494,33 +522,28 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
          return;
       }
       bans.pardon(t.getPlayerProfile());
+      Tools.history(a[0], "UNBAN by " + s.getName());
       Tools.ok(s, a[0] + " was unbanned.");
    }
 
-   private void mute(CommandSender s, String[] a) {
+   private void mute(CommandSender s, String[] a, boolean temp) {
       if (!Tools.check(s, "mute")) {
          return;
       }
-      if (a.length < 1) {
-         Tools.usage(s, "/mute <player> [time like 10m, 1h]");
+      if (a.length < 1 || (temp && (a.length < 2 || parseTime(a[1]) == null))) {
+         Tools.usage(s, temp ? "/tempmute <player> <time like 10m, 1h>" : "/mute <player> [time like 10m, 1h]");
          return;
       }
-      OfflinePlayer t = Bukkit.getOfflinePlayer(a[0]);
-      if (Tools.muted(t.getUniqueId()) && a.length == 1) {
-         Tools.unmute(t.getUniqueId());
-         Tools.ok(s, a[0] + " can talk again.");
-         if (t.getPlayer() != null) {
-            Messages.send(t.getPlayer(), "tools.unmuted");
-         }
+      OfflinePlayer t = known(s, a[0]);
+      if (t == null) {
+         return;
+      }
+      if (!temp && Tools.muted(t.getUniqueId()) && a.length == 1) {
+         Tools.applyUnmute(s, t);
          return;
       }
       Duration time = a.length > 1 ? parseTime(a[1]) : null;
-      long minutes = time == null ? 0 : Math.max(1, time.toMinutes());
-      Tools.mute(t.getUniqueId(), minutes);
-      if (t.getPlayer() != null) {
-         Messages.send(t.getPlayer(), minutes == 0 ? "tools.muted-forever" : "tools.muted", "minutes", String.valueOf(minutes));
-      }
-      Tools.ok(s, a[0] + " is muted" + (minutes == 0 ? " until unmuted." : " for " + minutes + " minutes."));
+      Tools.applyMute(s, t, time == null ? 0 : Math.max(1, time.toMinutes()));
    }
 
    // ------------------------------------------------------------------ tab completion
@@ -537,7 +560,7 @@ final class AdminCommands implements CommandExecutor, TabCompleter {
          case "repair" -> List.of("all");
          case "mobspawn" -> a.length == 1 ? Stream.of(EntityType.values()).filter(e -> e != EntityType.UNKNOWN && e.isSpawnable() && e.isAlive())
             .map(e -> e.getKey().getKey()).toList() : List.of("1", "5", "10");
-         case "ban", "mute" -> a.length == 1 ? players() : a.length == 2 ? List.of("30m", "1h", "1d", "7d") : List.of();
+         case "ban", "mute", "tempban", "tempmute" -> a.length == 1 ? players() : a.length == 2 ? List.of("30m", "1h", "1d", "7d") : List.of();
          case "unban" -> a.length == 1 ? bannedNames() : List.of();
          case "admintools", "kickall", "clearchat", "workbench", "top", "timeweather", "servermanager", "gamerules", "worldmanager" -> List.of();
          default -> a.length <= 2 ? players() : List.of();

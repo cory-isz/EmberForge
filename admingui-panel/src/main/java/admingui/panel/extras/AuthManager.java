@@ -62,10 +62,7 @@ public class AuthManager implements Listener, CommandExecutor {
       "tell",
       "r",
       "reply",
-      "home",
-      "homes",
-      "sethome",
-      "delhome",
+      // no /home or /sethome: before login that would let someone using another player's name reach their homes
       "rtp",
       "kit",
       "kits",

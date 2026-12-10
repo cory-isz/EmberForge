@@ -27,6 +27,7 @@ tools:
   broadcast: "<gradient:#ffb347:#ff5e3a><bold>Announcement</bold></gradient> <dark_gray>»</dark_gray> <white><text>"
   kick-screen: "<red><bold>You were kicked</bold>\n\n<gray><reason>"
   ban-screen: "<red><bold>You are banned</bold>\n\n<gray><reason>"
+  tempban-screen: "<red><bold>You are banned for <time></bold>\n\n<gray><reason>"
   prompt:
     kick-reason: "<prefix><yellow>Type the reason for kicking <white><player></white>."
     ban-reason: "<prefix><yellow>Type the reason for banning <white><player></white>."
@@ -42,6 +43,9 @@ tools:
     timeweather: "<dark_gray>Time & Weather"
     effects: "<dark_gray>Effects: <player>"
     mobs: "<dark_gray>Spawn Mobs"
+    features: "<dark_gray>Server Features"
+    banned: "<dark_gray>Banned Players"
+    muted: "<dark_gray>Muted Players"
 
 admin:
   usage: "<prefix><gray>Usage: <white>/agp reload"
@@ -1339,3 +1343,65 @@ crates:
       name: "<yellow>Reset once-only prizes <gray>(<count>)"
       lore:
         - "<gray>Lets them win those again."
+
+# Homes, spawn, /back, vanish, staff chat and feature switches
+features:
+  disabled: "<prefix><red><feature> is turned off on this server."
+
+essentials:
+  warmup: "<prefix><gray>Teleporting to <white><place></white> in <white><time></white>s. Don't move."
+  warmup-moved: "<prefix><red>Teleport cancelled because you moved."
+  warmup-damaged: "<prefix><red>Teleport cancelled because you took damage."
+
+homes:
+  set: "<prefix><green>Home <white><home></white> set."
+  moved: "<prefix><green>Home <white><home></white> moved here."
+  deleted: "<prefix><green>Home <white><home></white> deleted."
+  teleported: "<prefix><green>Welcome home (<white><place></white>)."
+  none: "<prefix><red>You don't have a home yet. Use <white>/sethome</white>."
+  not-found: "<prefix><red>There's no home called <white><home></white>."
+  bad-name: "<prefix><red>Home names can use letters, numbers, - and _ (up to 16)."
+  limit: "<prefix><red>You can only have <white><limit></white> home(s)."
+  world-disabled: "<prefix><red>You can't set a home in this world."
+  world-missing: "<prefix><red>The world for <white><home></white> (<white><world></white>) isn't loaded."
+  unknown-player: "<prefix><red><white><player></white> has no homes."
+  menu:
+    title: "<dark_gray>Homes: <player>"
+    icon-name: "<gold><bold><home>"
+    icon-lore:
+      - "<gray>World: <white><world>"
+      - "<gray>At: <white><x>, <y>, <z>"
+      - ""
+      - "<yellow>Click to teleport"
+      - "<red>Shift-click to delete"
+    missing-lore:
+      - "<gray>World: <white><world></white> <red>(not loaded)"
+      - ""
+      - "<red>Shift-click to delete"
+    set-here: "<green><bold>Set Home Here"
+    set-here-lore:
+      - "<gray>Homes: <white><count></white>/<white><limit>"
+      - "<yellow>Click to add a home where you stand"
+
+spawn:
+  set: "<prefix><green>Spawn set at <white><world></white> <white><x>, <y>, <z></white>."
+  not-set: "<prefix><red>Spawn isn't set. An admin can use <white>/setspawn</white>."
+  teleported: "<prefix><green>Teleported to <white><place></white>."
+  sent: "<prefix><green>Sent <white><player></white> to spawn."
+
+back:
+  nowhere: "<prefix><red>There's nowhere to go back to."
+  teleported: "<prefix><green>Back to <white><place></white>."
+
+vanish:
+  on: "<prefix><green>You are vanished. Players can't see you."
+  off: "<prefix><yellow>You are visible again."
+  other-on: "<prefix><green><white><player></white> is vanished."
+  other-off: "<prefix><yellow><white><player></white> is visible again."
+  staff-on: "<prefix><gray><white><player></white> vanished."
+  staff-off: "<prefix><gray><white><player></white> is visible again."
+  still-on: "<prefix><gray>You are still vanished."
+  action-bar: "<light_purple>You are vanished"
+
+staffchat:
+  format: "<dark_gray>[<aqua>Staff</aqua>]</dark_gray> <aqua><player></aqua><gray>:</gray> <white><message>"
