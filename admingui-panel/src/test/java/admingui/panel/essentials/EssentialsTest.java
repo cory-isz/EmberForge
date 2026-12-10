@@ -142,8 +142,14 @@ class EssentialsTest {
    void vanishHidesFromPlayersButNotStaff() {
       PlayerMock otherAdmin = this.server.addPlayer("Mod");
       otherAdmin.setOp(true);
-      this.admin.performCommand("vanish");
-      assertFalse(this.player.canSee(this.admin), () -> "players can't see vanished staff " + this.why(this.admin));
+      boolean ran = this.admin.performCommand("vanish");
+      org.bukkit.command.PluginCommand pc = this.plugin.getCommand("vanish");
+      org.bukkit.command.Command mapped = org.bukkit.Bukkit.getCommandMap().getCommand("vanish");
+      String info = "ran=" + ran + " pc=" + (pc == null ? null : pc.getExecutor().getClass().getName())
+         + " mapped=" + (mapped == null ? null : mapped.getClass().getName() + "/" + (mapped instanceof org.bukkit.command.PluginCommand x ? x.getExecutor().getClass().getName() + "/" + x.getPlugin().getName() : ""))
+         + " pluginName=" + this.plugin.getName() + " vanished=" + VanishService.get().isVanished(this.admin)
+         + " hidden=" + VanishService.hiddenFrom(this.player, this.admin);
+      assertFalse(this.player.canSee(this.admin), () -> "players can't see vanished staff " + info + " " + this.why(this.admin));
       assertTrue(otherAdmin.canSee(this.admin), "staff still see them");
 
       this.admin.performCommand("vanish");
