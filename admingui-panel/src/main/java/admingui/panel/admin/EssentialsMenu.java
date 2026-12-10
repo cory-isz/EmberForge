@@ -117,8 +117,10 @@ public final class EssentialsMenu extends Menu {
       @Override
       protected List<PlayerProfile> entries() {
          List<PlayerProfile> out = new ArrayList<>();
-         for (var entry : bans().getEntries()) {
-            out.add(entry.getBanTarget());
+         for (Object raw : bans().getEntries()) {
+            if (raw instanceof org.bukkit.BanEntry<?> entry && entry.getBanTarget() instanceof PlayerProfile profile) {
+               out.add(profile);
+            }
          }
          out.sort(Comparator.comparing(profile -> String.valueOf(profile.getName()).toLowerCase(java.util.Locale.ROOT)));
          return out;
