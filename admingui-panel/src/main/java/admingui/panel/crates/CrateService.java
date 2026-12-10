@@ -230,6 +230,9 @@ public final class CrateService implements Listener {
    /** Writes crates.yml from what's in memory (after a change in the admin menus). */
    void saveDefinitions() {
       this.indexSpots();
+      // redraw holograms so name and line changes show straight away
+      this.removeHolograms();
+      this.refreshHolograms();
       AsyncYamlSaver.save(this.plugin, this.definitionsFile, () -> {
          YamlConfiguration yaml = new YamlConfiguration();
          yaml.options().setHeader(List.of("AdminGUIPanel crates and keys. Edit in game with /panel > Crates, or here and run /crate reload.",
