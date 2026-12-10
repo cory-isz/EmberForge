@@ -1,7 +1,6 @@
 package admingui.panel.crates;
 
 import admingui.panel.admin.Tools;
-import admingui.panel.economy.EconomyStore;
 import admingui.panel.extras.AsyncYamlSaver;
 import admingui.panel.gui.ItemBuilder;
 import admingui.panel.gui.Menu;
@@ -290,8 +289,13 @@ public final class CrateService implements Listener {
       return PlainTextComponentSerializer.plainText().serialize(Text.parse(text == null ? "" : text));
    }
 
+   /** Money to the cent, rounded the same way as the economy. */
+   static double round(double amount) {
+      return java.math.BigDecimal.valueOf(amount).setScale(2, java.math.RoundingMode.HALF_UP).doubleValue();
+   }
+
    static String money(double amount) {
-      return VaultHook.format(EconomyStore.round(amount));
+      return VaultHook.format(round(amount));
    }
 
    static boolean isAdmin(org.bukkit.command.CommandSender sender) {
@@ -431,7 +435,7 @@ public final class CrateService implements Listener {
          Messages.send(player, "economy.unavailable");
          return false;
       }
-      double price = EconomyStore.round(offer.price());
+      double price = round(offer.price());
       if (!VaultHook.withdraw(player, price)) {
          Messages.send(player, "crates.cannot-afford", "price", money(price), "balance", money(VaultHook.balance(player)));
          return false;
@@ -495,7 +499,7 @@ public final class CrateService implements Listener {
       if (fromStore > 0) {
          this.addStored(player.getUniqueId(), key.id, -fromStore);
       }
-      double total = EconomyStore.round(key.sellPrice * count);
+      double total = round(key.sellPrice * count);
       if (!VaultHook.deposit(player, total)) {
          // give everything back exactly where it came from
          if (fromStore > 0) {
