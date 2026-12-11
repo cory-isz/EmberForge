@@ -30,6 +30,16 @@ public final class ExtrasBootstrap {
    private ExtrasBootstrap() {
    }
 
+   /** Called when the plugin is disabled, so the next enable (a reload, or the next test) starts everything again. */
+   public static void disabled() {
+      started = false;
+      try {
+         admingui.panel.suite.SuiteBootstrap.disabled();
+      } catch (Throwable ignored) {
+         // suite not in this build
+      }
+   }
+
    public static void enable(JavaPlugin var0) {
       if (!started) {
          started = true;

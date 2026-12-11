@@ -43,5 +43,6 @@ public class TpaMain extends PatchedMain {
 
       super.onDisable();
       AsyncYamlSaver.flushAll();
+      admingui.panel.extras.ExtrasBootstrap.disabled();
    }
 }

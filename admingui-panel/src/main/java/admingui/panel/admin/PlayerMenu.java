@@ -102,14 +102,9 @@ public final class PlayerMenu extends Menu {
          .name(Tools.muted(t.getUniqueId()) ? "&aUnmute" : "&6Mute")
          .lore(Tools.muted(t.getUniqueId()) ? "&7Let them talk again" : "&eLeft: 10 minutes  &eRight: 1 hour").lore(Tools.muted(t.getUniqueId()) ? "" : "&eShift: until unmuted").build(), c -> {
          if (Tools.muted(t.getUniqueId())) {
-            Tools.unmute(t.getUniqueId());
-            Messages.send(t, "tools.unmuted");
-            Tools.ok(p, name + " can talk again.");
+            Tools.applyUnmute(p, t);
          } else {
-            long minutes = c.shift() ? 0 : c.right() ? 60 : 10;
-            Tools.mute(t.getUniqueId(), minutes);
-            Messages.send(t, minutes == 0 ? "tools.muted-forever" : "tools.muted", "minutes", String.valueOf(minutes));
-            Tools.ok(p, name + " is muted" + (minutes == 0 ? "." : " for " + minutes + " minutes."));
+            Tools.applyMute(p, t, c.shift() ? 0 : c.right() ? 60 : 10);
          }
          this.refresh();
       });

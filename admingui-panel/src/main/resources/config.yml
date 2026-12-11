@@ -166,3 +166,59 @@ auction:
 crates:
   # Crates and keys (/crates, /crate). Crates, keys and prizes are set up in crates.yml or in game.
   enabled: true
+
+modules:
+  # Turn whole features on or off (also from /panel > Server Features). A turned-off command is handed to
+  # another plugin that has the same command (EssentialsX, LiteBans...) or to vanilla (/ban, /kick).
+  homes: true
+  spawn: true
+  back: true
+  warps: true
+  tpa: true
+  kits: true
+  daily: true
+  moderation: true
+  vanish: true
+  staffchat: true
+
+essentials:
+  # Wait before /home, /spawn and /back teleport (adminpanel.essentials.warmup.bypass skips it). 0 = instant.
+  warmup-seconds: 3
+  cancel-warmup-on-move: true
+  cancel-warmup-on-damage: true
+
+homes:
+  # How many homes a player can have. "default" is everyone; give adminpanel.homes.limit.<name> for more.
+  # The highest one a player has counts. adminpanel.homes.unlimited has no limit.
+  limits:
+    default: 3
+    vip: 5
+    mvp: 8
+  # Worlds where players can't set homes
+  disabled-worlds: []
+
+spawn:
+  # Send new players to /spawn when they first join
+  teleport-on-first-join: true
+  # Respawn at /spawn after death (unless the player has a bed or respawn anchor)
+  teleport-on-respawn: true
+  # /setspawn also moves the world's own spawn point
+  set-world-spawn: true
+
+back:
+  # /back also returns to where you died (needs adminpanel.back.ondeath)
+  on-death: true
+
+vanish:
+  # Stay vanished after logging out and back in
+  keep-on-rejoin: true
+  # Hide the join and leave messages of vanished staff
+  hide-join-quit-messages: true
+  # Let vanished staff pick up items
+  pick-up-items: false
+  # Remind vanished staff in the action bar
+  action-bar: true
+
+moderation:
+  # Commands muted players can't use (without the slash)
+  muted-blocked-commands: [msg, tell, w, whisper, r, reply, me, say, m, t, pm, mail]
