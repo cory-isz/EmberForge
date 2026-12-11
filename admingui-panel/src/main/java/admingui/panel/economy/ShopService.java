@@ -301,6 +301,7 @@ public final class ShopService implements Listener {
       }
       int sold = 0;
       PlayerInventory inventory = player.getInventory();
+      ItemStack[] before = ShulkerSell.snapshot(inventory);
       int slots = inventory.getStorageContents().length;
       for (int slot = 0; slot < slots && sold < limit; slot++) {
          ItemStack stack = inventory.getItem(slot);
@@ -315,7 +316,9 @@ public final class ShopService implements Listener {
          Messages.send(player, "shop.nothing-to-sell");
          return;
       }
-      this.pay(player, sold, EconomyStore.round(each * sold));
+      if (!this.pay(player, sold, EconomyStore.round(each * sold))) {
+         inventory.setStorageContents(before);
+      }
    }
 
    /**
@@ -331,12 +334,14 @@ public final class ShopService implements Listener {
       ShulkerSell.sellHand(this, player);
    }
 
-   void pay(Player player, int count, double total) {
+   /** Pays for sold items. False if the money couldn't be paid (the caller then gives the items back). */
+   boolean pay(Player player, int count, double total) {
       if (!VaultHook.deposit(player, total)) {
          Messages.send(player, "shop.payment-failed");
-         return;
+         return false;
       }
       Messages.send(player, "shop.sold", "amount", String.valueOf(count), "price", VaultHook.format(total));
+      return true;
    }
 
    public void worth(Player player) {
@@ -413,6 +418,19 @@ public final class ShopService implements Listener {
       SellHolder holder = new SellHolder();
       holder.inventory = Bukkit.createInventory(holder, 54, Messages.get(player, "shop.sell-menu-title"));
       player.openInventory(holder.inventory);
+   }
+
+   /**
+    * Closes every open /sell drop-off menu, so what's in it is sold or given back before the plugin stops.
+    * Without this, items left in an open menu were lost on a restart.
+    */
+   public static void closeSellMenus() {
+      for (Player online : Bukkit.getOnlinePlayers()) {
+         Inventory top = online.getOpenInventory().getTopInventory();
+         if (top != null && top.getHolder() instanceof SellHolder) {
+            online.closeInventory();
+         }
+      }
    }
 
    @EventHandler

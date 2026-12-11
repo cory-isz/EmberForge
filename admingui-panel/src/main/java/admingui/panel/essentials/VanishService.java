@@ -78,6 +78,14 @@ public final class VanishService implements Listener {
       if (this.actionBar != null) {
          this.actionBar.cancel();
       }
+      // undo our hiding, so vanished players don't stay invisible while the plugin is off
+      for (Player viewer : Bukkit.getOnlinePlayers()) {
+         for (Player target : Bukkit.getOnlinePlayers()) {
+            if (viewer != target) {
+               viewer.showPlayer(this.plugin, target);
+            }
+         }
+      }
       if (instance == this) {
          instance = null;
       }

@@ -194,6 +194,46 @@ class EconomyTest extends TestServer {
       assertTrue(this.alice.getInventory().contains(Material.DIAMOND_SWORD));
    }
 
+   private static int count(PlayerMock player, Material material) {
+      int total = 0;
+      for (ItemStack item : player.getInventory().getContents()) {
+         if (item != null && item.getType() == material) {
+            total += item.getAmount();
+         }
+      }
+      return total;
+   }
+
+   /** If the money can't be paid (here: Alice is already at the balance limit), the items stay with the player. */
+   @Test
+   void failedPaymentKeepsTheItems() {
+      this.plugin.getConfig().set("economy.max-balance", 100.0);
+      this.alice.getInventory().setItem(3, new ItemStack(Material.DIAMOND, 4));
+      this.shop.sellAll(this.alice);
+      assertEquals(4, count(this.alice, Material.DIAMOND), "sell all");
+      this.shop.sellMaterial(this.alice, Material.DIAMOND, 64);
+      assertEquals(4, count(this.alice, Material.DIAMOND), "sell one kind");
+      this.alice.getInventory().setHeldItemSlot(0);
+      this.alice.getInventory().setItem(0, new ItemStack(Material.DIRT, 8));
+      this.shop.sellHand(this.alice);
+      assertEquals(8, count(this.alice, Material.DIRT), "sell hand");
+
+      this.shop.openSellMenu(this.alice);
+      this.alice.getOpenInventory().getTopInventory().addItem(new ItemStack(Material.DIAMOND, 2));
+      this.alice.closeInventory();
+      assertEquals(6, count(this.alice, Material.DIAMOND), "sell menu gives everything back");
+      assertEquals(100.0, this.store.balance(this.alice.getUniqueId()), 0.001);
+   }
+
+   /** Items left in an open /sell menu are sold when the plugin shuts down, not lost. */
+   @Test
+   void openSellMenuIsSettledOnShutdown() {
+      this.shop.openSellMenu(this.alice);
+      this.alice.getOpenInventory().getTopInventory().addItem(new ItemStack(Material.DIAMOND, 2));
+      ShopService.closeSellMenus();
+      assertEquals(100.0 + 2 * this.shop.worthOf(new ItemStack(Material.DIAMOND)), this.store.balance(this.alice.getUniqueId()), 0.001);
+   }
+
    /** The shipped shop.yml loads cleanly and can't be used to print money. */
    @Test
    void shippedPricesAreSafe() {
