@@ -30,7 +30,11 @@ public final class AdminMenu extends Menu {
 
    private void tool(int slot, String tool, ItemStack icon, java.util.function.Consumer<Click> action) {
       if (Tools.can(this.viewer, tool)) {
-         this.set(slot, icon, action);
+         this.set(slot, icon, click -> {
+            if (!admingui.panel.suite.StaffModeLock.blockTool(this.viewer, tool)) {
+               action.accept(click);
+            }
+         });
       }
    }
 

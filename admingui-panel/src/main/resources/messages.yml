@@ -14,6 +14,7 @@ prefix: "<gradient:#ffb347:#ff5e3a><bold>AdminGUI</bold></gradient> <dark_gray>Â
 no-permission: "<prefix><red>You don't have permission to do that."
 players-only: "<prefix><red>Only players can do that."
 player-offline: "<prefix><red>That player is offline."
+staff-mode-only: "<prefix><red>That only works in staff mode. Use <white>/staffmode</white> first."
 panel-failed: "<prefix><red>The panel couldn't open (<white><error></white>). The full error is in the server console. Please send it to the developer."
 
 tools:

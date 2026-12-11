@@ -16,11 +16,12 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock;
 class PanelCommandTest {
    private ServerMock server;
    private PlayerMock admin;
+   private org.bukkit.plugin.java.JavaPlugin plugin;
 
    @BeforeEach
    void start() {
       this.server = MockBukkit.mock();
-      MockBukkit.load(TpaMain.class);
+      this.plugin = MockBukkit.load(TpaMain.class);
       // the test server doesn't implement fly/walk speed, which the panel shows
       this.admin = new PlayerMock(this.server, "Admin") {
          @Override
@@ -123,6 +124,7 @@ class PanelCommandTest {
 
    @Test
    void toggleButtonsRedrawWhereTheyAre() {
+      this.plugin.getConfig().set("staff-mode-only.enabled", false); // this test is about the button, not the lock
       this.admin.performCommand("panel");
       org.bukkit.inventory.Inventory panel = this.admin.getOpenInventory().getTopInventory();
       org.bukkit.inventory.ItemStack before = panel.getItem(19).clone();
@@ -143,5 +145,28 @@ class PanelCommandTest {
       org.junit.jupiter.api.Assertions.assertNotNull(message, "the heal message was sent");
       assertDoesNotThrow(() -> admingui.panel.text.Messages.send(this.admin, "no-permission"));
       org.junit.jupiter.api.Assertions.assertNotNull(this.admin.nextMessage(), "the no-permission message was sent");
+   }
+
+   /** Creative and advantage commands and panel buttons only work in staff mode, even for ops. */
+   @Test
+   void advantageCommandsOnlyWorkInStaffMode() {
+      this.admin.performCommand("panel");
+      this.admin.simulateInventoryClick(this.admin.getOpenInventory(), org.bukkit.event.inventory.ClickType.LEFT, 19);
+      org.junit.jupiter.api.Assertions.assertFalse(this.admin.getAllowFlight(), "fly button locked outside staff mode");
+
+      String[] locked = {"give Admin diamond 64", "minecraft:enchant @s sharpness", "execute as @s run give @s diamond",
+         "gamemode creative", "gm c", "heal", "eco give Admin 100", "crate give Admin vote 5"};
+      for (String line : locked) {
+         assertTrue(admingui.panel.suite.StaffModeLock.blocksCommand(this.admin, line), line);
+      }
+      String[] open = {"gamemode survival", "gm s", "eco take Admin 1", "home", "spawn", "panel", "staffmode"};
+      for (String line : open) {
+         org.junit.jupiter.api.Assertions.assertFalse(admingui.panel.suite.StaffModeLock.blocksCommand(this.admin, line), line);
+      }
+
+      admingui.panel.suite.SuiteBootstrap.staff().toggleStaffMode(this.admin);
+      for (String line : locked) {
+         org.junit.jupiter.api.Assertions.assertFalse(admingui.panel.suite.StaffModeLock.blocksCommand(this.admin, line), "in staff mode: " + line);
+      }
    }
 }

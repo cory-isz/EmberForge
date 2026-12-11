@@ -119,6 +119,9 @@ public class SuiteCommands implements CommandExecutor {
             priority = EventPriority.LOWEST
          )
          public void onCmd(PlayerCommandPreprocessEvent var1x) {
+            if (var1x.isCancelled()) {
+               return; // already blocked (staff mode lock, login, jail, ...)
+            }
             String var2 = var1x.getMessage().substring(1).trim();
             String[] var3 = var2.split("\\s+");
             if (var3.length != 0) {
@@ -177,6 +180,10 @@ public class SuiteCommands implements CommandExecutor {
    private boolean handle(Player var1, String var2, String[] var3) {
       if (!allowed(var1, var2, var3)) {
          var1.sendMessage(StaffService.prefix() + StaffService.color("&cNo permission."));
+         return true;
+      }
+      if (StaffModeLock.blocksCommand(var1, var2 + " " + String.join(" ", var3))) {
+         admingui.panel.text.Messages.send(var1, "staff-mode-only");
          return true;
       }
 

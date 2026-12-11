@@ -54,6 +54,7 @@ public final class SuiteBootstrap {
             SuiteCommands var1 = new SuiteCommands(var0, staff, warps, jail, kits, mod, util, broadcasts, rules, antiSteal, discord, maintenance, cases, live);
             var1.register();
             Bukkit.getPluginManager().registerEvents(staff, var0);
+            StaffModeLock.register(var0);
             Bukkit.getPluginManager().registerEvents(jail, var0);
             Bukkit.getPluginManager().registerEvents(mod, var0);
             Bukkit.getPluginManager().registerEvents(antiSteal, var0);

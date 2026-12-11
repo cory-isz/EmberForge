@@ -30,6 +30,9 @@ public final class PlayerMenu extends Menu {
                this.parent.open();
                return;
             }
+            if (admingui.panel.suite.StaffModeLock.blockTool(this.viewer, tool)) {
+               return;
+            }
             action.accept(click);
          });
       }

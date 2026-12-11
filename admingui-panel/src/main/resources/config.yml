@@ -222,3 +222,15 @@ vanish:
 moderation:
   # Commands muted players can't use (without the slash)
   muted-blocked-commands: [msg, tell, w, whisper, r, reply, me, say, m, t, pm, mail]
+
+staff-mode-only:
+  # Creative and advantage commands only work while the player is in staff mode (/staffmode), even for ops.
+  # Console and command blocks are not affected. /gamemode survival and adventure always work.
+  enabled: true
+  # Typed commands, without the slash. Two words (eco give) block just that sub-command.
+  commands: [give, item, enchant, gamemode, effect, xp, experience, summon, attribute, loot, setblock, fill, fillbiome,
+    clone, place, tp, teleport, gm, gmc, gmsp, heal, feed, fly, god, speed, flyspeed, repair, repairitems, fix, hat,
+    echest, enderchest, ec, craft, workbench, wb, anvil, top, tppos, tpw, exp, effects, mobspawn, i, more, egive,
+    eco give, eco set, economy give, economy set, crate give, crate set]
+  # Admin panel buttons that only work in staff mode
+  tools: [god, fly, speed, repair, heal, gamemode, effects, exp, workbench, enderchest, mobspawn, top, tppos, tpw]

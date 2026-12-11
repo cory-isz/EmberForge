@@ -88,7 +88,8 @@ public final class Tools {
    /** Like {@link #can}, but tells the sender when they can't. */
    public static boolean check(CommandSender sender, String tool) {
       if (can(sender, tool)) {
-         return true;
+         // advantage tools only work in staff mode (this tells the player)
+         return !admingui.panel.suite.StaffModeLock.blockTool(sender, tool);
       }
       Messages.send(sender, "no-permission");
       return false;
