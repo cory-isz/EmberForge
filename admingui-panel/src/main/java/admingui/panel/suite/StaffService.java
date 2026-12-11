@@ -86,7 +86,6 @@ public class StaffService implements Listener {
             }
 
             var1.setAllowFlight(var1.getGameMode() == GameMode.CREATIVE || var1.getGameMode() == GameMode.SPECTATOR);
-            dropStaffAdvantages(var1);
             var1.sendMessage(prefix() + color("&eStaff mode &cOFF"));
             Bukkit.broadcast(prefix() + color("&f" + var1.getName() + " &7left staff mode."), "adminpanel.staff");
          } else {
@@ -102,19 +101,6 @@ public class StaffService implements Listener {
             var1.sendMessage(prefix() + color("&eStaff mode &aON"));
             Bukkit.broadcast(prefix() + color("&f" + var1.getName() + " &7entered staff mode."), "adminpanel.staff");
          }
-      }
-   }
-
-   /** Turns off god mode and resets fly and walk speed, so nothing from staff mode carries over. */
-   private static void dropStaffAdvantages(Player player) {
-      if (admingui.panel.admin.Tools.god(player)) {
-         admingui.panel.admin.Tools.toggleGod(player);
-      }
-      try {
-         player.setFlySpeed(0.1F);
-         player.setWalkSpeed(0.2F);
-      } catch (UnsupportedOperationException ignored) {
-         // test servers don't support speeds
       }
    }
 
@@ -177,8 +163,6 @@ public class StaffService implements Listener {
          if (before != null) {
             quitter.setGameMode(before);
          }
-         quitter.setAllowFlight(quitter.getGameMode() == GameMode.CREATIVE || quitter.getGameMode() == GameMode.SPECTATOR);
-         dropStaffAdvantages(quitter);
       }
       this.staffChat.remove(var1.getPlayer().getUniqueId());
       this.watching.remove(var1.getPlayer().getUniqueId());

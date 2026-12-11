@@ -41,8 +41,8 @@ commands:
     description: Toggle LIVE badge
 
   staffmode:
-    description: Toggle staff mode (creative and advantage commands only work in it)
-    aliases: [sm, sfmode]
+    description: Toggle staff mode
+    aliases: [sm]
   staffchat:
     description: Toggle staff chat
     aliases: [sc]
