@@ -426,7 +426,8 @@ public final class ShopService implements Listener {
     */
    public static void closeSellMenus() {
       for (Player online : Bukkit.getOnlinePlayers()) {
-         if (online.getOpenInventory().getTopInventory().getHolder() instanceof SellHolder) {
+         Inventory top = online.getOpenInventory().getTopInventory();
+         if (top != null && top.getHolder() instanceof SellHolder) {
             online.closeInventory();
          }
       }
