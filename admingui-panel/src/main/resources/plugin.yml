@@ -373,8 +373,8 @@ permissions:
     description: Use /gm and /gamemode (admin and above only)
     default: false
   adminpanel.staff:
-    description: Moderator and above - Ranks and Name Color panels
-    default: false
+    description: Moderator and above - staff tools, Ranks and Name Color panels
+    default: op
     children:
       adminpanel.ranks: true
       adminpanel.namecolor: true
@@ -484,7 +484,11 @@ permissions:
 
   adminpanel.maintenance.bypass:
     default: op
-  adminpanel.staff:
+  adminpanel.hat:
+    description: Use /hat
+    default: op
+  adminpanel.anvil:
+    description: Use /anvil
     default: op
 
   adminpanel.tpa:

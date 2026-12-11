@@ -10,6 +10,8 @@ public final class ConfirmMenu extends Menu {
    private final ItemStack subject;
    private final Runnable onConfirm;
    private final Runnable onCancel;
+   /** Set on the first click, so a fast double click can't confirm twice before the menu closes. */
+   private boolean answered;
 
    private ConfirmMenu(Player viewer, ItemStack subject, Runnable onConfirm, Runnable onCancel) {
       super(viewer, 3, Messages.get(viewer, "gui.confirm.title"));
@@ -29,6 +31,10 @@ public final class ConfirmMenu extends Menu {
    @Override
    protected void render() {
       this.set(11, ItemBuilder.of(Material.LIME_CONCRETE).name(Messages.raw("gui.confirm.confirm")).lore(Messages.rawList("gui.confirm.confirm-lore")).build(), click -> {
+         if (this.answered) {
+            return;
+         }
+         this.answered = true;
          this.close();
          this.onConfirm.run();
       });
@@ -36,6 +42,10 @@ public final class ConfirmMenu extends Menu {
          this.set(13, this.subject);
       }
       this.set(15, ItemBuilder.of(Material.RED_CONCRETE).name(Messages.raw("gui.confirm.cancel")).build(), click -> {
+         if (this.answered) {
+            return;
+         }
+         this.answered = true;
          if (this.onCancel != null) {
             this.onCancel.run();
          } else {
