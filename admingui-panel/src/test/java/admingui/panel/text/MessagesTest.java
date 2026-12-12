@@ -44,7 +44,7 @@ class MessagesTest extends TestServer {
       YamlConfiguration messages = YamlConfiguration.loadConfiguration(new java.io.File("src/main/resources/messages.yml"));
       Set<String> keys = new TreeSet<>();
       Pattern call = Pattern.compile("Messages\\.(?:send|raw|rawList|get)\\([^\"]*?\"([a-z0-9.-]+)\"");
-      Pattern literal = Pattern.compile("\"((?:teams|kits|rtp|homes|warps|gui|ranks|namecolor|prompt|admin|menu)\\.[a-z0-9.-]+)\"");
+      Pattern literal = Pattern.compile("\"((?:teams|rtp|homes|warps|gui|ranks|namecolor|prompt|admin|menu)\\.[a-z0-9.-]+)\"");
       try (Stream<Path> files = Files.walk(Path.of("src/main/java/admingui"))) {
          for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
             String source = Files.readString(file);

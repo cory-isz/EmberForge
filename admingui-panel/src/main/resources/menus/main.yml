@@ -71,18 +71,6 @@ items:
       - "[sound] ui.button.click"
       - "[player] rtp"
 
-  kits:
-    slot: 24
-    material: CHEST
-    name: "<gold><bold>Kits"
-    lore:
-      - "<gray>Claim your kits."
-      - ""
-      - "<yellow>Click to open"
-    actions:
-      - "[sound] ui.button.click"
-      - "[player] kit"
-
   lobby:
     slot: 25
     material: COMPASS

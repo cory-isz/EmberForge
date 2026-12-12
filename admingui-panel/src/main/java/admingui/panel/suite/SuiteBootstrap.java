@@ -10,7 +10,6 @@ public final class SuiteBootstrap {
    private static StaffService staff;
    private static WarpService warps;
    private static JailService jail;
-   private static KitService kits;
    private static ModService mod;
    private static UtilityService util;
    private static BroadcastService broadcasts;
@@ -40,8 +39,6 @@ public final class SuiteBootstrap {
             staff = new StaffService(var0, data);
             warps = new WarpService(var0, data);
             jail = new JailService(var0, data);
-            kits = new KitService(var0, data);
-            kits.migrateFrom(admingui.panel.extras.ExtrasBootstrap.locations());
             mod = new ModService(var0, data, staff, jail);
             util = new UtilityService(var0);
             broadcasts = new BroadcastService(var0, data);
@@ -51,7 +48,7 @@ public final class SuiteBootstrap {
             maintenance = new MaintenanceService(var0, data);
             cases = new CaseService(data);
             live = new LiveService(data);
-            SuiteCommands var1 = new SuiteCommands(var0, staff, warps, jail, kits, mod, util, broadcasts, rules, antiSteal, discord, maintenance, cases, live);
+            SuiteCommands var1 = new SuiteCommands(var0, staff, warps, jail, mod, util, broadcasts, rules, antiSteal, discord, maintenance, cases, live);
             var1.register();
             Bukkit.getPluginManager().registerEvents(staff, var0);
             Bukkit.getPluginManager().registerEvents(jail, var0);
@@ -61,7 +58,7 @@ public final class SuiteBootstrap {
             Bukkit.getPluginManager().registerEvents(maintenance, var0);
             broadcasts.start();
             var0.getLogger()
-               .info("Admin GUI Panel Suite: staff, warps, jail, kits, mod, utils, rules, broadcasts, antisteal, discord, maintenance, cases, live.");
+               .info("Admin GUI Panel Suite: staff, warps, jail, mod, utils, rules, broadcasts, antisteal, discord, maintenance, cases, live.");
          } catch (Throwable var2) {
             var0.getLogger().severe("Suite bootstrap failed: " + var2.getMessage());
             var2.printStackTrace();
@@ -87,10 +84,6 @@ public final class SuiteBootstrap {
 
    public static JailService jail() {
       return jail;
-   }
-
-   public static KitService kits() {
-      return kits;
    }
 
    public static MaintenanceService maintenance() {

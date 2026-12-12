@@ -65,9 +65,6 @@ commands:
     description: Unjail a player
   setjail:
     description: Set jail location
-  skit:
-    description: Suite kit manager
-    aliases: [suitekit]
   kick:
     description: Kick a player
   clear:
@@ -117,9 +114,6 @@ commands:
     aliases: [preferences, prefs]
   combat:
     description: Check your combat-tag timer
-  kit:
-    description: Kits
-    aliases: [kits]
   team:
     description: Team menu and commands (/team help)
     aliases: [teams, clan]
@@ -239,25 +233,7 @@ commands:
     description: Hide from players (/vanish [player])
     aliases: [v]
 
-  login:
-    description: Log in with your password
-    usage: /login <password>
-  register:
-    description: Create your password
-    usage: /register <password> <password>
-  logout:
-    description: Log out
-  authadmin:
-    description: Staff/console password tools (/authadmin forcelogin|resetpassword|status <player>)
-    aliases: [cpauth]
-  changepassword:
-    description: Change your password
-    usage: /changepassword <old> <new> <new>
-
 permissions:
-  adminpanel.auth.admin:
-    description: /authadmin - log players in, reset passwords, check login status
-    default: op
   adminpanel.settings:
     description: Open /settings
     default: true

@@ -121,44 +121,6 @@ warps:
     admin-lore:
       - "<red>Shift-click <gray>to delete"
 
-kits:
-  not-ready: "<prefix><red>Kits aren't ready yet. Try again in a moment."
-  usage-create: "<prefix><gray>Usage: <white>/kit create <name> [cooldown seconds] [permission]"
-  usage-delete: "<prefix><gray>Usage: <white>/kit delete <name>"
-  created: "<prefix><green>Kit <white><kit></white> saved from your inventory. Cooldown: <white><cooldown></white>. Who can claim: <white><permission></white>."
-  deleted: "<prefix><green>Kit <white><kit></white> deleted."
-  not-found: "<prefix><red>There's no kit called <white><kit></white>."
-  locked: "<prefix><red>You don't have access to the <white><kit></white> kit."
-  cooldown: "<prefix><red>You can claim <white><kit></white> again in <white><time></white>."
-  claimed: "<prefix><green>You claimed the <white><kit></white> kit."
-  claimed-dropped: "<prefix><green>You claimed the <white><kit></white> kit. <yellow>Your inventory was full, so some items were dropped at your feet."
-  everyone: "everyone"
-  no-cooldown: "none"
-  menu:
-    title: "<dark_gray>Kits"
-    admin-title: "<dark_gray>Kits <red>(admin)"
-    icon-name: "<gold><bold><kit>"
-    icon-lore:
-      - "<gray>Cooldown: <white><cooldown>"
-      - ""
-      - "<yellow>Click <gray>to claim"
-      - "<yellow>Right-click <gray>to preview"
-    status-ready: "<green>▶ Ready to claim"
-    status-cooldown: "<red>⌛ Ready in <time>"
-    status-locked: "<red>🔒 Locked"
-    admin-lore:
-      - "<dark_gray>Permission: <permission>"
-      - "<red>Shift-click <gray>to delete"
-    preview-title: "<dark_gray>Kit: <kit>"
-    claim-button: "<green><bold>Claim this kit"
-    help-name: "<yellow><bold>How to make a kit"
-    help-lore:
-      - "<gray>1. Put the items (and armor) on"
-      - "<gray>   yourself"
-      - "<gray>2. Run <white>/kit create <name> [cooldown] [permission]"
-      - ""
-      - "<gray>Example: <white>/kit create starter 3600"
-
 namecolor:
   menu:
     title: "<dark_gray>Name Color"

@@ -76,10 +76,8 @@ class PanelCommandTest {
       // the panel's own extras buttons
       expected.put(AdminMenu.SLOT_RANKS, org.bukkit.Material.GOLDEN_HELMET);
       expected.put(AdminMenu.SLOT_NAME_COLOR, org.bukkit.Material.NAME_TAG);
-      expected.put(AdminMenu.SLOT_KITS, org.bukkit.Material.CHEST);
       expected.put(AdminMenu.SLOT_RTP, org.bukkit.Material.ENDER_PEARL);
       expected.put(AdminMenu.SLOT_LOBBY, org.bukkit.Material.COMPASS);
-      expected.put(AdminMenu.SLOT_AUTH, org.bukkit.Material.IRON_DOOR);
       // a few tools
       expected.put(10, org.bukkit.Material.PLAYER_HEAD);
       expected.put(12, org.bukkit.Material.COMMAND_BLOCK);
@@ -89,11 +87,11 @@ class PanelCommandTest {
       expected.put(43, org.bukkit.Material.LODESTONE);
       expected.forEach((slot, material) -> org.junit.jupiter.api.Assertions.assertEquals(material, panel.getItem(slot).getType(), "slot " + slot));
 
-      // no two buttons share a slot: header + 21 tools (server features included) + 6 extras + close are all on screen
+      // no two buttons share a slot: header + 21 tools (server features included) + 4 extras + close are all on screen
       long buttons = java.util.stream.IntStream.range(0, panel.getSize())
          .filter(slot -> panel.getItem(slot) != null && !panel.getItem(slot).getType().name().endsWith("STAINED_GLASS_PANE"))
          .count();
-      org.junit.jupiter.api.Assertions.assertEquals(29, buttons);
+      org.junit.jupiter.api.Assertions.assertEquals(27, buttons);
    }
 
    @Test
@@ -112,8 +110,6 @@ class PanelCommandTest {
       this.server.addPlayer(helper);
       helper.addAttachment(this.server.getPluginManager().getPlugins()[0], "adminpanel.panel", true);
       helper.addAttachment(this.server.getPluginManager().getPlugins()[0], "adminpanel.tools.heal", true);
-      // staff log in before using the panel; a bypass stands in for that here
-      helper.addAttachment(this.server.getPluginManager().getPlugins()[0], "adminpanel.auth.bypass", true);
       helper.performCommand("panel");
       org.bukkit.inventory.Inventory panel = helper.getOpenInventory().getTopInventory();
       org.junit.jupiter.api.Assertions.assertEquals(org.bukkit.Material.GOLDEN_APPLE, panel.getItem(21).getType(), "heal is there");

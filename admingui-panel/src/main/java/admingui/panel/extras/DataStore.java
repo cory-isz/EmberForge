@@ -14,7 +14,6 @@ public class DataStore {
    private final JavaPlugin plugin;
    private final File file;
    private FileConfiguration yaml;
-   private final Map<String, String> passwords = new HashMap<>();
    private final Map<UUID, String> nameColors = new HashMap<>();
    private final Map<UUID, String> ranks = new HashMap<>();
 
@@ -36,15 +35,8 @@ public class DataStore {
       }
 
       this.yaml = YamlConfiguration.loadConfiguration(this.file);
-      this.passwords.clear();
       this.nameColors.clear();
       this.ranks.clear();
-      if (this.yaml.getConfigurationSection("passwords") != null) {
-         for (String var2 : this.yaml.getConfigurationSection("passwords").getKeys(false)) {
-            this.passwords.put(var2.toLowerCase(), this.yaml.getString("passwords." + var2));
-         }
-      }
-
       if (this.yaml.getConfigurationSection("name-colors") != null) {
          for (String var9 : this.yaml.getConfigurationSection("name-colors").getKeys(false)) {
             try {
@@ -71,10 +63,6 @@ public class DataStore {
    private String serialize() {
       this.yaml = new YamlConfiguration();
 
-      for (Entry var2 : this.passwords.entrySet()) {
-         this.yaml.set("passwords." + (String)var2.getKey(), var2.getValue());
-      }
-
       for (Entry var6 : this.nameColors.entrySet()) {
          this.yaml.set("name-colors." + var6.getKey(), var6.getValue());
       }
@@ -84,28 +72,6 @@ public class DataStore {
       }
 
       return this.yaml.saveToString();
-   }
-
-   public boolean hasPassword(String var1) {
-      return this.passwords.containsKey(var1.toLowerCase());
-   }
-
-   public String getPasswordHash(String var1) {
-      return this.passwords.get(var1.toLowerCase());
-   }
-
-   public void setPasswordHash(String var1, String var2) {
-      this.passwords.put(var1.toLowerCase(), var2);
-      this.save();
-   }
-
-   /** Forgets a player's password, so they /register a new one. True if they had one. */
-   public boolean removePassword(String name) {
-      boolean had = this.passwords.remove(name.toLowerCase()) != null;
-      if (had) {
-         this.save();
-      }
-      return had;
    }
 
    public String getNameColor(UUID var1) {

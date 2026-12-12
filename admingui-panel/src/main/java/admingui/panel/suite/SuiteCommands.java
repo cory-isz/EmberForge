@@ -21,7 +21,6 @@ public class SuiteCommands implements CommandExecutor {
    private final StaffService staff;
    private final WarpService warps;
    private final JailService jail;
-   private final KitService kits;
    private final ModService mod;
    private final UtilityService util;
    private final BroadcastService broadcasts;
@@ -37,7 +36,6 @@ public class SuiteCommands implements CommandExecutor {
       StaffService var2,
       WarpService var3,
       JailService var4,
-      KitService var5,
       ModService var6,
       UtilityService var7,
       BroadcastService var8,
@@ -52,7 +50,6 @@ public class SuiteCommands implements CommandExecutor {
       this.staff = var2;
       this.warps = var3;
       this.jail = var4;
-      this.kits = var5;
       this.mod = var6;
       this.util = var7;
       this.broadcasts = var8;
@@ -77,8 +74,6 @@ public class SuiteCommands implements CommandExecutor {
          "jail",
          "unjail",
          "setjail",
-         "skit",
-         "suitekit",
          "kick",
          "clear",
          "history",
@@ -127,7 +122,7 @@ public class SuiteCommands implements CommandExecutor {
                   var4 = var4.substring(var4.indexOf(58) + 1);
                }
 
-               if (var1.contains(var4) || var4.equals("kit")) {
+               if (var1.contains(var4)) {
                   if (SuiteCommands.this.plugin.getCommand(var4) == null) {
                      var1x.setCancelled(true);
                      String[] var5x = var3.length > 1 ? Arrays.copyOfRange(var3, 1, var3.length) : new String[0];
@@ -151,7 +146,7 @@ public class SuiteCommands implements CommandExecutor {
 
    /**
     * Who may use each command that used to have no check at all. Commands not listed here
-    * either check inside their service (jail, warps, kits, ...) or are open to everyone (rules, discord, live).
+    * either check inside their service (jail, warps, ...) or are open to everyone (rules, discord, live).
     */
    static boolean allowed(Player p, String command, String[] args) {
       boolean staff = p.isOp() || p.hasPermission("adminpanel.staff") || p.hasPermission("adminpanel.admin");
@@ -305,29 +300,6 @@ public class SuiteCommands implements CommandExecutor {
 
             this.jail.unjail(var1, var20);
             break;
-         case "skit":
-         case "suitekit":
-            if (var3.length == 0) {
-               this.kits.openGui(var1);
-               return true;
-            }
-
-            if (var3[0].equalsIgnoreCase("create") && var3.length >= 2) {
-               long var19 = 60L;
-               if (var3.length >= 3) {
-                  try {
-                     var19 = Long.parseLong(var3[2]);
-                  } catch (Exception var11) {
-                  }
-               }
-
-               this.kits.create(var1, var3[1], var19, var3.length >= 4 ? var3[3] : "");
-            } else if (var3[0].equalsIgnoreCase("delete") && var3.length >= 2) {
-               this.kits.delete(var1, var3[1]);
-            } else {
-               this.kits.claim(var1, var3[0]);
-            }
-            break;
          case "kick":
             if (var3.length < 1) {
                admingui.panel.admin.Tools.usage(var1, "/kick <player> [reason]");
@@ -475,7 +447,6 @@ public class SuiteCommands implements CommandExecutor {
             var1.sendMessage(StaffService.prefix() + StaffService.color("&eDeep scan:"));
             var1.sendMessage(StaffService.color("&7Online: &f" + Bukkit.getOnlinePlayers().size()));
             var1.sendMessage(StaffService.color("&7Warps: &f" + SuiteBootstrap.data().listWarps().size()));
-            var1.sendMessage(StaffService.color("&7Kits: &f" + SuiteBootstrap.data().listKits().size()));
             int var6 = 0;
 
             for (Player var8 : Bukkit.getOnlinePlayers()) {
@@ -536,13 +507,12 @@ public class SuiteCommands implements CommandExecutor {
             }
 
             if (var3.length < 1 || !var3[0].equalsIgnoreCase("confirm")) {
-               var1.sendMessage(StaffService.prefix() + StaffService.color("&cThis clears warps, kits, jail, history. Type &f/resetseason confirm"));
+               var1.sendMessage(StaffService.prefix() + StaffService.color("&cThis clears all warps. Type &f/resetseason confirm"));
                return true;
             }
 
             SuiteBootstrap.data().listWarps().forEach(var0 -> SuiteBootstrap.data().delWarp(var0));
-            SuiteBootstrap.data().listKits().forEach(var0 -> SuiteBootstrap.data().deleteKit(var0));
-            var1.sendMessage(StaffService.prefix() + StaffService.color("&aSeason data wiped (warps/kits). Restart recommended."));
+            var1.sendMessage(StaffService.prefix() + StaffService.color("&aSeason data wiped (warps). Restart recommended."));
             break;
          default:
             return false;

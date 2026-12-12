@@ -47,22 +47,6 @@ ranks:
     # Keep it above any prefixes your groups have, so the rank's display text is the one that shows.
     prefix-priority: 10000
 
-# Authentication safeguards (all default to enabled).
-auth:
-  enabled: true
-  only-when-offline-mode: false
-  freeze-until-auth: true
-  block-commands-until-auth: true
-  block-chat-until-auth: true
-  max-attempts: 4
-  lockout-seconds: 120
-  min-password-length: 7
-
-# Kits (/kit). Create kits in-game with /kit create <name> [cooldown seconds] [permission].
-kits:
-  # Hide kits a player has no permission for, instead of showing them as locked.
-  hide-locked: false
-
 # Teams (/team). Players: /team opens the menu. Admins: /team admin disband <team>, /team admin addxp <team> <xp>.
 teams:
   enabled: true
@@ -128,7 +112,6 @@ modules:
   back: true
   warps: true
   tpa: true
-  kits: true
   daily: true
   moderation: true
   vanish: true
