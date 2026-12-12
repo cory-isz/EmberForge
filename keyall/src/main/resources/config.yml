@@ -18,23 +18,24 @@ countdown: [300, 60, 10]
 # a reward's real chance is its number divided by the total of all of them.
 # Commands run from the console. In per-player mode %player% is the player's name
 # and %uuid% their UUID. In same-for-all mode both become @a.
-# The key name after keygive must match your CoreCrates crate name.
+# CoreCrates syntax: keygive <crate id> <player or @a> <amount>. The crate id is
+# the crate file name in plugins/CoreCrates/crates without .yml.
 rewards:
   common:
     chance: 60
     display: '&fCommon Key'
     commands:
-      - 'corecrates keygive @a common_crate'
+      - 'corecrates keygive common_crate @a 1'
   mythic:
     chance: 30
     display: '&5Mythic Key'
     commands:
-      - 'corecrates keygive @a mythic_crate'
+      - 'corecrates keygive mythic_crate @a 1'
   bliss:
     chance: 10
     display: '&bBliss Key'
     commands:
-      - 'corecrates keygive @a bliss_crate'
+      - 'corecrates keygive bliss_crate @a 1'
 
 # Leave a message empty ('') to turn it off. Use & for colors.
 messages:
