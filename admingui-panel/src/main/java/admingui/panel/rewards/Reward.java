@@ -18,13 +18,35 @@ import org.bukkit.inventory.ItemStack;
  * <pre>
  * items: [DIAMOND:2, BREAD:16]
  * commands: ["give &lt;player&gt; experience_bottle 8"]
+ * keys: [mythic_crate:1]
  * team-xp: 50
  * </pre>
+ * Keys are crate keys handed out by running {@code keyCommand} from the console once per entry.
  */
-public record Reward(List<ItemStack> items, List<String> commands, long teamXp) {
+public record Reward(List<ItemStack> items, List<String> commands, List<Key> keys, String keyCommand, long teamXp) {
+   /** CoreCrates 1.2.1: /corecrates keygive &lt;crate&gt; &lt;player&gt; [amount] (crate = file name in plugins/CoreCrates/crates). */
+   public static final String DEFAULT_KEY_COMMAND = "corecrates keygive <crate> <player> <amount>";
+
+   /** A number of keys for one crate. */
+   public record Key(String crate, int amount) {
+      /** "mythic_crate" -> "Mythic". */
+      public String displayName() {
+         String name = this.crate.replaceAll("(?i)_?crate$", "").replace('_', ' ').trim();
+         if (name.isEmpty()) {
+            name = this.crate;
+         }
+         return Character.toUpperCase(name.charAt(0)) + name.substring(1);
+      }
+   }
+
    public static Reward parse(ConfigurationSection section, Logger logger, String where) {
+      return parse(section, logger, where, DEFAULT_KEY_COMMAND);
+   }
+
+   public static Reward parse(ConfigurationSection section, Logger logger, String where, String keyCommand) {
+      String command = keyCommand == null || keyCommand.isBlank() ? DEFAULT_KEY_COMMAND : keyCommand;
       if (section == null) {
-         return new Reward(List.of(), List.of(), 0L);
+         return new Reward(List.of(), List.of(), List.of(), command, 0L);
       }
       List<ItemStack> items = new ArrayList<>();
       for (String entry : section.getStringList("items")) {
@@ -44,8 +66,39 @@ public record Reward(List<ItemStack> items, List<String> commands, long teamXp) 
          }
          items.add(new ItemStack(material, amount));
       }
-      return new Reward(List.copyOf(items), List.copyOf(section.getStringList("commands")),
+      List<Key> keys = new ArrayList<>();
+      for (String entry : section.getStringList("keys")) {
+         String[] parts = entry.split(":");
+         String crate = parts[0].trim();
+         if (crate.isEmpty() || !crate.matches("[A-Za-z0-9_-]+")) {
+            logger.warning(where + ": bad crate name in key '" + entry + "'");
+            continue;
+         }
+         int amount = 1;
+         if (parts.length > 1) {
+            try {
+               amount = Math.max(1, Integer.parseInt(parts[1].trim()));
+            } catch (NumberFormatException e) {
+               logger.warning(where + ": bad amount in key '" + entry + "'");
+            }
+         }
+         keys.add(new Key(crate, amount));
+      }
+      return new Reward(List.copyOf(items), List.copyOf(section.getStringList("commands")), List.copyOf(keys), command,
          Math.max(0L, section.getLong("team-xp")));
+   }
+
+   /** The console commands this reward runs for {@code playerName}: the key commands first, then the custom ones. */
+   public List<String> consoleCommands(String playerName) {
+      List<String> lines = new ArrayList<>();
+      for (Key key : this.keys) {
+         lines.add(this.keyCommand.replace("<crate>", key.crate()).replace("<player>", playerName)
+            .replace("<amount>", String.valueOf(key.amount())).replaceFirst("^/", ""));
+      }
+      for (String command : this.commands) {
+         lines.add(command.replace("<player>", playerName).replaceFirst("^/", ""));
+      }
+      return lines;
    }
 
    /** Hands everything over. Items that don't fit are dropped at the player's feet. */
@@ -60,8 +113,8 @@ public record Reward(List<ItemStack> items, List<String> commands, long teamXp) 
             left -= stack;
          }
       }
-      for (String command : this.commands) {
-         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("<player>", player.getName()).replaceFirst("^/", ""));
+      for (String command : this.consoleCommands(player.getName())) {
+         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
       }
       TeamManager teams = TeamManager.get();
       Team team = teams == null ? null : teams.teamOf(player.getUniqueId());
@@ -76,6 +129,9 @@ public record Reward(List<ItemStack> items, List<String> commands, long teamXp) 
       for (ItemStack item : this.items) {
          String name = item.getType().name().toLowerCase(Locale.ROOT).replace('_', ' ');
          lines.add(Messages.raw("rewards.line-item").replace("<amount>", String.valueOf(item.getAmount())).replace("<item>", name));
+      }
+      for (Key key : this.keys) {
+         lines.add(Messages.raw("rewards.line-key").replace("<amount>", String.valueOf(key.amount())).replace("<crate>", key.displayName()));
       }
       if (this.teamXp > 0L) {
          lines.add(Messages.raw("rewards.line-team-xp").replace("<amount>", String.valueOf(this.teamXp)));

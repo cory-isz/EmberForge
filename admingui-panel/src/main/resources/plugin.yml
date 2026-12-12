@@ -570,6 +570,9 @@ permissions:
   adminpanel.spawn.set:
     description: Use /setspawn
     default: op
+  adminpanel.spawn.bypass.cooldown:
+    description: Use /spawn without waiting for the cooldown (spawn.cooldown-seconds in config.yml)
+    default: op
   adminpanel.back:
     description: Use /back
     default: true
@@ -614,5 +617,6 @@ permissions:
       adminpanel.homes.unlimited: true
       adminpanel.spawn.others: true
       adminpanel.spawn.set: true
+      adminpanel.spawn.bypass.cooldown: true
       adminpanel.essentials.warmup.bypass: true
       adminpanel.moderation.exempt: true

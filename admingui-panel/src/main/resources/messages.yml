@@ -534,6 +534,7 @@ teams:
 
 rewards:
   line-item: "<gray>• <white><amount>x <item>"
+  line-key: "<gray>• <gold><amount>x <crate> crate key"
   line-team-xp: "<gray>• <aqua><amount> team XP"
   line-bonus: "<gray>• <light_purple>Bonus reward"
 
@@ -668,6 +669,7 @@ spawn:
   not-set: "<prefix><red>Spawn isn't set. An admin can use <white>/setspawn</white>."
   teleported: "<prefix><green>Teleported to <white><place></white>."
   sent: "<prefix><green>Sent <white><player></white> to spawn."
+  cooldown: "<prefix><red>You can use /spawn again in <white><time>s</white>."
 
 back:
   nowhere: "<prefix><red>There's nowhere to go back to."

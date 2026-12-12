@@ -48,7 +48,7 @@ public final class EssentialsMenu extends Menu {
             boolean on = Features.enabled(module);
             this.set(MODULE_SLOTS[i], ItemBuilder.of(on ? Material.LIME_DYE : Material.GRAY_DYE)
                .name((on ? "&a" : "&7") + module.title())
-               .lore("&7/" + String.join(", /", module.commands()))
+               .lore(module.commands().isEmpty() ? "&7No commands" : "&7/" + String.join(", /", module.commands()))
                .lore("&7Status: " + (on ? "&aON" : "&cOFF"))
                .lore(on ? "&eClick to turn off" : "&eClick to turn on").build(), c -> {
                Features.set(module, !on);

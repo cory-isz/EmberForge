@@ -14,8 +14,12 @@
 #   playtime          minutes played (AFK players don't count)
 #   walk              blocks walked on foot
 #
-# Rewards: items (MATERIAL:amount), commands (<player> = name), team-xp.
+# Rewards: items (MATERIAL:amount), keys (crate:amount), commands (<player> = name), team-xp.
+# Keys are CoreCrates crate keys: the crate is its file name in plugins/CoreCrates/crates without ".yml".
 # In names/descriptions, <amount> is the goal.
+
+# Console command that hands out one `keys:` entry. <crate>, <player> and <amount> are filled in.
+key-command: "corecrates keygive <crate> <player> <amount>"
 
 reset-hour: 0
 timezone: server
@@ -37,7 +41,7 @@ daily:
       icon: STONE_PICKAXE
       name: "Stone Miner"
       description: "Mine <amount> stone-type blocks"
-      rewards: {items: [IRON_INGOT:4], team-xp: 15}
+      rewards: {keys: [common_crate:1], items: [IRON_BLOCK:2], team-xp: 15}
     ore-hunter:
       type: break
       targets: [coal_ore, iron_ore, copper_ore, gold_ore, redstone_ore, lapis_ore, deepslate_coal_ore, deepslate_iron_ore,
@@ -46,7 +50,7 @@ daily:
       icon: IRON_ORE
       name: "Ore Hunter"
       description: "Mine <amount> ores"
-      rewards: {items: [GOLD_INGOT:4], team-xp: 20}
+      rewards: {keys: [common_crate:1], items: [DIAMOND:2, GOLD_BLOCK:1], team-xp: 20}
     lumberjack:
       type: break
       targets: [oak_log, spruce_log, birch_log, jungle_log, acacia_log, dark_oak_log, mangrove_log, cherry_log]
@@ -54,7 +58,7 @@ daily:
       icon: IRON_AXE
       name: "Lumberjack"
       description: "Chop <amount> logs"
-      rewards: {items: [APPLE:8], team-xp: 10}
+      rewards: {keys: [common_crate:1], items: [GOLDEN_APPLE:2], team-xp: 10}
     monster-slayer:
       type: kill-mob
       targets: [zombie, skeleton, spider, creeper, husk, drowned, stray, cave_spider]
@@ -62,14 +66,14 @@ daily:
       icon: IRON_SWORD
       name: "Monster Slayer"
       description: "Kill <amount> hostile mobs"
-      rewards: {items: [ARROW:32], team-xp: 25}
+      rewards: {keys: [common_crate:1], items: [DIAMOND:1, EXPERIENCE_BOTTLE:16], team-xp: 25}
     angler:
       type: fish
       amount: 10
       icon: FISHING_ROD
       name: "Angler"
       description: "Catch <amount> fish"
-      rewards: {items: [COOKED_COD:8]}
+      rewards: {keys: [common_crate:1], items: [NAME_TAG:1, EXPERIENCE_BOTTLE:16], team-xp: 10}
     farmer:
       type: break
       targets: [wheat, carrots, potatoes, beetroots, sugar_cane, pumpkin, melon]
@@ -77,35 +81,35 @@ daily:
       icon: IRON_HOE
       name: "Farmer"
       description: "Harvest <amount> crops"
-      rewards: {items: [BONE_MEAL:32], team-xp: 10}
+      rewards: {keys: [common_crate:1], items: [GOLDEN_CARROT:32], team-xp: 10}
     builder:
       type: place
       amount: 200
       icon: BRICKS
       name: "Builder"
       description: "Place <amount> blocks"
-      rewards: {items: [TORCH:32]}
+      rewards: {keys: [common_crate:1], items: [EMERALD:16], team-xp: 10}
     explorer:
       type: walk
       amount: 2000
       icon: LEATHER_BOOTS
       name: "Explorer"
       description: "Walk <amount> blocks"
-      rewards: {items: [COOKED_BEEF:8]}
+      rewards: {keys: [common_crate:1], items: [ENDER_PEARL:8], team-xp: 10}
     dedicated:
       type: playtime
       amount: 60
       icon: CLOCK
       name: "Dedicated"
       description: "Play for <amount> minutes"
-      rewards: {items: [EXPERIENCE_BOTTLE:8]}
+      rewards: {keys: [common_crate:2], items: [EXPERIENCE_BOTTLE:32], team-xp: 15}
     rancher:
       type: breed
       amount: 10
       icon: WHEAT
       name: "Rancher"
       description: "Breed <amount> animals"
-      rewards: {items: [LEATHER:8], team-xp: 10}
+      rewards: {keys: [common_crate:1], items: [SADDLE:1, LEATHER:16], team-xp: 10}
 
 weekly:
   count: 3
@@ -117,53 +121,53 @@ weekly:
       icon: DIAMOND_PICKAXE
       name: "Deep Miner"
       description: "Mine <amount> diamond ore"
-      rewards: {items: [DIAMOND:4, NETHERITE_SCRAP:1], team-xp: 150}
+      rewards: {keys: [mythic_crate:1], items: [DIAMOND:12], team-xp: 150}
     warrior:
       type: kill-player
       amount: 10
       icon: NETHERITE_SWORD
       name: "Warrior"
       description: "Defeat <amount> players"
-      rewards: {items: [DIAMOND:6], team-xp: 250}
+      rewards: {keys: [bliss_crate:1], items: [TOTEM_OF_UNDYING:1, DIAMOND:8], team-xp: 250}
     exterminator:
       type: kill-mob
       amount: 300
       icon: DIAMOND_SWORD
       name: "Exterminator"
       description: "Kill <amount> mobs"
-      rewards: {items: [GOLDEN_APPLE:4], team-xp: 150}
+      rewards: {keys: [mythic_crate:1], items: [ENCHANTED_GOLDEN_APPLE:1, GOLDEN_APPLE:8], team-xp: 150}
     master-chef:
       type: smelt
       amount: 128
       icon: FURNACE
       name: "Master Chef"
       description: "Smelt <amount> items"
-      rewards: {items: [GOLDEN_CARROT:32, EMERALD:8]}
+      rewards: {keys: [mythic_crate:1], items: [GOLDEN_CARROT:64, EMERALD:32], team-xp: 100}
     enchanter:
       type: enchant
       amount: 10
       icon: ENCHANTING_TABLE
       name: "Enchanter"
       description: "Enchant <amount> items"
-      rewards: {items: [LAPIS_LAZULI:32, EXPERIENCE_BOTTLE:16], team-xp: 100}
+      rewards: {keys: [mythic_crate:1], items: [LAPIS_LAZULI:64, EXPERIENCE_BOTTLE:64], team-xp: 100}
     marathon:
       type: walk
       amount: 25000
       icon: DIAMOND_BOOTS
       name: "Marathon"
       description: "Walk <amount> blocks"
-      rewards: {items: [ENDER_PEARL:16], team-xp: 100}
+      rewards: {keys: [mythic_crate:1], items: [ENDER_PEARL:16, DIAMOND:4], team-xp: 100}
     regular:
       type: playtime
       amount: 600
       icon: RECOVERY_COMPASS
       name: "Regular"
       description: "Play for <amount> minutes"
-      rewards: {items: [DIAMOND:4], team-xp: 200}
+      rewards: {keys: [mythic_crate:2], items: [DIAMOND:6], team-xp: 200}
     crafter:
       type: craft
       amount: 500
       icon: CRAFTING_TABLE
       name: "Crafter"
       description: "Craft <amount> items"
-      rewards: {items: [IRON_BLOCK:4]}
+      rewards: {keys: [mythic_crate:1], items: [IRON_BLOCK:8], team-xp: 100}

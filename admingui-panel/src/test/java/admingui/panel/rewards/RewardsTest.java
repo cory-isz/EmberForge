@@ -135,10 +135,20 @@ class RewardsTest extends TestServer {
       }
       assertEquals(256L, this.quests.progressOf(this.player, QuestService.DAILY, quest));
       assertTrue(received(this.player, "Quest complete"));
+      List<String> keyCommands = new java.util.ArrayList<>();
+      this.server.getCommandMap().register("test", new org.bukkit.command.Command("corecrates") {
+         @Override
+         public boolean execute(org.bukkit.command.CommandSender sender, String label, String[] args) {
+            keyCommands.add(String.join(" ", args));
+            return true;
+         }
+      });
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(4, this.count(Material.IRON_INGOT), "stone miner gives 4 iron");
+      assertEquals(2, this.count(Material.IRON_BLOCK), "stone miner gives 2 iron blocks");
+      assertEquals(List.of("keygive common_crate Player 1"), keyCommands, "and one common key, in CoreCrates' argument order");
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(4, this.count(Material.IRON_INGOT), "only once");
+      assertEquals(2, this.count(Material.IRON_BLOCK), "only once");
+      assertEquals(1, keyCommands.size(), "key only once");
    }
 
    @Test
@@ -158,7 +168,7 @@ class RewardsTest extends TestServer {
    void cantClaimUnfinished() {
       this.giveDaily("stone-miner");
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(0, this.count(Material.IRON_INGOT));
+      assertEquals(0, this.count(Material.IRON_BLOCK));
    }
 
    @Test
@@ -173,6 +183,40 @@ class RewardsTest extends TestServer {
       reloaded.start();
       assertEquals(40L, reloaded.of(this.player.getUniqueId()).quests.get(QuestService.DAILY).progress.get("stone-miner"));
       assertEquals(1, reloaded.of(this.player.getUniqueId()).streak);
+   }
+
+   @Test
+   void questRewardsGiveKeysAndNoMoney() {
+      org.bukkit.configuration.file.YamlConfiguration yaml = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+         new java.io.File("src/main/resources/quests.yml"));
+      for (String kind : List.of(QuestService.DAILY, QuestService.WEEKLY)) {
+         org.bukkit.configuration.ConfigurationSection pool = yaml.getConfigurationSection(kind + ".pool");
+         for (String id : pool.getKeys(false)) {
+            org.bukkit.configuration.ConfigurationSection rewards = pool.getConfigurationSection(id + ".rewards");
+            Reward reward = Reward.parse(rewards, this.plugin.getLogger(), id);
+            assertFalse(reward.keys().isEmpty(), id + " gives a crate key");
+            assertFalse(reward.items().isEmpty(), id + " gives items");
+            assertTrue(reward.items().stream().noneMatch(i -> i.getType().name().contains("NETHERITE")), id + " gives no netherite");
+            assertTrue(rewards.getStringList("commands").stream().noneMatch(c -> c.matches("(?i).*(eco|money|pay|balance).*")),
+               id + " gives no money");
+            String crate = reward.keys().get(0).crate();
+            assertTrue(kind.equals(QuestService.DAILY) ? crate.equals("common_crate") : !crate.equals("common_crate"),
+               id + ": daily quests give common keys, weekly ones rarer keys");
+         }
+      }
+   }
+
+   @Test
+   void keyLinesAndCommands() {
+      org.bukkit.configuration.file.YamlConfiguration yaml = new org.bukkit.configuration.file.YamlConfiguration();
+      yaml.set("keys", List.of("mythic_crate:2", "bad crate!", "bliss_crate"));
+      Reward reward = Reward.parse(yaml, this.plugin.getLogger(), "test", "/cc keygive <crate> <player> <amount>");
+      assertEquals(2, reward.keys().size(), "a bad crate name is skipped");
+      assertEquals(List.of("cc keygive mythic_crate Steve 2", "cc keygive bliss_crate Steve 1"), reward.consoleCommands("Steve"));
+      assertEquals("Mythic", reward.keys().get(0).displayName());
+      assertTrue(reward.describe().get(0).contains("2x Mythic crate key"));
+      Reward fallback = Reward.parse(yaml, this.plugin.getLogger(), "test", "");
+      assertEquals("corecrates keygive mythic_crate Steve 2", fallback.consoleCommands("Steve").get(0));
    }
 
    @Test
