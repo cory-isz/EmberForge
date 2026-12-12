@@ -1,0 +1,17 @@
+name: KeyAll
+version: '1.0.1'
+main: emberforge.keyall.KeyAllPlugin
+api-version: '1.21'
+description: Gives everyone online a random crate key on a timer.
+author: Emberforge
+commands:
+  keyall:
+    description: See when the next keyall is, the chances, or run one now.
+    usage: /keyall <time|chances|now|reload>
+permissions:
+  keyall.use:
+    description: Use /keyall time and /keyall chances
+    default: true
+  keyall.admin:
+    description: Use /keyall now and /keyall reload
+    default: op

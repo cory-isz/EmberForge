@@ -1,0 +1,46 @@
+# KeyAll: gives everyone online a random crate key on a timer.
+
+# Minutes between keyalls.
+interval-minutes: 60
+
+# Only give keys when at least this many players are online. /keyall now ignores this.
+min-players: 1
+
+# same-for-all: one random key is picked each time, its commands run once,
+#   and everyone gets that key (use @a in the commands).
+# per-player: each player gets their own random key (use %player% in the commands).
+mode: same-for-all
+
+# Warnings sent before each keyall, in seconds.
+countdown: [300, 60, 10]
+
+# Each reward has a chance. Chances are weights, so they don't have to add up to 100:
+# a reward's real chance is its number divided by the total of all of them.
+# Commands run from the console. In per-player mode %player% is the player's name
+# and %uuid% their UUID. In same-for-all mode both become @a.
+# CoreCrates syntax: keygive <crate id> <player or @a> <amount>. The crate id is
+# the crate file name in plugins/CoreCrates/crates without .yml.
+rewards:
+  common:
+    chance: 60
+    display: '&fCommon Key'
+    commands:
+      - 'corecrates keygive common_crate @a 1'
+  mythic:
+    chance: 30
+    display: '&5Mythic Key'
+    commands:
+      - 'corecrates keygive mythic_crate @a 1'
+  bliss:
+    chance: 10
+    display: '&bBliss Key'
+    commands:
+      - 'corecrates keygive bliss_crate @a 1'
+
+# Leave a message empty ('') to turn it off. Use & for colors.
+messages:
+  countdown: '&6&lKEYALL &eNext keyall in &f%time%&e!'
+  broadcast: '&6&lKEYALL &eEveryone online just got a random key!'
+  broadcast-same: '&6&lKEYALL &eEveryone online just got a %reward%&e!'
+  received: '&aYou got a %reward%&a!'
+  time: '&eNext keyall in &f%time%&e.'
