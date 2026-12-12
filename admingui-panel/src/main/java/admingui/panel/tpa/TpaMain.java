@@ -24,11 +24,6 @@ public class TpaMain extends PatchedMain {
 
    @Override
    public void onDisable() {
-      try {
-         admingui.panel.economy.ShopService.closeSellMenus();
-      } catch (Throwable error) {
-         this.getLogger().warning("Couldn't close open sell menus: " + error);
-      }
       if (RtpService.get() != null) {
          RtpService.get().shutdown();
       }

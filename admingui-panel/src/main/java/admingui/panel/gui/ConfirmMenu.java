@@ -5,7 +5,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-/** "Are you sure?" dialog. Use before anything destructive, like deleting a home or a kit. */
+/** "Are you sure?" dialog. Use before anything destructive, like deleting a home or a warp. */
 public final class ConfirmMenu extends Menu {
    private final ItemStack subject;
    private final Runnable onConfirm;

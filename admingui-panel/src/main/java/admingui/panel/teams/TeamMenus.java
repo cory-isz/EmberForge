@@ -6,7 +6,6 @@ import admingui.panel.gui.Gui;
 import admingui.panel.gui.ItemBuilder;
 import admingui.panel.gui.Menu;
 import admingui.panel.gui.PagedMenu;
-import admingui.panel.hooks.VaultHook;
 import admingui.panel.text.Messages;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -47,10 +46,6 @@ public final class TeamMenus {
       return Messages.raw("teams.roles." + role.key());
    }
 
-   private static String money(double amount) {
-      return VaultHook.format(amount);
-   }
-
    // ================================================================ no team
 
    private static final class NoTeamMenu extends Menu {
@@ -63,10 +58,9 @@ public final class TeamMenus {
 
       @Override
       protected void render() {
-         double cost = this.teams.config().getDouble("teams.create-cost", 0.0);
          this.set(11, ItemBuilder.of(Material.WHITE_BANNER)
             .name(Messages.raw("teams.menu.create-name"))
-            .lore(Messages.rawList("teams.menu.create-lore"), "cost", cost > 0.0 ? money(cost) : Messages.raw("teams.menu.free"))
+            .lore(Messages.rawList("teams.menu.create-lore"))
             .build(), click -> ChatPrompt.ask(this.viewer, "teams.prompt.name", CHAT_TIMEOUT, name ->
                ChatPrompt.ask(this.viewer, "teams.prompt.tag", CHAT_TIMEOUT, tag -> this.teams.create(this.viewer, name, tag.equals("-") ? null : tag),
                   "max", String.valueOf(this.teams.config().getInt("teams.tag.max-length", 5))),
@@ -195,7 +189,6 @@ public final class TeamMenus {
                "bar", bar(progress[0], progress[1]),
                "members", String.valueOf(team.members().size()), "max", String.valueOf(this.teams.maxMembers(team)),
                "kills", String.valueOf(team.kills()), "deaths", String.valueOf(team.deaths()),
-               "bank", money(team.bank()),
                "!role", role(team.role(me)),
                "created", new SimpleDateFormat("yyyy-MM-dd").format(new Date(team.createdAt())),
                "description", team.description().isEmpty() ? "-" : team.description())
@@ -218,7 +211,6 @@ public final class TeamMenus {
          });
 
          this.set(21, button(Material.CHEST, "chest", "rows", String.valueOf(this.teams.chestRows(team))), click -> this.teams.openChest(this.viewer));
-         this.set(22, button(Material.GOLD_BLOCK, "bank", "bank", money(team.bank())), click -> new BankMenu(this.viewer, this.teams, this).open());
          this.set(23, button(Material.EXPERIENCE_BOTTLE, "upgrades"), click -> new UpgradesMenu(this.viewer, this.teams, this).open());
          this.set(24, button(Material.WHITE_BANNER, "relations", "allies", String.valueOf(team.allies().size()), "enemies", String.valueOf(team.enemies().size())),
             click -> new RelationsMenu(this.viewer, this.teams, this).open());
@@ -517,57 +509,7 @@ public final class TeamMenus {
       }
    }
 
-   // ================================================================ bank and upgrades
-
-   private static final class BankMenu extends Menu {
-      private static final double[] AMOUNTS = {100.0, 1000.0, 10000.0, 100000.0};
-      private final TeamManager teams;
-      private final Menu parent;
-
-      BankMenu(Player viewer, TeamManager teams, Menu parent) {
-         super(viewer, 4, Messages.get(viewer, "teams.menu.bank-title"));
-         this.teams = teams;
-         this.parent = parent;
-      }
-
-      @Override
-      protected void render() {
-         Team team = this.teams.teamOf(this.viewer.getUniqueId());
-         if (team == null) {
-            this.close();
-            return;
-         }
-         this.set(4, ItemBuilder.of(Material.GOLD_BLOCK)
-            .name(Messages.raw("teams.menu.bank-balance"), "bank", money(team.bank()))
-            .lore(Messages.rawList("teams.menu.bank-lore"), "balance", money(VaultHook.balance(this.viewer)))
-            .build());
-         if (!VaultHook.available()) {
-            this.set(13, ItemBuilder.of(Material.BARRIER).name(Messages.raw("teams.menu.no-economy")).build());
-         } else {
-            for (int i = 0; i < AMOUNTS.length; i++) {
-               double amount = AMOUNTS[i];
-               this.set(10 + i, ItemBuilder.of(Material.GOLD_NUGGET).name(Messages.raw("teams.menu.deposit-amount"), "amount", money(amount)).build(), click -> {
-                  this.teams.deposit(this.viewer, amount);
-                  this.refresh();
-               });
-               this.set(19 + i, ItemBuilder.of(Material.GOLD_INGOT).name(Messages.raw("teams.menu.withdraw-amount"), "amount", money(amount)).build(), click -> {
-                  this.teams.withdraw(this.viewer, amount);
-                  this.refresh();
-               });
-            }
-            this.set(15, button(Material.EMERALD, "deposit-custom"), click -> ChatPrompt.ask(this.viewer, "teams.prompt.amount", CHAT_TIMEOUT,
-               text -> this.teams.deposit(this.viewer, parseAmount(text))));
-            this.set(24, button(Material.EMERALD_BLOCK, "withdraw-custom"), click -> ChatPrompt.ask(this.viewer, "teams.prompt.amount", CHAT_TIMEOUT,
-               text -> this.teams.withdraw(this.viewer, parseAmount(text))));
-         }
-         this.set(31, Gui.back(), click -> this.parent.open());
-         this.fillEmpty(Gui.filler());
-      }
-   }
-
-   static double parseAmount(String text) {
-      return admingui.panel.economy.Amounts.parse(text);
-   }
+   // ================================================================ upgrades
 
    private static final class UpgradesMenu extends Menu {
       private final TeamManager teams;
@@ -590,17 +532,16 @@ public final class TeamMenus {
          for (TeamUpgrade upgrade : TeamUpgrade.values()) {
             int level = team.upgrade(upgrade);
             int max = upgrade.maxLevel(this.teams.config());
-            double cost = upgrade.cost(this.teams.config(), level + 1);
+            boolean maxed = level >= max;
             ItemBuilder builder = ItemBuilder.of(upgrade.icon())
                .name(Messages.raw("teams.upgrades." + upgrade.key() + ".name"))
                .lore(Messages.rawList("teams.upgrades." + upgrade.key() + ".lore"), "per-level", String.valueOf(upgrade.perLevel(this.teams.config())))
                .lore(Messages.rawList("teams.menu.upgrade-lore"), "level", String.valueOf(level), "max", String.valueOf(max),
-                  "cost", cost < 0.0 ? "-" : money(cost),
-                  "team-level", String.valueOf(upgrade.requiredTeamLevel(this.teams.config(), level + 1)))
-               .lore(Messages.raw(cost < 0.0 ? "teams.menu.upgrade-maxed" : "teams.menu.click-buy"))
+                  "team-level", maxed ? "-" : String.valueOf(upgrade.requiredTeamLevel(this.teams.config(), level + 1)))
+               .lore(Messages.raw(maxed ? "teams.menu.upgrade-maxed" : "teams.menu.click-unlock"))
                .glow(level > 0);
             this.set(slot, builder.build(), click -> {
-               this.teams.buyUpgrade(this.viewer, upgrade);
+               this.teams.unlockUpgrade(this.viewer, upgrade);
                this.refresh();
             });
             slot += 2;
@@ -710,7 +651,7 @@ public final class TeamMenus {
             .name(Messages.raw("teams.menu.top-entry"), "place", String.valueOf(place), "!tag", this.teams.tagMini(team), "team", team.name())
             .lore(Messages.rawList("teams.menu.top-lore"),
                "level", String.valueOf(this.teams.level(team)), "kills", String.valueOf(team.kills()),
-               "bank", money(team.bank()), "members", String.valueOf(team.members().size()))
+               "members", String.valueOf(team.members().size()))
             .glow(place <= 3)
             .build();
       }

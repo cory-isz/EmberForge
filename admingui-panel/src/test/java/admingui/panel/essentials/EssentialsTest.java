@@ -58,7 +58,6 @@ class EssentialsTest {
       this.server = MockBukkit.mock();
       this.plugin = MockBukkit.load(TpaMain.class);
       this.plugin.getConfig().set("essentials.warmup-seconds", 0);
-      this.plugin.getConfig().set("auth.enabled", false); // the login system would freeze the test players
       this.world = this.server.addSimpleWorld("essentials_test");
       this.player = this.server.addPlayer("Steve");
       this.admin = this.server.addPlayer("Admin");

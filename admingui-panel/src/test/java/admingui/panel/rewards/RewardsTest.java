@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import admingui.panel.TestServer;
-import admingui.panel.economy.EconomyStore;
-import admingui.panel.hooks.VaultHook;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -26,7 +24,6 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 
 class RewardsTest extends TestServer {
    private static final Instant MONDAY_NOON = Instant.parse("2026-11-02T12:00:00Z");
-   private EconomyStore economy;
    private ProgressStore progress;
    private DailyRewards daily;
    private QuestService quests;
@@ -43,9 +40,6 @@ class RewardsTest extends TestServer {
    @BeforeEach
    void setUp() {
       this.day(0);
-      this.economy = new EconomyStore(this.plugin);
-      this.economy.start();
-      VaultHook.reset();
       this.progress = new ProgressStore(this.plugin);
       this.progress.start();
       this.daily = new DailyRewards(this.plugin, this.progress);
@@ -54,27 +48,29 @@ class RewardsTest extends TestServer {
       this.quests.reload();
       new QuestListener(this.quests).start(this.plugin);
       this.player = this.server.addPlayer("Player");
-      this.economy.ensureAccount(this.player);
    }
 
    @AfterEach
    void tearDown() {
       ResetClock.useClock(Clock.systemDefaultZone());
-      this.economy.shutdown();
-      VaultHook.reset();
    }
 
-   private double money() {
-      return this.economy.balance(this.player.getUniqueId());
+   private int count(Material material) {
+      int total = 0;
+      for (ItemStack item : this.player.getInventory().getContents()) {
+         if (item != null && item.getType() == material) {
+            total += item.getAmount();
+         }
+      }
+      return total;
    }
 
    @Test
    void dailyOncePerDay() {
       this.daily.claim(this.player);
-      assertEquals(350.0, this.money(), "day 1 gives 250");
-      assertTrue(this.player.getInventory().containsAtLeast(new ItemStack(Material.BREAD), 16));
+      assertEquals(16, this.count(Material.BREAD), "day 1 gives 16 bread");
       this.daily.claim(this.player);
-      assertEquals(350.0, this.money(), "second claim the same day does nothing");
+      assertEquals(16, this.count(Material.BREAD), "second claim the same day does nothing");
    }
 
    @Test
@@ -83,7 +79,7 @@ class RewardsTest extends TestServer {
       this.day(1);
       this.daily.claim(this.player);
       assertEquals(2, this.daily.streakIfClaimed(this.player));
-      assertEquals(100 + 250 + 350, this.money(), 0.001, "day 2 gives 350");
+      assertEquals(8, this.count(Material.IRON_INGOT), "day 2 gives 8 iron");
       this.day(3); // skipped a day
       assertEquals(1, this.daily.streakIfClaimed(this.player));
       this.daily.claim(this.player);
@@ -140,9 +136,9 @@ class RewardsTest extends TestServer {
       assertEquals(256L, this.quests.progressOf(this.player, QuestService.DAILY, quest));
       assertTrue(received(this.player, "Quest complete"));
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(400.0, this.money(), "stone miner pays 300");
+      assertEquals(4, this.count(Material.IRON_INGOT), "stone miner gives 4 iron");
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(400.0, this.money(), "only once");
+      assertEquals(4, this.count(Material.IRON_INGOT), "only once");
    }
 
    @Test
@@ -162,7 +158,7 @@ class RewardsTest extends TestServer {
    void cantClaimUnfinished() {
       this.giveDaily("stone-miner");
       this.quests.claim(this.player, QuestService.DAILY, "stone-miner");
-      assertEquals(100.0, this.money());
+      assertEquals(0, this.count(Material.IRON_INGOT));
    }
 
    @Test

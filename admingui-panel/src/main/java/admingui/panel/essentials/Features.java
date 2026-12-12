@@ -16,7 +16,6 @@ public final class Features {
       BACK("back", "/back", List.of("back")),
       WARPS("warps", "Warps", List.of("warp", "setwarp", "delwarp")),
       TPA("tpa", "Teleport requests", List.of("tpa", "tpahere", "tpaccept", "tpdeny", "tpacancel", "tpatoggle")),
-      KITS("kits", "Kits", List.of("kit", "skit")),
       DAILY("daily", "Daily rewards", List.of("daily")),
       MODERATION("moderation", "Bans, mutes and kicks", List.of("ban", "unban", "tempban", "mute", "unmute", "tempmute", "kick", "history")),
       VANISH("vanish", "Vanish", List.of("vanish")),

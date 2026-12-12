@@ -31,12 +31,11 @@ public abstract class TestServer {
       this.plugin = MockBukkit.createMockPlugin("AdminGUIPanelTest");
       File data = this.plugin.getDataFolder();
       data.mkdirs();
-      for (String resource : new String[]{"messages.yml", "rtp.yml", "shop.yml", "daily.yml", "quests.yml"}) {
+      for (String resource : new String[]{"messages.yml", "rtp.yml", "daily.yml", "quests.yml"}) {
          Files.copy(Path.of("src/main/resources/" + resource), data.toPath().resolve(resource), StandardCopyOption.REPLACE_EXISTING);
       }
       this.plugin.getConfig().setDefaults(YamlConfiguration.loadConfiguration(new File("src/main/resources/config.yml")));
       admingui.panel.extras.ExtrasBootstrap.addMissingConfigSettings(this.plugin);
-      this.plugin.getConfig().set("economy.starting-balance", 100); // tests are written against $100
       Messages.load(this.plugin);
       // permission defaults from the real plugin.yml (e.g. adminpanel.teams.create: true)
       YamlConfiguration pluginYml = new YamlConfiguration();

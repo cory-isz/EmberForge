@@ -26,7 +26,7 @@ class RankManagerTest extends TestServer {
       this.data = new DataStore(this.plugin);
       this.data.load();
       this.ranks = new RankManager(CombinedPlugin.getExtras(), this.data);
-      CombinedPlugin.getExtras().wire(null, null, this.ranks, this.data, null, null);
+      CombinedPlugin.getExtras().wire(null, this.ranks, this.data, null, null);
       this.staff = this.server.addPlayer("Staff");
       this.target = this.server.addPlayer("Target");
       this.staff.addAttachment(this.plugin, "adminpanel.ranks", true);

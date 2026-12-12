@@ -5,7 +5,7 @@ version: '${version}'
 # Keep this at the oldest supported API. Newer capabilities are detected at runtime.
 api-version: '1.21'
 folia-supported: false
-softdepend: [JoinLeaveManagerFree, LuckPerms, Vault, PlaceholderAPI]
+softdepend: [JoinLeaveManagerFree, LuckPerms, PlaceholderAPI]
 
 commands:
 
@@ -65,9 +65,6 @@ commands:
     description: Unjail a player
   setjail:
     description: Set jail location
-  skit:
-    description: Suite kit manager
-    aliases: [suitekit]
   kick:
     description: Kick a player
   clear:
@@ -117,9 +114,6 @@ commands:
     aliases: [preferences, prefs]
   combat:
     description: Check your combat-tag timer
-  kit:
-    description: Kits
-    aliases: [kits]
   team:
     description: Team menu and commands (/team help)
     aliases: [teams, clan]
@@ -129,40 +123,15 @@ commands:
   allychat:
     description: Ally chat (/ac <message>, or /ac to toggle)
     aliases: [ac]
-  balance:
-    description: Check your balance (/balance [player])
-    aliases: [bal, money]
-  pay:
-    description: Pay another player
-  baltop:
-    description: Richest players
-    aliases: [balancetop, moneytop]
-  eco:
-    description: Economy admin (/eco give|take|set <player> <amount>)
-    aliases: [economy]
-  shop:
-    description: Open the shop
-  sell:
-    description: Sell items (/sell, /sell hand, /sell all)
-  worth:
-    description: How much the item in your hand sells for
   daily:
     description: Daily rewards
     aliases: [rewards, dailyreward]
   quests:
     description: Daily and weekly quests
     aliases: [quest, missions]
-  auction:
-    description: Auction house (/ah sell <price>, /ah search <text>, /ah collect)
-    aliases: [ah, auctionhouse, auctions]
   menu:
     description: Open the server menu (or /menu <name> for a custom menu)
     aliases: [servermenu, cmenu]
-  crates:
-    description: Open the crate menu
-    aliases: [cratesmenu]
-  crate:
-    description: Crates and keys (/crate preview|open|history|keys|claim|buy|sell, staff give|take|balance|set|remove|reload|admin)
   agp:
     description: AdminGUIPanel admin (/agp reload)
     aliases: [agpreload]
@@ -264,25 +233,7 @@ commands:
     description: Hide from players (/vanish [player])
     aliases: [v]
 
-  login:
-    description: Log in with your password
-    usage: /login <password>
-  register:
-    description: Create your password
-    usage: /register <password> <password>
-  logout:
-    description: Log out
-  authadmin:
-    description: Staff/console password tools (/authadmin forcelogin|resetpassword|status <player>)
-    aliases: [cpauth]
-  changepassword:
-    description: Change your password
-    usage: /changepassword <old> <new> <new>
-
 permissions:
-  adminpanel.auth.admin:
-    description: /authadmin - log players in, reset passwords, check login status
-    default: op
   adminpanel.settings:
     description: Open /settings
     default: true
@@ -298,29 +249,8 @@ permissions:
   adminpanel.settings.teamrtp:
     description: Choose whether teammates' team RTPs take you along
     default: true
-  adminpanel.auction.use:
-    description: Browse and buy in the auction house
-    default: true
-  adminpanel.auction.sell:
-    description: List items in the auction house
-    default: true
-  adminpanel.auction.admin:
-    description: Remove anyone's auction listing
-    default: op
-  adminpanel.economy.balance.others:
-    description: See other players' balances
-    default: op
-  adminpanel.economy.admin:
-    description: /eco give, take and set
-    default: op
   adminpanel.quests.admin:
     description: /quests reset <player>
-    default: op
-  adminpanel.crates.use:
-    description: Use /crates and open crates
-    default: true
-  adminpanel.tools.crates:
-    description: Crate Management in the panel and /crate give|take|balance|set|remove|reload|admin
     default: op
   adminpanel.rtp.use:
     description: Use /rtp
@@ -333,9 +263,6 @@ permissions:
     default: op
   adminpanel.rtp.bypass.cooldown:
     description: No RTP cooldown
-    default: op
-  adminpanel.rtp.bypass.cost:
-    description: RTP for free
     default: op
   adminpanel.rtp.bypass.countdown:
     description: Skip the RTP countdown
@@ -351,9 +278,6 @@ permissions:
   adminpanel.teams.create:
     description: Create a team
     default: true
-  adminpanel.teams.free:
-    description: Create a team without paying teams.create-cost
-    default: op
   adminpanel.teams.hexcolor:
     description: Use hex colors (#ff8800) for your team tag
     default: op
@@ -543,7 +467,6 @@ permissions:
       adminpanel.tools.clearinv.others: true
       adminpanel.tools.cleararrows.others: true
       adminpanel.tools.kill.others: true
-      adminpanel.tools.crates: true
   adminpanel.tools.players:
     default: op
   adminpanel.tools.worlds:

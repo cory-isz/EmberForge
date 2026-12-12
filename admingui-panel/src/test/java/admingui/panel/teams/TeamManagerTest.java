@@ -162,13 +162,13 @@ class TeamManagerTest extends TestServer {
       this.teams.togglePermission(this.owner, TeamRole.RECRUIT, TeamPermission.CHEST);
       assertTrue(team.can(this.alice.getUniqueId(), TeamPermission.CHEST));
 
-      // an admin can't hand out WITHDRAW to admins (own role)
+      // an admin can't hand out SETTINGS to admins (own role)
       this.teams.promote(this.owner, "Bob", true);
       this.teams.promote(this.owner, "Bob", true);
       this.teams.promote(this.owner, "Bob", true);
-      boolean before = team.permissions(TeamRole.ADMIN).contains(TeamPermission.WITHDRAW);
-      this.teams.togglePermission(this.bob, TeamRole.ADMIN, TeamPermission.WITHDRAW);
-      assertEquals(before, team.permissions(TeamRole.ADMIN).contains(TeamPermission.WITHDRAW));
+      boolean before = team.permissions(TeamRole.ADMIN).contains(TeamPermission.SETTINGS);
+      this.teams.togglePermission(this.bob, TeamRole.ADMIN, TeamPermission.SETTINGS);
+      assertEquals(before, team.permissions(TeamRole.ADMIN).contains(TeamPermission.SETTINGS));
    }
 
    /** Fires a real melee damage event (the test server's damage() skips events) and says whether it went through. */
@@ -214,8 +214,7 @@ class TeamManagerTest extends TestServer {
       assertSame(this.owner.getOpenInventory().getTopInventory(), this.alice.getOpenInventory().getTopInventory(), "one shared inventory, no duping");
 
       int rowsBefore = this.teams.chestRows(team);
-      team.bank(1_000_000);
-      this.teams.buyUpgrade(this.owner, TeamUpgrade.CHEST);
+      this.teams.unlockUpgrade(this.owner, TeamUpgrade.CHEST);
       assertEquals(rowsBefore + 1, this.teams.chestRows(team));
       assertEquals(5, team.chest.getItem(0).getAmount(), "items kept when the chest grows");
       // (The test server can't read its own fake items back from YAML, so chest items aren't checked after reload.)
@@ -236,20 +235,20 @@ class TeamManagerTest extends TestServer {
    }
 
    @Test
-   void upgradeNeedsMoneyAndLevel() {
+   void upgradeUnlocksFreeAtTeamLevel() {
       Team team = this.teamWithMembers();
-      this.teams.buyUpgrade(this.owner, TeamUpgrade.MEMBERS);
-      assertEquals(0, team.upgrade(TeamUpgrade.MEMBERS), "no money, no level");
-      team.bank(1_000_000);
-      this.teams.buyUpgrade(this.owner, TeamUpgrade.MEMBERS);
+      this.teams.unlockUpgrade(this.owner, TeamUpgrade.MEMBERS);
       assertEquals(0, team.upgrade(TeamUpgrade.MEMBERS), "members level 1 needs team level 2");
       this.teams.addXp(team, this.teams.xpForLevel(1));
       assertEquals(2, this.teams.level(team));
       assertTrue(received(this.alice, "LEVEL UP"));
-      this.teams.buyUpgrade(this.owner, TeamUpgrade.MEMBERS);
+      this.teams.unlockUpgrade(this.alice, TeamUpgrade.MEMBERS);
+      assertEquals(0, team.upgrade(TeamUpgrade.MEMBERS), "recruits can't unlock upgrades");
+      this.teams.unlockUpgrade(this.owner, TeamUpgrade.MEMBERS);
       assertEquals(1, team.upgrade(TeamUpgrade.MEMBERS));
-      assertEquals(1_000_000 - 5000, team.bank(), 0.001);
       assertEquals(10, this.teams.maxMembers(team));
+      this.teams.unlockUpgrade(this.owner, TeamUpgrade.MEMBERS);
+      assertEquals(1, team.upgrade(TeamUpgrade.MEMBERS), "members level 2 needs team level 5");
    }
 
    @Test

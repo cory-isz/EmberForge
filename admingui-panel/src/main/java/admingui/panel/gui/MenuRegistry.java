@@ -76,7 +76,7 @@ public final class MenuRegistry {
       return true;
    }
 
-   /** Lets a menu file add its own command, e.g. {@code open-command: [shop]} makes {@code /shop} open it. */
+   /** Lets a menu file add its own command, e.g. {@code open-command: [rules]} makes {@code /rules} open it. */
    private static void registerOpenCommand(JavaPlugin plugin, String label, String id) {
       if (label.isEmpty() || !REGISTERED_COMMANDS.add(label)) {
          return; // already registered (reload); it always looks the menu up by id, so it keeps working

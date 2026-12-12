@@ -96,7 +96,6 @@ class TeamMenusTest extends TestServer {
       this.teams.accept(this.member, null);
       Team team = this.teams.teamOf(this.owner.getUniqueId());
       assertNotNull(team);
-      team.bank(50_000);
       this.teams.create(this.server.addPlayer("Other"), "Bears", "BRS");
 
       // Skip disband/leave (40) so the team survives, and home (20): the test server's teleportAsync returns null.
@@ -111,7 +110,7 @@ class TeamMenusTest extends TestServer {
       this.teams.create(this.owner, "Wolves", "WLF");
       this.teams.invite(this.owner, this.member);
       this.teams.accept(this.member, null);
-      int[] hubButtons = {19, 22, 23, 24, 25, 32};
+      int[] hubButtons = {19, 23, 24, 25, 32};
       for (int button : hubButtons) {
          // open the sub-menu from the hub, then click everything inside it
          Runnable openSub = () -> {

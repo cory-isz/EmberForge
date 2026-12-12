@@ -12,7 +12,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class CombinedPlugin {
    private static CombinedPlugin inst;
    private static JavaPlugin host;
-   private AuthManager auth;
    private NameColorManager nameColors;
    private RankManager ranks;
    private DataStore data;
@@ -26,8 +25,7 @@ public class CombinedPlugin {
       }
    }
 
-   public void wire(AuthManager var1, NameColorManager var2, RankManager var3, DataStore var4, LocationsStore var5, ExtraCommands var6) {
-      this.auth = var1;
+   public void wire(NameColorManager var2, RankManager var3, DataStore var4, LocationsStore var5, ExtraCommands var6) {
       this.nameColors = var2;
       this.ranks = var3;
       this.data = var4;
@@ -46,10 +44,6 @@ public class CombinedPlugin {
 
    public static JavaPlugin hostPlugin() {
       return host;
-   }
-
-   public AuthManager auth() {
-      return this.auth;
    }
 
    public NameColorManager nameColors() {
@@ -110,24 +104,9 @@ public class CombinedPlugin {
 
    public boolean onCommand(CommandSender var1, Command var2, String var3, String[] var4) {
       String var5 = var2.getName().toLowerCase();
-      if (this.extras == null
-         || !var5.equals("lobby")
-            && !var5.equals("setlobby")
-            && !var5.equals("kit")
-            && !var5.equals("kits")) {
-         if (this.auth != null) {
-            return switch (var5) {
-               case "login" -> this.auth.handleLogin(var1, var4);
-               case "register" -> this.auth.handleRegister(var1, var4);
-               case "logout" -> this.auth.handleLogout(var1);
-               case "changepassword" -> this.auth.handleChangePassword(var1, var4);
-               default -> false;
-            };
-         } else {
-            return false;
-         }
-      } else {
+      if (this.extras != null && (var5.equals("lobby") || var5.equals("setlobby"))) {
          return this.extras.onCommand(var1, var2, var3, var4);
       }
+      return false;
    }
 }

@@ -1,7 +1,6 @@
 package admingui.panel.teams;
 
 import admingui.panel.extras.FeatureManager;
-import admingui.panel.hooks.VaultHook;
 import admingui.panel.text.Messages;
 import admingui.panel.text.Text;
 import java.util.ArrayList;
@@ -397,18 +396,6 @@ public final class TeamManager {
          return;
       }
 
-      double cost = this.config().getDouble("teams.create-cost", 0.0);
-      if (cost > 0.0 && !player.hasPermission("adminpanel.teams.free")) {
-         if (!VaultHook.available()) {
-            Messages.send(player, "teams.no-economy");
-            return;
-         }
-         if (!VaultHook.withdraw(player, cost)) {
-            Messages.send(player, "teams.cannot-afford", "cost", VaultHook.format(cost));
-            return;
-         }
-      }
-
       Team team = new Team(UUID.randomUUID(), name, finalTag, System.currentTimeMillis());
       team.color(this.config().getString("teams.default-color", "gray"));
       team.membersMutable().put(player.getUniqueId(), TeamRole.OWNER);
@@ -477,9 +464,6 @@ public final class TeamManager {
                this.saveRecovery(team, items);
             }
          }
-      }
-      if (team.bank() > 0.0 && team.owner() != null && VaultHook.available()) {
-         VaultHook.deposit(Bukkit.getOfflinePlayer(team.owner()), team.bank());
       }
       for (UUID member : team.members().keySet()) {
          this.teamByPlayer.remove(member);
@@ -1026,69 +1010,10 @@ public final class TeamManager {
       return true;
    }
 
-   // ---------------------------------------------------------------- bank and upgrades
+   // ---------------------------------------------------------------- upgrades
 
-   public void deposit(Player player, double amount) {
-      Team team = this.teamOf(player.getUniqueId());
-      if (team == null) {
-         Messages.send(player, "teams.not-in-team");
-         return;
-      }
-      if (!team.can(player.getUniqueId(), TeamPermission.DEPOSIT)) {
-         Messages.send(player, "teams.no-team-permission");
-         return;
-      }
-      if (!VaultHook.available()) {
-         Messages.send(player, "teams.no-economy");
-         return;
-      }
-      if (!(amount > 0.0) || Double.isInfinite(amount)) {
-         Messages.send(player, "teams.invalid-amount");
-         return;
-      }
-      if (!VaultHook.withdraw(player, amount)) {
-         Messages.send(player, "teams.cannot-afford", "cost", VaultHook.format(amount));
-         return;
-      }
-      team.bank(team.bank() + amount);
-      this.save();
-      this.broadcast(team, "teams.deposited", "player", player.getName(), "amount", VaultHook.format(amount), "balance", VaultHook.format(team.bank()));
-   }
-
-   public void withdraw(Player player, double amount) {
-      Team team = this.teamOf(player.getUniqueId());
-      if (team == null) {
-         Messages.send(player, "teams.not-in-team");
-         return;
-      }
-      if (!team.can(player.getUniqueId(), TeamPermission.WITHDRAW)) {
-         Messages.send(player, "teams.no-team-permission");
-         return;
-      }
-      if (!VaultHook.available()) {
-         Messages.send(player, "teams.no-economy");
-         return;
-      }
-      if (!(amount > 0.0) || Double.isInfinite(amount)) {
-         Messages.send(player, "teams.invalid-amount");
-         return;
-      }
-      if (amount > team.bank()) {
-         Messages.send(player, "teams.bank-too-low", "balance", VaultHook.format(team.bank()));
-         return;
-      }
-      // Take it out of the bank first so a failed or slow deposit can never pay out twice.
-      team.bank(team.bank() - amount);
-      if (!VaultHook.deposit(player, amount)) {
-         team.bank(team.bank() + amount);
-         Messages.send(player, "teams.payment-failed");
-         return;
-      }
-      this.save();
-      this.broadcast(team, "teams.withdrew", "player", player.getName(), "amount", VaultHook.format(amount), "balance", VaultHook.format(team.bank()));
-   }
-
-   public void buyUpgrade(Player player, TeamUpgrade upgrade) {
+   /** Unlocks the next level of {@code upgrade}. Free: the only requirement is the team level from config.yml. */
+   public void unlockUpgrade(Player player, TeamUpgrade upgrade) {
       Team team = this.teamOf(player.getUniqueId());
       if (team == null) {
          Messages.send(player, "teams.not-in-team");
@@ -1099,8 +1024,7 @@ public final class TeamManager {
          return;
       }
       int next = team.upgrade(upgrade) + 1;
-      double cost = upgrade.cost(this.config(), next);
-      if (cost < 0.0) {
+      if (next > upgrade.maxLevel(this.config())) {
          Messages.send(player, "teams.upgrade-maxed");
          return;
       }
@@ -1109,11 +1033,6 @@ public final class TeamManager {
          Messages.send(player, "teams.upgrade-needs-level", "level", String.valueOf(needLevel));
          return;
       }
-      if (team.bank() < cost) {
-         Messages.send(player, "teams.bank-too-low", "balance", VaultHook.format(team.bank()));
-         return;
-      }
-      team.bank(team.bank() - cost);
       team.upgrade(upgrade, next);
       if (upgrade == TeamUpgrade.CHEST) {
          this.resizeChest(team);
@@ -1171,7 +1090,6 @@ public final class TeamManager {
    public enum Ranking {
       LEVEL,
       KILLS,
-      BANK,
       MEMBERS
    }
 
@@ -1179,7 +1097,6 @@ public final class TeamManager {
       Comparator<Team> order = switch (ranking) {
          case LEVEL -> Comparator.comparingLong(Team::xp);
          case KILLS -> Comparator.comparingInt(Team::kills);
-         case BANK -> Comparator.comparingDouble(Team::bank);
          case MEMBERS -> Comparator.comparingInt(team -> team.members().size());
       };
       List<Team> sorted = new ArrayList<>(this.teams.values());

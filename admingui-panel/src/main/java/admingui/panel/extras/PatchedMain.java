@@ -14,7 +14,6 @@ public class PatchedMain extends JavaPlugin {
       {
          this.features = new FeatureManager(this);
          this.getServer().getPluginManager().registerEvents(this.features, this);
-         this.getServer().getPluginManager().registerEvents(new AuthEnforcementListener(), this);
          this.permissionBridge = new LuckPermsGroupPermissionBridge(this);
          this.getServer().getPluginManager().registerEvents(this.permissionBridge, this);
          this.permissionBridge.start();

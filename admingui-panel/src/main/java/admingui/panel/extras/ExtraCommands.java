@@ -1,9 +1,6 @@
 package admingui.panel.extras;
 
 import admingui.panel.rtp.RtpCommand;
-import admingui.panel.suite.KitService;
-import admingui.panel.suite.SuiteBootstrap;
-import admingui.panel.text.Messages;
 import java.util.List;
 import java.util.Locale;
 import org.bukkit.Bukkit;
@@ -34,7 +31,7 @@ public class ExtraCommands implements CommandExecutor {
    }
 
    private void bindAll() {
-      for (String var2 : List.of("lobby", "setlobby", "kit", "kits")) {
+      for (String var2 : List.of("lobby", "setlobby")) {
          try {
             PluginCommand var3 = this.plugin.getCommand(var2);
             if (var3 != null) {
@@ -58,7 +55,6 @@ public class ExtraCommands implements CommandExecutor {
             return switch (var5) {
                case "lobby" -> this.lobby(var6);
                case "setlobby" -> this.setLobby(var6);
-               case "kit", "kits" -> this.kits(var6, var4);
                default -> false;
             };
          } catch (Throwable var9) {
@@ -100,57 +96,4 @@ public class ExtraCommands implements CommandExecutor {
       RtpCommand.openMenu(var1);
       return true;
    }
-
-   private boolean kits(Player var1, String[] var2) {
-      KitService var3 = SuiteBootstrap.kits();
-      if (var3 == null) {
-         Messages.send(var1, "kits.not-ready");
-         return true;
-      }
-
-      if (var2.length == 0) {
-         var3.openGui(var1);
-         return true;
-      }
-
-      String var4 = var2[0].toLowerCase(Locale.ROOT);
-      if (var4.equals("create") || var4.equals("save")) {
-         if (var2.length < 2) {
-            Messages.send(var1, "kits.usage-create");
-            return true;
-         }
-         long var5 = 60L;
-         if (var2.length >= 3) {
-            try {
-               var5 = Long.parseLong(var2[2]);
-            } catch (NumberFormatException var7) {
-               Messages.send(var1, "kits.usage-create");
-               return true;
-            }
-         }
-         var3.create(var1, var2[1], var5, var2.length >= 4 ? var2[3] : "");
-      } else if (var4.equals("delete") || var4.equals("remove")) {
-         if (var2.length < 2) {
-            Messages.send(var1, "kits.usage-delete");
-            return true;
-         }
-         var3.delete(var1, var2[1]);
-      } else {
-         var3.claim(var1, var4);
-      }
-      return true;
-   }
-
-   public void claimKit(Player var1, String var2) {
-      if (SuiteBootstrap.kits() != null) {
-         SuiteBootstrap.kits().claim(var1, var2);
-      }
-   }
-
-   public void openKitsGui(Player var1, boolean var2) {
-      if (SuiteBootstrap.kits() != null) {
-         SuiteBootstrap.kits().openGui(var1);
-      }
-   }
-
 }

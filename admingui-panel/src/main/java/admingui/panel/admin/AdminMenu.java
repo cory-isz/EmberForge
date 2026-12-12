@@ -16,11 +16,9 @@ import org.bukkit.inventory.ItemStack;
  * Features). Buttons a player can't use are hidden, and so is the label of a row with nothing in it.
  */
 public final class AdminMenu extends Menu {
-   // Panel buttons for name colors, ranks, login, RTP, kits and lobby (filled in by MainMenuInjector)
+   // Panel buttons for name colors, ranks, RTP and lobby (filled in by MainMenuInjector)
    public static final int SLOT_RANKS = 15;
    public static final int SLOT_NAME_COLOR = 37;
-   public static final int SLOT_AUTH = 38;
-   public static final int SLOT_KITS = 39;
    public static final int SLOT_RTP = 40;
    public static final int SLOT_LOBBY = 41;
 
@@ -132,17 +130,15 @@ public final class AdminMenu extends Menu {
       });
       this.tool(34, "clearinv", ItemBuilder.of(Material.LAVA_BUCKET).name("&4&lClear My Inventory").build(),
          c -> ConfirmMenu.open(p, ItemBuilder.of(Material.LAVA_BUCKET).name("&cClear your inventory?").build(), () -> p.getInventory().clear(), this::open));
-      this.tool(43, "essentials", ItemBuilder.of(Material.LODESTONE).name("&b&lServer Features").lore("&7Turn homes, kits, moderation and more").lore("&7on or off; bans, mutes, vanish").lore("&eClick to open").build(),
+      this.tool(43, "essentials", ItemBuilder.of(Material.LODESTONE).name("&b&lServer Features").lore("&7Turn homes, warps, moderation and more").lore("&7on or off; bans, mutes, vanish").lore("&eClick to open").build(),
          c -> new EssentialsMenu(p).open());
-      this.tool(16, "crates", ItemBuilder.of(Material.TRIPWIRE_HOOK).name("&6&lCrate Management").lore("&7Crates, prizes, keys and players").lore("&eClick to open").build(),
-         c -> admingui.panel.crates.CrateService.openAdmin(p, this));
 
       this.set(49, Gui.close(), c -> this.close());
       MainMenuInjector.decorate(this.getInventory(), p);
       this.label(9, Material.LIGHT_BLUE_STAINED_GLASS_PANE, "&b&lManage", "&7Players, worlds and the server");
       this.label(18, Material.LIME_STAINED_GLASS_PANE, "&a&lYourself", "&7Fly, god mode, heal and more");
       this.label(27, Material.ORANGE_STAINED_GLASS_PANE, "&6&lQuick tools", "&7One-click actions", "&cKick and clear ask first");
-      this.label(36, Material.PURPLE_STAINED_GLASS_PANE, "&d&lFeatures", "&7Name colors, login, kits, teleports");
+      this.label(36, Material.PURPLE_STAINED_GLASS_PANE, "&d&lFeatures", "&7Name colors, ranks, teleports");
       this.fillEmpty(Gui.filler());
    }
 }

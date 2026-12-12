@@ -13,8 +13,6 @@ public enum TeamPermission {
    SET_HOME(Material.RED_BED, TeamRole.ADMIN),
    USE_HOME(Material.ENDER_PEARL, TeamRole.RECRUIT),
    CHEST(Material.CHEST, TeamRole.MEMBER),
-   DEPOSIT(Material.GOLD_NUGGET, TeamRole.RECRUIT),
-   WITHDRAW(Material.GOLD_INGOT, TeamRole.ADMIN),
    UPGRADE(Material.EXPERIENCE_BOTTLE, TeamRole.ADMIN),
    RELATIONS(Material.WHITE_BANNER, TeamRole.ADMIN),
    SETTINGS(Material.COMPARATOR, TeamRole.ADMIN);

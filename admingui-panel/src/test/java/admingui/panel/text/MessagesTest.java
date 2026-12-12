@@ -44,7 +44,7 @@ class MessagesTest extends TestServer {
       YamlConfiguration messages = YamlConfiguration.loadConfiguration(new java.io.File("src/main/resources/messages.yml"));
       Set<String> keys = new TreeSet<>();
       Pattern call = Pattern.compile("Messages\\.(?:send|raw|rawList|get)\\([^\"]*?\"([a-z0-9.-]+)\"");
-      Pattern literal = Pattern.compile("\"((?:teams|kits|rtp|homes|warps|gui|ranks|namecolor|prompt|admin|menu)\\.[a-z0-9.-]+)\"");
+      Pattern literal = Pattern.compile("\"((?:teams|rtp|homes|warps|gui|ranks|namecolor|prompt|admin|menu)\\.[a-z0-9.-]+)\"");
       try (Stream<Path> files = Files.walk(Path.of("src/main/java/admingui"))) {
          for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
             String source = Files.readString(file);
@@ -82,8 +82,8 @@ class MessagesTest extends TestServer {
       for (String mode : List.of("public", "team", "ally")) {
          keys.add("teams.chat-modes." + mode);
       }
-      for (String ranking : List.of("level", "kills", "bank", "members")) {
-         keys.add("teams.rankings." + ranking);
+      for (admingui.panel.teams.TeamManager.Ranking ranking : admingui.panel.teams.TeamManager.Ranking.values()) {
+         keys.add("teams.rankings." + ranking.name().toLowerCase());
       }
 
       YamlConfiguration config = YamlConfiguration.loadConfiguration(new java.io.File("src/main/resources/config.yml"));

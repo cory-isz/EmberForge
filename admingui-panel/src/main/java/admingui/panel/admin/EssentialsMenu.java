@@ -25,7 +25,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.profile.PlayerProfile;
 
 /**
- * Server Features page of the admin panel: turn each feature (homes, spawn, kits, moderation...) on or off,
+ * Server Features page of the admin panel: turn each feature (homes, spawn, warps, moderation...) on or off,
  * set spawn, vanish, staff chat, and the lists of banned and muted players.
  */
 public final class EssentialsMenu extends Menu {

@@ -47,27 +47,9 @@ ranks:
     # Keep it above any prefixes your groups have, so the rank's display text is the one that shows.
     prefix-priority: 10000
 
-# Authentication safeguards (all default to enabled).
-auth:
-  enabled: true
-  only-when-offline-mode: false
-  freeze-until-auth: true
-  block-commands-until-auth: true
-  block-chat-until-auth: true
-  max-attempts: 4
-  lockout-seconds: 120
-  min-password-length: 7
-
-# Kits (/kit). Create kits in-game with /kit create <name> [cooldown seconds] [permission].
-kits:
-  # Hide kits a player has no permission for, instead of showing them as locked.
-  hide-locked: false
-
 # Teams (/team). Players: /team opens the menu. Admins: /team admin disband <team>, /team admin addxp <team> <xp>.
 teams:
   enabled: true
-  # Money to create a team (needs Vault + an economy plugin). 0 = free.
-  create-cost: 0
   announce-create: true
   default-color: gray
   name:
@@ -104,68 +86,23 @@ teams:
     base-xp: 500
     growth: 1.25
     max-level: 50
-  # Bought from the team bank in /team -> Upgrades. One entry in `costs` per level.
+  # Unlocked for free in /team -> Upgrades once the team reaches the level in `team-level` (one entry per level).
   upgrades:
     members:
       per-level: 2
-      costs: [5000, 15000, 40000, 100000]
       team-level: [2, 5, 10, 15]
     chest:
       per-level: 1
-      costs: [2500, 7500, 20000, 50000]
       team-level: [1, 3, 6, 10]
     xp-boost:
       per-level: 10
-      costs: [10000, 30000, 75000]
       team-level: [3, 8, 12]
 
-# Built-in economy (/balance, /pay, /baltop, /eco, /shop, /sell). If Vault is installed it registers as the
-# server economy, but a dedicated economy plugin (EssentialsX, CMI...) always takes priority.
-economy:
-  enabled: true
-  register-with-vault: true
-  starting-balance: 500
-  symbol: "$"
-  currency-singular: coin
-  currency-plural: coins
-  min-payment: 1
-  # If another plugin (e.g. EssentialsX) also has /pay, make /pay use AdminGUIPanel's, which understands amounts like
-  # 2.5k, 100m, 1b and 1t. Payments still go through whatever economy Vault uses.
-  take-over-pay-command: true
-  max-balance: 1000000000000
-
-# Auction house (/ah). Needs an economy (the built-in one or a Vault economy plugin).
 # /settings: personal toggles for each player.
 settings:
   # Players who turn off mob spawning stop natural hostile spawns within this many blocks of themselves.
   # Spawners, spawn eggs and other plugins' spawns are not affected.
   mob-spawn-radius: 64
-
-auction:
-  enabled: true
-  # How long a listing stays up before it goes back to the seller's collection bin.
-  duration-hours: 48
-  min-price: 1
-  max-price: 1000000000
-  # Paid by the seller when listing (not refunded). 0 = free.
-  listing-fee-percent: 2
-  # Taken from the money the seller gets when an item sells.
-  sales-tax-percent: 5
-  # Listings a player can have at once, by permission adminpanel.auction.limit.<name>. Highest wins.
-  limits:
-    default: 5
-    vip: 10
-    mvp: 20
-  # Players in creative mode can't list items (stops creative items being sold for real money).
-  block-creative: true
-  # Tell everyone online when something is listed.
-  announce-listings: false
-  blacklist: [BEDROCK, BARRIER, COMMAND_BLOCK, CHAIN_COMMAND_BLOCK, REPEATING_COMMAND_BLOCK, STRUCTURE_BLOCK, JIGSAW,
-    LIGHT, DEBUG_STICK, KNOWLEDGE_BOOK, SPAWNER, TRIAL_SPAWNER, END_PORTAL_FRAME]
-
-crates:
-  # Crates and keys (/crates, /crate). Crates, keys and prizes are set up in crates.yml or in game.
-  enabled: true
 
 modules:
   # Turn whole features on or off (also from /panel > Server Features). A turned-off command is handed to
@@ -175,7 +112,6 @@ modules:
   back: true
   warps: true
   tpa: true
-  kits: true
   daily: true
   moderation: true
   vanish: true

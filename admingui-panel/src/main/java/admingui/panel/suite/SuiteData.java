@@ -14,7 +14,6 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class SuiteData {
@@ -142,70 +141,6 @@ public class SuiteData {
 
    public String jailReason(UUID var1) {
       return this.yaml.getString("jail.players." + var1 + ".reason", "Jailed");
-   }
-
-   public void saveKit(String var1, ItemStack[] var2, ItemStack[] var3, long var4) {
-      String var6 = "kits." + var1.toLowerCase(Locale.ROOT);
-      // Stored as lists: an array put in a YAML section can't be read back with getList() until a reload.
-      this.yaml.set(var6 + ".items", var2 == null ? null : java.util.Arrays.asList(var2));
-      this.yaml.set(var6 + ".armor", var3 == null ? null : java.util.Arrays.asList(var3));
-      this.yaml.set(var6 + ".cooldown", var4);
-      this.save();
-   }
-
-   public void deleteKit(String var1) {
-      this.yaml.set("kits." + var1.toLowerCase(Locale.ROOT), null);
-      this.save();
-   }
-
-   public ItemStack[] kitItems(String var1) {
-      var var2 = this.yaml.getList("kits." + var1.toLowerCase(Locale.ROOT) + ".items");
-      return var2 == null ? null : var2.toArray(new ItemStack[0]);
-   }
-
-   public ItemStack[] kitArmor(String var1) {
-      var var2 = this.yaml.getList("kits." + var1.toLowerCase(Locale.ROOT) + ".armor");
-      return var2 == null ? new ItemStack[4] : var2.toArray(new ItemStack[0]);
-   }
-
-   public ItemStack kitOffhand(String var1) {
-      return this.yaml.getItemStack("kits." + var1.toLowerCase(Locale.ROOT) + ".offhand");
-   }
-
-   public void setKitOffhand(String var1, ItemStack var2) {
-      this.yaml.set("kits." + var1.toLowerCase(Locale.ROOT) + ".offhand", var2);
-      this.save();
-   }
-
-   /** Permission needed to claim the kit, or empty for everyone. */
-   public String kitPermission(String var1) {
-      return this.yaml.getString("kits." + var1.toLowerCase(Locale.ROOT) + ".permission", "");
-   }
-
-   public void setKitPermission(String var1, String var2) {
-      this.yaml.set("kits." + var1.toLowerCase(Locale.ROOT) + ".permission", var2 == null || var2.isEmpty() ? null : var2);
-      this.save();
-   }
-
-   public boolean hasKit(String var1) {
-      return this.yaml.contains("kits." + var1.toLowerCase(Locale.ROOT) + ".items");
-   }
-
-   public long kitCd(String var1) {
-      return this.yaml.getLong("kits." + var1.toLowerCase(Locale.ROOT) + ".cooldown", 60L);
-   }
-
-   public Set<String> listKits() {
-      return !this.yaml.contains("kits") ? Collections.emptySet() : this.yaml.getConfigurationSection("kits").getKeys(false);
-   }
-
-   public long lastClaim(UUID var1, String var2) {
-      return this.yaml.getLong("kit-claims." + var1 + "." + var2.toLowerCase(Locale.ROOT), 0L);
-   }
-
-   public void setClaim(UUID var1, String var2, long var3) {
-      this.yaml.set("kit-claims." + var1 + "." + var2.toLowerCase(Locale.ROOT), var3);
-      this.save();
    }
 
    public List<String> rules() {

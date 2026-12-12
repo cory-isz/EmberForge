@@ -261,28 +261,4 @@ class RtpServiceTest extends TestServer {
       assertTrue(received(this.player, "Couldn't find a safe spot"));
       assertEquals(0L, this.rtp.cooldownLeft(this.player));
    }
-
-   @Test
-   void chargesCostOnceAndOnlyIfAffordable() throws Exception {
-      admingui.panel.economy.EconomyStore economy = new admingui.panel.economy.EconomyStore(this.plugin);
-      economy.start();
-      admingui.panel.hooks.VaultHook.reset();
-      java.nio.file.Path file = this.plugin.getDataFolder().toPath().resolve("rtp.yml");
-      Files.writeString(file, Files.readString(file).replace("costs:\n  default: 0", "costs:\n  default: 250"));
-      this.rtp.reload();
-
-      Location start = this.player.getLocation();
-      economy.set(this.player.getUniqueId(), 100.0);
-      this.rtp.start(this.player, "near", false);
-      this.settle();
-      assertEquals(start, this.player.getLocation(), "can't afford it");
-      assertTrue(received(this.player, "costs $250"));
-
-      economy.set(this.player.getUniqueId(), 1000.0);
-      this.rtp.start(this.player, "near", false);
-      this.settle();
-      assertNotEquals(start, this.player.getLocation());
-      assertEquals(750.0, economy.balance(this.player.getUniqueId()), 0.001);
-      economy.shutdown();
-   }
 }

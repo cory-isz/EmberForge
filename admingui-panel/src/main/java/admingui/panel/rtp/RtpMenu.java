@@ -3,7 +3,6 @@ package admingui.panel.rtp;
 import admingui.panel.gui.Gui;
 import admingui.panel.gui.ItemBuilder;
 import admingui.panel.gui.Menu;
-import admingui.panel.hooks.VaultHook;
 import admingui.panel.teams.TeamManager;
 import admingui.panel.text.Messages;
 import admingui.panel.text.Text;
@@ -31,7 +30,6 @@ final class RtpMenu extends Menu {
          }
          boolean allowed = this.rtp.canUse(this.viewer, destination);
          boolean loaded = destination.bukkitWorld() != null;
-         double cost = this.rtp.costFor(this.viewer, destination) * (this.withTeam ? Math.max(1, this.teamSize()) : 1);
          String status;
          if (!loaded) {
             status = Messages.raw("rtp.menu.status-unavailable");
@@ -49,9 +47,6 @@ final class RtpMenu extends Menu {
             .name(destination.name())
             .lore(destination.lore(), "min", String.valueOf(ring[0]), "max", String.valueOf(ring[1]))
             .lore("");
-         if (cost > 0.0) {
-            icon.lore(Messages.raw("rtp.menu.cost"), "cost", VaultHook.format(cost));
-         }
          this.set(destination.slot(), icon.lore(status).glow(allowed && loaded && cooldown == 0L).build(), click -> {
             if (allowed && loaded) {
                this.close();

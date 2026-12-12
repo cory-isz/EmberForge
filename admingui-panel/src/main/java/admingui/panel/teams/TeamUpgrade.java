@@ -6,8 +6,8 @@ import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 
 /**
- * Upgrades bought with team bank money. Costs, effects and required team levels are set per level in
- * {@code teams.upgrades.<key>} in config.yml.
+ * Team upgrades. Each level unlocks for free once the team reaches the level set for it in
+ * {@code teams.upgrades.<key>.team-level} in config.yml (one entry per upgrade level).
  */
 public enum TeamUpgrade {
    /** Extra member slots per level. */
@@ -32,18 +32,12 @@ public enum TeamUpgrade {
    }
 
    public int maxLevel(FileConfiguration config) {
-      return this.costs(config).size();
+      return this.teamLevels(config).size();
    }
 
-   /** Bank cost of reaching {@code level} (1-based), or -1 if there is no such level. */
-   public double cost(FileConfiguration config, int level) {
-      List<Double> costs = this.costs(config);
-      return level >= 1 && level <= costs.size() ? costs.get(level - 1) : -1.0;
-   }
-
-   /** Team level needed to buy {@code level} of this upgrade. */
+   /** Team level needed to unlock {@code level} of this upgrade. */
    public int requiredTeamLevel(FileConfiguration config, int level) {
-      List<Integer> levels = config.getIntegerList("teams.upgrades." + this.key() + ".team-level");
+      List<Integer> levels = this.teamLevels(config);
       return level >= 1 && level <= levels.size() ? levels.get(level - 1) : 1;
    }
 
@@ -52,7 +46,7 @@ public enum TeamUpgrade {
       return config.getInt("teams.upgrades." + this.key() + ".per-level", this == XP_BOOST ? 10 : this == CHEST ? 1 : 2);
    }
 
-   private List<Double> costs(FileConfiguration config) {
-      return config.getDoubleList("teams.upgrades." + this.key() + ".costs");
+   private List<Integer> teamLevels(FileConfiguration config) {
+      return config.getIntegerList("teams.upgrades." + this.key() + ".team-level");
    }
 }

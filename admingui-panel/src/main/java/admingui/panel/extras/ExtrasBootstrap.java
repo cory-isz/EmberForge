@@ -20,7 +20,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class ExtrasBootstrap {
    private static boolean started;
    private static JavaPlugin host;
-   private static AuthManager auth;
    private static NameColorManager nameColors;
    private static RankManager ranks;
    private static DataStore data;
@@ -55,13 +54,11 @@ public final class ExtrasBootstrap {
             locations = new LocationsStore(var0);
             locations.load();
             CombinedPlugin var12 = CombinedPlugin.getExtras();
-            auth = new AuthManager(var12, data);
             nameColors = new NameColorManager(var12, data);
             ranks = new RankManager(var12, data);
 
             extras = new ExtraCommands(var12, locations);
-            var12.wire(auth, nameColors, ranks, data, locations, extras);
-            auth.registerCommands();
+            var12.wire(nameColors, ranks, data, locations, extras);
             extras.register();
 
             for (String var5 : new String[]{"admintools"}) {
@@ -90,7 +87,6 @@ public final class ExtrasBootstrap {
                }
             }
 
-            Bukkit.getPluginManager().registerEvents(auth, var0);
             Bukkit.getPluginManager().registerEvents(nameColors, var0);
             Bukkit.getPluginManager().registerEvents(new MainMenuInjector(var12), var0);
             Bukkit.getPluginManager().registerEvents(new ChatPrefixListener(var12), var0);
@@ -108,7 +104,7 @@ public final class ExtrasBootstrap {
             startTeams(var0);
             startRtp(var0);
             Modules.start(var0);
-            var0.getLogger().info("Admin GUI Panel extras online (lobby, rtp, kits, auth, colors, ranks).");
+            var0.getLogger().info("Admin GUI Panel extras online (lobby, rtp, colors, ranks).");
          } catch (Throwable var11) {
             Throwable var1 = var11;
 
@@ -124,7 +120,7 @@ public final class ExtrasBootstrap {
 
    /**
     * Bukkit never adds new settings to an existing config.yml, so after an update the file would be missing
-    * whole sections (teams, economy, auction...). Copy any missing ones in; values the owner set are untouched.
+    * whole sections (teams, rtp, modules...). Copy any missing ones in; values the owner set are untouched.
     */
    public static void addMissingConfigSettings(JavaPlugin var0) {
       try {
@@ -181,10 +177,6 @@ public final class ExtrasBootstrap {
 
    public static JavaPlugin host() {
       return host;
-   }
-
-   public static AuthManager auth() {
-      return auth;
    }
 
    public static ExtraCommands extras() {
