@@ -140,6 +140,36 @@ class EssentialsTest {
    }
 
    @Test
+   void spawnHasCooldownButStaffSkipIt() {
+      this.admin.teleport(this.at(50, 80, 50));
+      this.admin.performCommand("setspawn");
+      this.player.teleport(this.at(-20, 64, 30));
+      this.player.performCommand("spawn");
+      assertTrue(same(this.at(50, 80, 50), this.player.getLocation()), "first /spawn works");
+
+      this.player.teleport(this.at(-20, 64, 30));
+      drain(this.player);
+      this.player.performCommand("spawn");
+      assertTrue(same(this.at(-20, 64, 30), this.player.getLocation()), "second /spawn is on cooldown");
+      List<String> got = drain(this.player);
+      assertTrue(String.join(" ", got).contains("again in"), () -> "cooldown message " + got);
+
+      this.admin.teleport(this.at(-20, 64, 30));
+      this.admin.performCommand("spawn");
+      this.admin.teleport(this.at(-20, 64, 30));
+      this.admin.performCommand("spawn");
+      assertTrue(same(this.at(50, 80, 50), this.admin.getLocation()), "staff skip the cooldown");
+
+      this.plugin.getConfig().set("spawn.cooldown-seconds", 0);
+      PlayerMock other = this.server.addPlayer("Alex");
+      other.teleport(this.at(-20, 64, 30));
+      other.performCommand("spawn");
+      other.teleport(this.at(-20, 64, 30));
+      other.performCommand("spawn");
+      assertTrue(same(this.at(50, 80, 50), other.getLocation()), "cooldown 0 turns it off");
+   }
+
+   @Test
    void vanishHidesFromPlayersButNotStaff() {
       PlayerMock otherAdmin = this.server.addPlayer("Mod");
       otherAdmin.setOp(true);

@@ -669,6 +669,7 @@ spawn:
   not-set: "<prefix><red>Spawn isn't set. An admin can use <white>/setspawn</white>."
   teleported: "<prefix><green>Teleported to <white><place></white>."
   sent: "<prefix><green>Sent <white><player></white> to spawn."
+  cooldown: "<prefix><red>You can use /spawn again in <white><time>s</white>."
 
 back:
   nowhere: "<prefix><red>There's nowhere to go back to."

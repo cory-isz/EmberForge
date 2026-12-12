@@ -41,10 +41,15 @@ public final class Warmup implements Listener {
     * {@code place} filled in. Starting a new warmup replaces the old one.
     */
    public void teleport(Player player, Location target, String place, String doneKey) {
+      this.teleport(player, target, place, doneKey, null);
+   }
+
+   /** As above; {@code onDone} (may be null) runs only if the teleport went through. */
+   public void teleport(Player player, Location target, String place, String doneKey, Runnable onDone) {
       this.cancel(player.getUniqueId());
       int seconds = this.seconds();
       if (seconds <= 0 || player.hasPermission("adminpanel.essentials.warmup.bypass")) {
-         go(player, target, place, doneKey);
+         go(player, target, place, doneKey, onDone);
          return;
       }
       Messages.send(player, "essentials.warmup", "place", place, "time", String.valueOf(seconds));
@@ -52,16 +57,19 @@ public final class Warmup implements Listener {
       BukkitTask task = Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
          this.pending.remove(id);
          if (player.isOnline()) {
-            go(player, target, place, doneKey);
+            go(player, target, place, doneKey, onDone);
          }
       }, seconds * 20L);
       this.pending.put(id, new Pending(task, player.getLocation()));
    }
 
-   private static void go(Player player, Location target, String place, String doneKey) {
+   private static void go(Player player, Location target, String place, String doneKey, Runnable onDone) {
       Teleports.async(player, target).thenAccept(ok -> {
          if (ok) {
             Messages.send(player, doneKey, "place", place);
+            if (onDone != null) {
+               onDone.run();
+            }
          }
       });
    }

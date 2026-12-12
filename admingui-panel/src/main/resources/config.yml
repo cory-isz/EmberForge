@@ -136,6 +136,8 @@ homes:
   disabled-worlds: []
 
 spawn:
+  # Seconds between /spawn uses, counted from the last teleport (adminpanel.spawn.bypass.cooldown skips it). 0 = off.
+  cooldown-seconds: 60
   # Send new players to /spawn when they first join
   teleport-on-first-join: true
   # Respawn at /spawn after death (unless the player has a bed or respawn anchor)
