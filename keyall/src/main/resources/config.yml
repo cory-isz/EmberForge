@@ -3,6 +3,13 @@
 # Minutes between keyalls.
 interval-minutes: 60
 
+# true: keyalls run on the clock, counted from midnight, so 60 means every hour at :00.
+# false: they run every interval-minutes after the server starts or /keyall reload.
+align-to-clock: true
+
+# Time zone for align-to-clock, like America/Detroit. Leave empty to use the server's own.
+timezone: 'America/Detroit'
+
 # Only give keys when at least this many players are online. /keyall now ignores this.
 min-players: 1
 

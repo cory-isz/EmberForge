@@ -13,6 +13,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.time.DateTimeException;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -29,11 +33,14 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
 
     private final Random random = new Random();
     private WeightedPicker<Reward> picker = new WeightedPicker<>();
-    private long intervalSeconds = 3600;
+    private long intervalMinutes = 60;
+    private boolean alignToClock = true;
+    private ZoneId zone = ZoneId.systemDefault();
     private int minPlayers = 1;
     private boolean sameForAll;
     private Set<Long> countdown = Set.of();
-    private long secondsLeft;
+    private long nextRunMillis;
+    private long lastSecondsLeft;
     private BukkitTask task;
 
     @Override
@@ -62,7 +69,17 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
             getLogger().warning("interval-minutes must be 1 or more, using 1.");
             minutes = 1;
         }
-        intervalSeconds = minutes * 60;
+        intervalMinutes = minutes;
+        alignToClock = config.getBoolean("align-to-clock", true);
+        String zoneName = config.getString("timezone", "");
+        zone = ZoneId.systemDefault();
+        if (zoneName != null && !zoneName.isBlank()) {
+            try {
+                zone = ZoneId.of(zoneName.trim());
+            } catch (DateTimeException e) {
+                getLogger().warning("Unknown timezone '" + zoneName + "', using " + zone + ".");
+            }
+        }
         minPlayers = Math.max(0, config.getInt("min-players", 1));
 
         String mode = config.getString("mode", "per-player").toLowerCase(Locale.ROOT);
@@ -107,8 +124,23 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
 
     private void startTimer() {
         stopTimer();
-        secondsLeft = intervalSeconds;
+        scheduleNext(System.currentTimeMillis());
         task = getServer().getScheduler().runTaskTimer(this, this::tick, 20L, 20L);
+    }
+
+    private void scheduleNext(long now) {
+        if (alignToClock) {
+            ZonedDateTime current = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), zone);
+            nextRunMillis = ClockAlign.next(current, intervalMinutes).toInstant().toEpochMilli();
+        } else {
+            nextRunMillis = now + intervalMinutes * 60_000L;
+        }
+        lastSecondsLeft = secondsLeft(now);
+    }
+
+    private long secondsLeft(long now) {
+        long millis = nextRunMillis - now;
+        return millis <= 0 ? 0 : (millis + 999) / 1000;
     }
 
     private void stopTimer() {
@@ -119,14 +151,23 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
     }
 
     private void tick() {
-        secondsLeft--;
-        if (secondsLeft <= 0) {
-            secondsLeft = intervalSeconds;
+        long now = System.currentTimeMillis();
+        if (now >= nextRunMillis) {
+            scheduleNext(now);
             runKeyAll(false);
             return;
         }
-        if (countdown.contains(secondsLeft) && enoughPlayers()) {
-            broadcast(message("countdown").replace("%time%", TimeFormat.format(secondsLeft)));
+        long left = secondsLeft(now);
+        // a warning fires when the time left crosses it, so a laggy second can't skip it
+        long crossed = -1;
+        for (long warning : countdown) {
+            if (left <= warning && lastSecondsLeft > warning && warning > crossed) {
+                crossed = warning;
+            }
+        }
+        lastSecondsLeft = left;
+        if (crossed > 0 && enoughPlayers()) {
+            broadcast(message("countdown").replace("%time%", TimeFormat.format(crossed)));
         }
     }
 
@@ -207,7 +248,7 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
         switch (sub) {
             case "time" -> {
                 if (!check(sender, USE)) return true;
-                send(sender, message("time").replace("%time%", TimeFormat.format(secondsLeft)));
+                send(sender, message("time").replace("%time%", TimeFormat.format(secondsLeft(System.currentTimeMillis()))));
             }
             case "chances" -> {
                 if (!check(sender, USE)) return true;
@@ -229,7 +270,7 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
                 loadSettings();
                 startTimer();
                 send(sender, "&aKeyAll reloaded with " + picker.size() + " reward(s). Next keyall in "
-                        + TimeFormat.format(secondsLeft) + ".");
+                        + TimeFormat.format(secondsLeft(System.currentTimeMillis())) + ".");
             }
             default -> send(sender, "&eUsage: /" + label + " <time|chances|now|reload>");
         }
