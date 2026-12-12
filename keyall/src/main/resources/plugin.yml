@@ -1,5 +1,5 @@
 name: KeyAll
-version: '1.0.0'
+version: '1.0.1'
 main: emberforge.keyall.KeyAllPlugin
 api-version: '1.21'
 description: Gives everyone online a random crate key on a timer.

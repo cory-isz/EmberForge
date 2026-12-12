@@ -145,22 +145,27 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
         if (players.isEmpty() || (!forced && players.size() < minPlayers)) {
             return 0;
         }
-        Reward shared = sameForAll ? picker.pick(random) : null;
-        for (Player player : players) {
-            Reward reward = shared != null ? shared : picker.pick(random);
-            give(player, reward);
-            send(player, message("received").replace("%reward%", reward.display()));
-        }
-        if (shared != null) {
+        if (sameForAll) {
+            // One random key, and its commands run once (use @a in them to reach everyone).
+            Reward shared = picker.pick(random);
+            run(shared.commandsFor("@a", "@a"));
+            for (Player player : players) {
+                send(player, message("received").replace("%reward%", shared.display()));
+            }
             broadcast(message("broadcast-same").replace("%reward%", shared.display()));
         } else {
+            for (Player player : players) {
+                Reward reward = picker.pick(random);
+                run(reward.commandsFor(player.getName(), player.getUniqueId().toString()));
+                send(player, message("received").replace("%reward%", reward.display()));
+            }
             broadcast(message("broadcast"));
         }
         return players.size();
     }
 
-    private void give(Player player, Reward reward) {
-        for (String command : reward.commandsFor(player.getName(), player.getUniqueId().toString())) {
+    private void run(List<String> commands) {
+        for (String command : commands) {
             try {
                 if (!Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command)) {
                     getLogger().warning("Command not found: /" + command);

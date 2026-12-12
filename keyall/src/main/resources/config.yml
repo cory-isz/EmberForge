@@ -6,33 +6,35 @@ interval-minutes: 60
 # Only give keys when at least this many players are online. /keyall now ignores this.
 min-players: 1
 
-# per-player: each player gets their own random key.
-# same-for-all: one random key is picked and everyone gets that one.
-mode: per-player
+# same-for-all: one random key is picked each time, its commands run once,
+#   and everyone gets that key (use @a in the commands).
+# per-player: each player gets their own random key (use %player% in the commands).
+mode: same-for-all
 
 # Warnings sent before each keyall, in seconds.
 countdown: [300, 60, 10]
 
 # Each reward has a chance. Chances are weights, so they don't have to add up to 100:
 # a reward's real chance is its number divided by the total of all of them.
-# Commands run from the console. %player% is the player's name, %uuid% their UUID.
-# Check these give commands in your console once before relying on them.
+# Commands run from the console. In per-player mode %player% is the player's name
+# and %uuid% their UUID. In same-for-all mode both become @a.
+# The key name after keygive must match your CoreCrates crate name.
 rewards:
   common:
     chance: 60
     display: '&fCommon Key'
     commands:
-      - 'corecrates keygive %player% common_crate 1'
+      - 'corecrates keygive @a common_crate'
   mythic:
     chance: 30
     display: '&5Mythic Key'
     commands:
-      - 'corecrates keygive %player% mythic_crate 1'
+      - 'corecrates keygive @a mythic_crate'
   bliss:
     chance: 10
     display: '&bBliss Key'
     commands:
-      - 'corecrates keygive %player% bliss_crate 1'
+      - 'corecrates keygive @a bliss_crate'
 
 # Leave a message empty ('') to turn it off. Use & for colors.
 messages:
