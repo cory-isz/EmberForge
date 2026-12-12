@@ -534,6 +534,7 @@ teams:
 
 rewards:
   line-item: "<gray>• <white><amount>x <item>"
+  line-key: "<gray>• <gold><amount>x <crate> crate key"
   line-team-xp: "<gray>• <aqua><amount> team XP"
   line-bonus: "<gray>• <light_purple>Bonus reward"
 

@@ -17,6 +17,7 @@ public final class Modules {
    private static QuestListener questListener;
    private static admingui.panel.settings.PlayerSettings settings;
    private static admingui.panel.essentials.EssentialsModule essentials;
+   private static admingui.panel.essentials.BigEnderChest enderChest;
 
    private Modules() {
    }
@@ -44,6 +45,13 @@ public final class Modules {
       }
 
       try {
+         enderChest = new admingui.panel.essentials.BigEnderChest(plugin);
+         Bukkit.getPluginManager().registerEvents(enderChest, plugin);
+      } catch (Throwable error) {
+         plugin.getLogger().log(Level.SEVERE, "The 6-row ender chest failed to start", error);
+      }
+
+      try {
          settings = admingui.panel.settings.SettingsCommand.start(plugin);
       } catch (Throwable error) {
          plugin.getLogger().log(Level.SEVERE, "Player settings failed to start", error);
@@ -63,6 +71,10 @@ public final class Modules {
    }
 
    public static void shutdown() {
+      if (enderChest != null) {
+         enderChest.shutdown();
+         enderChest = null;
+      }
       if (essentials != null) {
          essentials.shutdown();
          essentials = null;

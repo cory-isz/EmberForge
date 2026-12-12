@@ -49,6 +49,7 @@ public final class QuestService {
       this.autoClaim = yaml.getBoolean("auto-claim", false);
       this.ignoreCreative = yaml.getBoolean("ignore-creative", true);
       this.title = yaml.getString("menu.title", "<dark_gray>Quests");
+      String keyCommand = yaml.getString("key-command", Reward.DEFAULT_KEY_COMMAND);
       this.pools.clear();
       this.counts.clear();
       for (String kind : List.of(DAILY, WEEKLY)) {
@@ -57,7 +58,7 @@ public final class QuestService {
          if (section != null) {
             for (String id : section.getKeys(false)) {
                ConfigurationSection quest = section.getConfigurationSection(id);
-               Quest parsed = quest == null ? null : Quest.parse(id, quest, this.plugin.getLogger());
+               Quest parsed = quest == null ? null : Quest.parse(id, quest, this.plugin.getLogger(), keyCommand);
                if (parsed != null) {
                   pool.put(id, parsed);
                }

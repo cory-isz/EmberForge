@@ -135,7 +135,7 @@ class RtpServiceTest extends TestServer {
             int[] column = this.rtp.randomColumn(this.world, destination);
             assertNotNull(column, id + " found no spot");
             double fromSpawn = Math.hypot(column[0] - 500, column[1] + 225);
-            assertTrue(fromSpawn <= 6500, id + " landed " + fromSpawn + " blocks from spawn");
+            assertTrue(fromSpawn <= 6000, id + " landed " + fromSpawn + " blocks from spawn");
          }
       }
       assertTrue(this.rtp.ring(this.world, this.rtp.destination("far"))[0] > this.rtp.ring(this.world, this.rtp.destination("medium"))[0],

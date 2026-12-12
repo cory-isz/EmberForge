@@ -19,7 +19,8 @@ public final class Features {
       DAILY("daily", "Daily rewards", List.of("daily")),
       MODERATION("moderation", "Bans, mutes and kicks", List.of("ban", "unban", "tempban", "mute", "unmute", "tempmute", "kick", "history")),
       VANISH("vanish", "Vanish", List.of("vanish")),
-      STAFFCHAT("staffchat", "Staff chat", List.of("staffchat"));
+      STAFFCHAT("staffchat", "Staff chat", List.of("staffchat")),
+      ENDERCHEST("enderchest", "6-row ender chest", List.of());
 
       private final String key;
       private final String title;

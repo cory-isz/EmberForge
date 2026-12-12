@@ -15,7 +15,7 @@ invulnerable-seconds: 5
 max-attempts: 40
 # Never land further than this many blocks from the world's spawn, whatever the destinations say. Destinations that
 # reach further are squeezed to fit (they keep their order). The world border is always respected too. 0 = no limit.
-max-distance-from-spawn: 6500
+max-distance-from-spawn: 6000
 
 # Cooldowns in seconds, by permission. A player with adminpanel.rtp.cooldown.vip gets the "vip" value.
 # The lowest value a player has wins. "default" applies to everyone. Bypass: adminpanel.rtp.bypass.cooldown
