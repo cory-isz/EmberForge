@@ -26,7 +26,6 @@ public final class RtpSettings {
    public final int invulnerableSeconds;
    public final int maxAttempts;
    public final Map<String, Long> cooldowns;
-   public final Map<String, Double> costs;
    public final boolean avoidWorldGuard;
    public final boolean avoidGriefPrevention;
    public final int teamHomeRadius;
@@ -51,7 +50,6 @@ public final class RtpSettings {
       this.maxAttempts = Math.max(1, yaml.getInt("max-attempts", 40));
       this.maxFromSpawn = Math.max(0, yaml.getInt("max-distance-from-spawn", 0));
       this.cooldowns = tiers(yaml.getConfigurationSection("cooldowns"), 180L, Long.class);
-      this.costs = tiers(yaml.getConfigurationSection("costs"), 0.0, Double.class);
       this.avoidWorldGuard = yaml.getBoolean("avoid-claims.worldguard", true);
       this.avoidGriefPrevention = yaml.getBoolean("avoid-claims.griefprevention", true);
       this.teamHomeRadius = Math.max(0, yaml.getInt("avoid-claims.team-home-radius", 64));
@@ -186,11 +184,6 @@ public final class RtpSettings {
    /** The lowest cooldown (seconds) among the tiers {@code player} has. */
    public long cooldownFor(Player player) {
       return lowestTier(player, this.cooldowns, "adminpanel.rtp.cooldown.").longValue();
-   }
-
-   /** The lowest cost among the tiers {@code player} has. */
-   public double costFor(Player player) {
-      return lowestTier(player, this.costs, "adminpanel.rtp.cost.").doubleValue();
    }
 
    private static Number lowestTier(Player player, Map<String, ? extends Number> tiers, String permissionPrefix) {

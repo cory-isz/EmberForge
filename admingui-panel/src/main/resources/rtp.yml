@@ -24,11 +24,6 @@ cooldowns:
   vip: 90
   mvp: 30
 
-# Cost per teleport (needs Vault + an economy plugin), by permission adminpanel.rtp.cost.<name>. Lowest wins.
-# A destination can set its own cost. Bypass: adminpanel.rtp.bypass.cost
-costs:
-  default: 0
-
 # Don't land inside protected areas.
 avoid-claims:
   worldguard: true
@@ -63,7 +58,7 @@ menu:
 #   center       "border" (world border center), "spawn", or "x,z"
 #   min-radius / max-radius   distance from the center
 #   permission   needed to use it ("" = everyone)
-#   cost / cooldown   override the tiers above for this destination (-1 = use tiers)
+#   cooldown     overrides the tiers above for this destination (-1 = use tiers)
 #   biomes       only land in these biomes (empty = any not blocked)
 #   min-y        lowest surface height accepted (overworld/end)
 destinations:

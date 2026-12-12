@@ -12,7 +12,7 @@ import org.bukkit.plugin.java.JavaPlugin;
  * PlaceholderAPI placeholders, e.g. for scoreboards, tab lists and other plugins' chat formats:
  * {@code %adminpanel_team_name%}, {@code %adminpanel_team_tag%} (colored), {@code %adminpanel_team_tag_raw%},
  * {@code %adminpanel_team_role%}, {@code %adminpanel_team_level%}, {@code %adminpanel_team_members%},
- * {@code %adminpanel_team_online%}, {@code %adminpanel_team_kills%}, {@code %adminpanel_team_bank%}.
+ * {@code %adminpanel_team_online%}, {@code %adminpanel_team_kills%}.
  * Only loaded when PlaceholderAPI is installed.
  */
 public final class PanelExpansion extends PlaceholderExpansion {
@@ -73,7 +73,6 @@ public final class PanelExpansion extends PlaceholderExpansion {
          case "online" -> String.valueOf(teams.onlineMembers(team).size());
          case "kills" -> String.valueOf(team.kills());
          case "deaths" -> String.valueOf(team.deaths());
-         case "bank" -> VaultHook.format(team.bank());
          case "owner" -> team.owner() == null ? "" : TeamManager.nameOf(team.owner());
          default -> null;
       };

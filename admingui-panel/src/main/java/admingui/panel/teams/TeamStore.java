@@ -49,7 +49,6 @@ final class TeamStore {
             team.home(section.getLocation("home"));
             team.friendlyFire(section.getBoolean("friendly-fire"));
             team.open(section.getBoolean("open"));
-            team.bank(section.getDouble("bank"));
             team.xp(section.getLong("xp"));
             team.kills(section.getInt("kills"));
             team.deaths(section.getInt("deaths"));
@@ -123,7 +122,6 @@ final class TeamStore {
          yaml.set(path + ".home", team.home());
          yaml.set(path + ".friendly-fire", team.friendlyFire());
          yaml.set(path + ".open", team.open());
-         yaml.set(path + ".bank", team.bank());
          yaml.set(path + ".xp", team.xp());
          yaml.set(path + ".kills", team.kills());
          yaml.set(path + ".deaths", team.deaths());

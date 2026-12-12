@@ -124,7 +124,7 @@ public final class ExtrasBootstrap {
 
    /**
     * Bukkit never adds new settings to an existing config.yml, so after an update the file would be missing
-    * whole sections (teams, economy, auction...). Copy any missing ones in; values the owner set are untouched.
+    * whole sections (teams, rtp, modules...). Copy any missing ones in; values the owner set are untouched.
     */
    public static void addMissingConfigSettings(JavaPlugin var0) {
       try {

@@ -134,8 +134,6 @@ public final class AdminMenu extends Menu {
          c -> ConfirmMenu.open(p, ItemBuilder.of(Material.LAVA_BUCKET).name("&cClear your inventory?").build(), () -> p.getInventory().clear(), this::open));
       this.tool(43, "essentials", ItemBuilder.of(Material.LODESTONE).name("&b&lServer Features").lore("&7Turn homes, kits, moderation and more").lore("&7on or off; bans, mutes, vanish").lore("&eClick to open").build(),
          c -> new EssentialsMenu(p).open());
-      this.tool(16, "crates", ItemBuilder.of(Material.TRIPWIRE_HOOK).name("&6&lCrate Management").lore("&7Crates, prizes, keys and players").lore("&eClick to open").build(),
-         c -> admingui.panel.crates.CrateService.openAdmin(p, this));
 
       this.set(49, Gui.close(), c -> this.close());
       MainMenuInjector.decorate(this.getInventory(), p);

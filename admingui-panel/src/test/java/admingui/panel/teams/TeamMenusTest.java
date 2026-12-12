@@ -96,7 +96,6 @@ class TeamMenusTest extends TestServer {
       this.teams.accept(this.member, null);
       Team team = this.teams.teamOf(this.owner.getUniqueId());
       assertNotNull(team);
-      team.bank(50_000);
       this.teams.create(this.server.addPlayer("Other"), "Bears", "BRS");
 
       // Skip disband/leave (40) so the team survives, and home (20): the test server's teleportAsync returns null.

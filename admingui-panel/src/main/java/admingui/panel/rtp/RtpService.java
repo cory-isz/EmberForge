@@ -3,7 +3,6 @@ package admingui.panel.rtp;
 import admingui.panel.extras.AsyncYamlSaver;
 import admingui.panel.extras.FeatureManager;
 import admingui.panel.extras.Teleports;
-import admingui.panel.hooks.VaultHook;
 import admingui.panel.teams.Team;
 import admingui.panel.teams.TeamManager;
 import admingui.panel.text.Messages;
@@ -123,13 +122,6 @@ public final class RtpService {
 
    long cooldownFor(Player player, RtpDestination destination) {
       return destination.cooldown() >= 0L ? destination.cooldown() : this.settings.cooldownFor(player);
-   }
-
-   double costFor(Player player, RtpDestination destination) {
-      if (player.hasPermission("adminpanel.rtp.bypass.cost") || !VaultHook.available()) {
-         return 0.0;
-      }
-      return destination.cost() >= 0.0 ? destination.cost() : this.settings.costFor(player);
    }
 
    private void loadCooldowns() {
@@ -258,12 +250,6 @@ public final class RtpService {
          return;
       }
 
-      double cost = this.costFor(player, destination) * countdown.group.size();
-      if (cost > 0.0 && VaultHook.balance(player) < cost) {
-         Messages.send(player, "rtp.cannot-afford", "cost", VaultHook.format(cost));
-         return;
-      }
-
       this.busy.addAll(countdown.group.keySet());
       int seconds = player.hasPermission("adminpanel.rtp.bypass.countdown") ? 0 : this.settings.countdownSeconds;
       if (seconds <= 0) {
@@ -360,7 +346,7 @@ public final class RtpService {
          return;
       }
 
-      // only charge for people still online; anyone whose teleport then fails gets their share back
+      // only teleport people still online
       group.removeIf(id -> {
          if (Bukkit.getPlayer(id) == null) {
             this.busy.remove(id);
@@ -371,14 +357,6 @@ public final class RtpService {
       if (group.isEmpty()) {
          return;
       }
-      double each = this.costFor(leader, countdown.destination);
-      double cost = each * group.size();
-      if (cost > 0.0 && !VaultHook.withdraw(leader, cost)) {
-         group.forEach(this.busy::remove);
-         Messages.send(leader, "rtp.cannot-afford", "cost", VaultHook.format(cost));
-         return;
-      }
-
       for (UUID id : group) {
          Player member = Bukkit.getPlayer(id);
          if (member == null) {
@@ -389,9 +367,6 @@ public final class RtpService {
             this.busy.remove(id);
             if (error != null || !Boolean.TRUE.equals(ok)) {
                Messages.send(member, "rtp.teleport-failed");
-               if (each > 0.0) {
-                  VaultHook.deposit(leader, each);
-               }
                return;
             }
             long cooldown = this.cooldownFor(member, countdown.destination);
@@ -408,12 +383,9 @@ public final class RtpService {
             this.saveCooldowns();
          }));
       }
-      if (cost > 0.0) {
-         Messages.send(leader, "rtp.charged", "cost", VaultHook.format(cost));
-      }
    }
 
-   /** Staff/console: send {@code target} now, skipping cooldown, cost and countdown. */
+   /** Staff/console: send {@code target} now, skipping cooldown and countdown. */
    public void sendOther(CommandSender sender, Player target, String destinationId) {
       RtpDestination destination = this.destination(destinationId);
       if (destination == null || destination.bukkitWorld() == null) {

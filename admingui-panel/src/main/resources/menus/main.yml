@@ -119,31 +119,6 @@ items:
       - "[sound] ui.button.click"
       - "[player] quests"
 
-  shop:
-    slot: 33
-    material: GOLD_INGOT
-    name: "<gold><bold>Shop"
-    lore:
-      - "<gray>Buy and sell items."
-      - "<gray>Balance: <white>%vault_eco_balance_formatted%"
-      - ""
-      - "<yellow>Click to open"
-    actions:
-      - "[sound] ui.button.click"
-      - "[player] shop"
-
-  auction:
-    slot: 34
-    material: GOLDEN_HORSE_ARMOR
-    name: "<yellow><bold>Auction House"
-    lore:
-      - "<gray>Buy and sell with other players."
-      - ""
-      - "<yellow>Click to open"
-    actions:
-      - "[sound] ui.button.click"
-      - "[player] ah"
-
   namecolor:
     slot: 31
     material: NAME_TAG

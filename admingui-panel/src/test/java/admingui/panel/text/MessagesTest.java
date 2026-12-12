@@ -82,8 +82,8 @@ class MessagesTest extends TestServer {
       for (String mode : List.of("public", "team", "ally")) {
          keys.add("teams.chat-modes." + mode);
       }
-      for (String ranking : List.of("level", "kills", "bank", "members")) {
-         keys.add("teams.rankings." + ranking);
+      for (admingui.panel.teams.TeamManager.Ranking ranking : admingui.panel.teams.TeamManager.Ranking.values()) {
+         keys.add("teams.rankings." + ranking.name().toLowerCase());
       }
 
       YamlConfiguration config = YamlConfiguration.loadConfiguration(new java.io.File("src/main/resources/config.yml"));

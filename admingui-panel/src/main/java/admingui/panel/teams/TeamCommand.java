@@ -18,7 +18,7 @@ public final class TeamCommand implements TabExecutor {
    private static final List<String> SUBCOMMANDS = List.of(
       "create", "disband", "invite", "accept", "deny", "join", "leave", "kick", "promote", "demote", "transfer",
       "rename", "tag", "color", "desc", "sethome", "home", "chat", "ally", "enemy", "neutral", "ff", "open",
-      "chest", "bank", "deposit", "withdraw", "upgrades", "top", "info", "list", "help"
+      "chest", "upgrades", "top", "info", "list", "help"
    );
    private final TeamManager teams;
 
@@ -155,17 +155,6 @@ public final class TeamCommand implements TabExecutor {
          case "ff", "friendlyfire" -> this.teams.toggleFriendlyFire(player);
          case "open" -> this.teams.toggleOpen(player);
          case "chest" -> this.teams.openChest(player);
-         case "bank" -> {
-            if (args.length >= 3 && args[1].equalsIgnoreCase("deposit")) {
-               this.teams.deposit(player, TeamMenus.parseAmount(args[2]));
-            } else if (args.length >= 3 && args[1].equalsIgnoreCase("withdraw")) {
-               this.teams.withdraw(player, TeamMenus.parseAmount(args[2]));
-            } else {
-               TeamMenus.open(player);
-            }
-         }
-         case "deposit" -> this.needsArg(player, arg1, "deposit", () -> this.teams.deposit(player, TeamMenus.parseAmount(arg1)));
-         case "withdraw" -> this.needsArg(player, arg1, "withdraw", () -> this.teams.withdraw(player, TeamMenus.parseAmount(arg1)));
          case "upgrades", "menu" -> TeamMenus.open(player);
          case "top", "list" -> this.list(player);
          case "info" -> this.info(player, arg1);
@@ -271,7 +260,6 @@ public final class TeamCommand implements TabExecutor {
             }
             case "join", "info", "ally", "enemy", "neutral", "unally", "accept", "deny" -> this.teams.all().forEach(team -> options.add(team.name()));
             case "color" -> options.addAll(List.of("red", "gold", "yellow", "green", "aqua", "blue", "light_purple", "white", "gray", "dark_red", "dark_green", "dark_aqua", "dark_blue", "dark_purple", "dark_gray", "black"));
-            case "bank" -> options.addAll(List.of("deposit", "withdraw"));
             case "disband" -> options.add("confirm");
             case "admin" -> options.addAll(List.of("disband", "addxp"));
             default -> {

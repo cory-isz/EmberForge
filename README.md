@@ -4,7 +4,7 @@ Lightweight Paper plugins for SMP servers. Download them from [Modrinth](https:/
 
 | Plugin | What it does | Minecraft | Download |
 |---|---|---|---|
-| [Admin GUI Panel](admingui-panel) | A clickable admin panel plus TPA, teams, economy, auctions, quests, RTP, warps, kits and staff tools | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/admingui-panel) |
+| [Admin GUI Panel](admingui-panel) | A clickable admin panel plus TPA, teams, quests, RTP, warps, kits and staff tools | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/admingui-panel) |
 | [LagSweep](lagsweep) | Clears ground items, arrows and XP orbs on a timer, with a countdown, boss bar, item protection and a Lost & Found to get items back | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/lagsweep) |
 | [EndReset](endreset) | Reset the dragon fight, find eggs (even on offline players), reserve or hand out the egg, and lock the End for a set time | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/endreset) |
 | [LungeTweaks](lungetweaks) | Fully configurable spear Lunge (hunger, push, durability, enchanting), plus vanilla attribute swapping | 1.21.11 – 26.3 | [Modrinth](https://modrinth.com/plugin/lungetweaks) |

@@ -21,7 +21,6 @@ public record RtpDestination(
    String name,
    List<String> lore,
    String permission,
-   double cost,
    long cooldown,
    Set<String> biomes,
    int minY
@@ -44,7 +43,6 @@ public record RtpDestination(
          section.getString("name", "<green>" + id),
          section.getStringList("lore"),
          section.getString("permission", ""),
-         section.getDouble("cost", -1.0),
          section.getLong("cooldown", -1L),
          Set.copyOf(biomes),
          section.getInt("min-y", 40)

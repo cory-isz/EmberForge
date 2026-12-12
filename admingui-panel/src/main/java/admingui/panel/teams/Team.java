@@ -25,7 +25,6 @@ public final class Team {
    private Location home;
    private boolean friendlyFire;
    private boolean open;
-   private double bank;
    private long xp;
    private int kills;
    private int deaths;
@@ -158,14 +157,6 @@ public final class Team {
 
    void open(boolean open) {
       this.open = open;
-   }
-
-   public double bank() {
-      return this.bank;
-   }
-
-   void bank(double bank) {
-      this.bank = bank;
    }
 
    public long xp() {
