@@ -246,7 +246,8 @@ public final class BigEnderChest implements Listener {
    @EventHandler(priority = EventPriority.LOWEST)
    public void onQuit(PlayerQuitEvent event) {
       this.closeFor(event.getPlayer().getUniqueId());
-      if (event.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof Holder) {
+      Inventory top = event.getPlayer().getOpenInventory().getTopInventory();
+      if (top != null && top.getHolder() instanceof Holder) {
          event.getPlayer().closeInventory();
       }
    }
