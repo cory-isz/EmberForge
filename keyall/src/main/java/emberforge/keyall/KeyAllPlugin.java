@@ -38,6 +38,8 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
     private ZoneId zone = ZoneId.systemDefault();
     private int minPlayers = 1;
     private boolean sameForAll;
+    private boolean dropWhenFull = true;
+    private KeyDrops drops;
     private Set<Long> countdown = Set.of();
     private long nextRunMillis;
     private long lastSecondsLeft;
@@ -47,6 +49,8 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
     public void onEnable() {
         saveDefaultConfig();
         loadSettings();
+        drops = new KeyDrops(this);
+        getServer().getPluginManager().registerEvents(drops, this);
         PluginCommand command = getCommand("keyall");
         if (command != null) {
             command.setExecutor(this);
@@ -88,6 +92,7 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
             mode = "per-player";
         }
         sameForAll = mode.equals("same-for-all");
+        dropWhenFull = config.getBoolean("drop-when-full", true);
 
         Set<Long> warnings = new HashSet<>();
         for (Object value : config.getList("countdown", List.of())) {
@@ -186,20 +191,21 @@ public final class KeyAllPlugin extends JavaPlugin implements TabExecutor {
         if (players.isEmpty() || (!forced && players.size() < minPlayers)) {
             return 0;
         }
-        if (sameForAll) {
-            // One random key, and its commands run once (use @a in them to reach everyone).
-            Reward shared = picker.pick(random);
-            run(shared.commandsFor("@a", "@a"));
-            for (Player player : players) {
-                send(player, message("received").replace("%reward%", shared.display()));
+        // Commands run once per player, so a full inventory can be handled for each of them.
+        Reward shared = sameForAll ? picker.pick(random) : null;
+        for (Player player : players) {
+            if (!player.isOnline()) {
+                continue;
             }
+            Reward reward = shared != null ? shared : picker.pick(random);
+            List<String> commands = reward.commandsFor(player.getName(), player.getUniqueId().toString());
+            boolean dropped = drops.give(player, commands, dropWhenFull, this::run);
+            String note = message(dropped ? "dropped" : "received");
+            send(player, note.replace("%reward%", reward.display()));
+        }
+        if (shared != null) {
             broadcast(message("broadcast-same").replace("%reward%", shared.display()));
         } else {
-            for (Player player : players) {
-                Reward reward = picker.pick(random);
-                run(reward.commandsFor(player.getName(), player.getUniqueId().toString()));
-                send(player, message("received").replace("%reward%", reward.display()));
-            }
             broadcast(message("broadcast"));
         }
         return players.size();
