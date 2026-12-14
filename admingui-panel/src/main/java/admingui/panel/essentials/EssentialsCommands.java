@@ -158,7 +158,7 @@ public final class EssentialsCommands implements CommandExecutor, TabCompleter {
             return;
          }
          Player target = Bukkit.getPlayerExact(args[0]);
-         if (target == null) {
+         if (target == null || VanishService.hiddenFrom(sender, target)) {
             Messages.send(sender, "player-offline");
          } else if (this.spawn.teleportNow(target)) {
             Messages.send(sender, "spawn.sent", "player", target.getName());
@@ -182,7 +182,7 @@ public final class EssentialsCommands implements CommandExecutor, TabCompleter {
             return;
          }
          Player target = Bukkit.getPlayerExact(args[0]);
-         if (target == null) {
+         if (target == null || VanishService.hiddenFrom(sender, target)) {
             Messages.send(sender, "player-offline");
             return;
          }

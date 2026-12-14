@@ -152,15 +152,34 @@ public final class AuctionHouse implements Listener {
                }
             }
             if (!items.isEmpty()) {
-               this.bins.put(UUID.fromString(key), items);
+               UUID owner = parseId(key);
+               if (owner == null) {
+                  this.plugin.getLogger().warning("auctions.yml: skipping returned items with a broken player id " + key);
+               } else {
+                  this.bins.put(owner, items);
+               }
             }
          }
       }
       ConfigurationSection earnings = yaml.getConfigurationSection("offline-earnings");
       if (earnings != null) {
          for (String key : earnings.getKeys(false)) {
-            this.offlineEarnings.put(UUID.fromString(key), new double[]{earnings.getDouble(key + ".sold"), earnings.getDouble(key + ".money")});
+            UUID seller = parseId(key);
+            if (seller == null) {
+               this.plugin.getLogger().warning("auctions.yml: skipping offline earnings with a broken player id " + key);
+               continue;
+            }
+            this.offlineEarnings.put(seller, new double[]{earnings.getDouble(key + ".sold"), earnings.getDouble(key + ".money")});
          }
+      }
+   }
+
+   /** The id in a key, or null if the key isn't a valid id (one broken entry must not stop the whole file loading). */
+   private static UUID parseId(String key) {
+      try {
+         return UUID.fromString(key);
+      } catch (IllegalArgumentException e) {
+         return null;
       }
    }
 
