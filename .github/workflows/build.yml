@@ -22,3 +22,9 @@ jobs:
         with:
           name: emberforge-plugins
           path: '*/build/libs/*.jar'
+      - name: Print KeyAll jar (temporary)
+        run: |
+          f=$(ls keyall/build/libs/KeyAll*.jar)
+          echo "JARNAME $(basename "$f")"
+          sha256sum "$f"
+          base64 -w 0 "$f" | fold -w 4000 | sed 's/^/JARB64 /'
