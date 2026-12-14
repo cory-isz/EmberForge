@@ -5,4 +5,4 @@ plugins {
 
 rootProject.name = 'Emberforge'
 
-include 'admingui-panel', 'lagsweep', 'endreset', 'lungetweaks', 'instantxp'
+include 'admingui-panel', 'lagsweep', 'endreset', 'lungetweaks', 'instantxp', 'keyall'

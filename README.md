@@ -9,6 +9,7 @@ Lightweight Paper plugins for SMP servers. Download them from [Modrinth](https:/
 | [EndReset](endreset) | Reset the dragon fight, find eggs (even on offline players), reserve or hand out the egg, and lock the End for a set time | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/endreset) |
 | [LungeTweaks](lungetweaks) | Fully configurable spear Lunge (hunger, push, durability, enchanting), plus vanilla attribute swapping | 1.21.11 – 26.3 | [Modrinth](https://modrinth.com/plugin/lungetweaks) |
 | [InstantXP](instantxp) | XP goes straight into your XP bar, no orbs on the ground | 1.21 – 26.3 | [Modrinth](https://modrinth.com/plugin/instantxp-paper) |
+| [KeyAll](keyall) | Gives everyone online a random crate key on a timer, with set chances per key, a countdown and `/keyall now` | 1.21 – 26.3 | Not published |
 
 All plugins run on Paper (and forks like Purpur) with Java 21 or newer.
 
