@@ -155,7 +155,11 @@ public class SuiteCommands implements CommandExecutor {
             this.staff.toggleStaffMode(var1);
             break;
          case "staffchat":
-            this.staff.toggleStaffChat(var1);
+            if (var3.length > 0) {
+               this.staff.sendStaffChat(var1, String.join(" ", var3));
+            } else {
+               this.staff.toggleStaffChat(var1);
+            }
             break;
          case "stafftp":
             if (var3.length < 1) {
@@ -296,11 +300,13 @@ public class SuiteCommands implements CommandExecutor {
             break;
          case "kick":
             if (var3.length < 1) {
+               admingui.panel.admin.Tools.usage(var1, "/kick <player> [reason]");
                return true;
             }
 
             Player var18 = Bukkit.getPlayerExact(var3[0]);
-            if (var18 == null) {
+            if (var18 == null || admingui.panel.essentials.VanishService.hiddenFrom(var1, var18)) {
+               admingui.panel.text.Messages.send(var1, "player-offline");
                return true;
             }
 

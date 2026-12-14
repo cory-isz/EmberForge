@@ -97,3 +97,16 @@
 
 - Player profile, crates, reports and punishment GUIs, scoreboard/tab, SQLite storage,
   moving auth/TPA/staff messages into messages.yml, replacing the GUIAdminTools code.
+
+## Essentials replacement and moderation
+- Homes (`/home`, `/homes`, `/sethome`, `/delhome`, limits by permission tier, menu), `/spawn` and `/setspawn`
+  (first join and respawn), `/back` (last teleport or death), shared warmup that cancels on move or damage.
+- `/vanish` (hidden from players, seen by staff, stays on after rejoin, no item pickup or pressure plates).
+- `/tempban` and `/tempmute`; bans, mutes, kicks and unbans go to `/history`; muted players can't use `/msg`
+  and similar commands; staff with `adminpanel.moderation.exempt` can't be punished by other players.
+- `/staffchat <message>` sends one message; helpers can use staff chat with `adminpanel.staffchat`.
+- Every feature can be turned off in `modules:` (config.yml) or in `/panel` > Server Features. A turned-off
+  command goes to another plugin with that command, or to vanilla.
+- Server Features page also has set spawn, vanish, staff chat, and lists of banned and muted players.
+- Fixed: staff mode left you in spectator after logging out; helpers with `adminpanel.tools.kick` couldn't
+  `/kick`; `/kick` gave no message for a missing or offline player.

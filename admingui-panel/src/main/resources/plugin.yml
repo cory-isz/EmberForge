@@ -241,6 +241,28 @@ commands:
   gamerules:
     description: Gamerules GUI for your world
     aliases: [gr]
+  tempban:
+    description: Ban a player for a while (/tempban <player> <time> [reason])
+  tempmute:
+    description: Mute a player for a while (/tempmute <player> <time>)
+
+  home:
+    description: Go to one of your homes (/home [name])
+  homes:
+    description: Your homes (/homes [player])
+  sethome:
+    description: Set a home where you stand (/sethome [name])
+  delhome:
+    description: Delete a home (/delhome <name>)
+  spawn:
+    description: Go to spawn (/spawn [player])
+  setspawn:
+    description: Set spawn where you stand
+  back:
+    description: Go back to where you were before your last teleport or death
+  vanish:
+    description: Hide from players (/vanish [player])
+    aliases: [v]
 
   login:
     description: Log in with your password
@@ -367,6 +389,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -375,6 +398,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -383,6 +407,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -391,6 +416,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -399,6 +425,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -407,6 +434,7 @@ permissions:
     default: false
     children:
       adminpanel.tools.*: true
+      adminpanel.essentials.admin: true
       adminpanel.panel: true
       adminpanel.staff: true
       adminpanel.gm: true
@@ -416,12 +444,14 @@ permissions:
     children:
       adminpanel.panel: true
       adminpanel.staff: true
+      adminpanel.essentials.staff: true
   group.moderator:
     description: Staff rank link (moderator)
     default: false
     children:
       adminpanel.panel: true
       adminpanel.staff: true
+      adminpanel.essentials.staff: true
   group.helper:
     description: Staff rank link (helper)
     default: false
@@ -445,6 +475,7 @@ permissions:
       adminpanel.tools.mute: true
       adminpanel.tools.kick: true
       adminpanel.tools.speed: true
+      adminpanel.staffchat: true
   group.trainee:
     description: Staff rank link (trainee)
     default: false
@@ -498,6 +529,7 @@ permissions:
       adminpanel.tools.mute: true
       adminpanel.tools.kick: true
       adminpanel.tools.ban: true
+      adminpanel.tools.essentials: true
       adminpanel.tools.kill: true
       adminpanel.tools.op: true
       adminpanel.tools.fly.others: true
@@ -591,3 +623,69 @@ permissions:
   adminpanel.tools.kill.others:
     description: Use the kill command on other players
     default: op
+
+  # Homes, spawn, /back, vanish, staff chat
+  adminpanel.homes:
+    description: Use /home, /homes, /sethome and /delhome
+    default: true
+  adminpanel.homes.others:
+    description: See, use and delete other players' homes (/homes <player>, /home <player>:<home>)
+    default: op
+  adminpanel.homes.unlimited:
+    description: No limit on homes (otherwise homes.limits in config.yml, via adminpanel.homes.limit.<name>)
+    default: op
+  adminpanel.spawn:
+    description: Use /spawn
+    default: true
+  adminpanel.spawn.others:
+    description: Send other players to spawn
+    default: op
+  adminpanel.spawn.set:
+    description: Use /setspawn
+    default: op
+  adminpanel.back:
+    description: Use /back
+    default: true
+  adminpanel.back.ondeath:
+    description: /back also returns to where you died
+    default: true
+  adminpanel.essentials.warmup.bypass:
+    description: Teleport with /home, /spawn and /back without waiting
+    default: op
+  adminpanel.vanish:
+    description: Use /vanish
+    default: op
+  adminpanel.vanish.others:
+    description: Vanish other players
+    default: op
+  adminpanel.vanish.see:
+    description: See vanished players
+    default: op
+  adminpanel.staffchat:
+    description: Use staff chat without being staff (helpers)
+    default: op
+  adminpanel.moderation.exempt:
+    description: Can't be kicked, banned or muted by other players
+    default: op
+  adminpanel.tools.essentials:
+    description: Server Features page of the panel (turn features on or off)
+    default: op
+  adminpanel.essentials.staff:
+    description: Vanish, see vanished players and staff chat
+    default: op
+    children:
+      adminpanel.vanish: true
+      adminpanel.vanish.see: true
+      adminpanel.staffchat: true
+  adminpanel.essentials.admin:
+    description: Every staff permission for homes, spawn, /back and vanish
+    default: op
+    children:
+      adminpanel.essentials.staff: true
+      adminpanel.vanish.others: true
+      adminpanel.homes.others: true
+      adminpanel.homes.unlimited: true
+      adminpanel.spawn.others: true
+      adminpanel.spawn.set: true
+      adminpanel.essentials.warmup.bypass: true
+      adminpanel.moderation.exempt: true

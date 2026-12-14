@@ -24,6 +24,11 @@ public final class SuiteBootstrap {
    private SuiteBootstrap() {
    }
 
+   /** Called when the plugin is disabled, so the next enable starts the suite again. */
+   public static void disabled() {
+      started = false;
+   }
+
    public static void enable(JavaPlugin var0) {
       if (!started) {
          started = true;
