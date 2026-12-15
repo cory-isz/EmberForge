@@ -149,13 +149,47 @@ public class SuiteCommands implements CommandExecutor {
       }
    }
 
+   /**
+    * Who may use each command that used to have no check at all. Commands not listed here
+    * either check inside their service (jail, warps, kits, ...) or are open to everyone (rules, discord, live).
+    */
+   static boolean allowed(Player p, String command, String[] args) {
+      boolean staff = p.isOp() || p.hasPermission("adminpanel.staff") || p.hasPermission("adminpanel.admin");
+      return switch (command) {
+         case "stafftp", "history", "case", "timeline", "trust" -> staff;
+         case "heal" -> admingui.panel.admin.Tools.can(p, "heal");
+         case "gm" -> p.hasPermission("adminpanel.gm")
+            || admingui.panel.admin.Tools.can(p, "gamemode")
+               && (args.length < 2 || args[1].equalsIgnoreCase(p.getName()) || admingui.panel.admin.Tools.can(p, "gamemode.others"));
+         case "repairitems" -> admingui.panel.admin.Tools.can(p, "repair");
+         case "flyspeed" -> admingui.panel.admin.Tools.can(p, "speed");
+         case "echest" -> admingui.panel.admin.Tools.can(p, "enderchest");
+         case "craft" -> admingui.panel.admin.Tools.can(p, "workbench");
+         case "hat", "anvil" -> staff || p.hasPermission("adminpanel." + command);
+         case "unjail" -> p.isOp() || p.hasPermission("adminpanel.jail");
+         // clearing your own inventory stays open; clearing someone else's is checked in ModService,
+         // but an offline target skipped that check
+         case "clear" -> args.length == 0 || args[0].equalsIgnoreCase(p.getName()) || p.isOp() || p.hasPermission("adminpanel.clear");
+         default -> true;
+      };
+   }
+
    private boolean handle(Player var1, String var2, String[] var3) {
+      if (!allowed(var1, var2, var3)) {
+         var1.sendMessage(StaffService.prefix() + StaffService.color("&cNo permission."));
+         return true;
+      }
+
       switch (var2) {
          case "staffmode":
             this.staff.toggleStaffMode(var1);
             break;
          case "staffchat":
-            this.staff.toggleStaffChat(var1);
+            if (var3.length > 0) {
+               this.staff.sendStaffChat(var1, String.join(" ", var3));
+            } else {
+               this.staff.toggleStaffChat(var1);
+            }
             break;
          case "stafftp":
             if (var3.length < 1) {
@@ -296,11 +330,13 @@ public class SuiteCommands implements CommandExecutor {
             break;
          case "kick":
             if (var3.length < 1) {
+               admingui.panel.admin.Tools.usage(var1, "/kick <player> [reason]");
                return true;
             }
 
             Player var18 = Bukkit.getPlayerExact(var3[0]);
-            if (var18 == null) {
+            if (var18 == null || admingui.panel.essentials.VanishService.hiddenFrom(var1, var18)) {
+               admingui.panel.text.Messages.send(var1, "player-offline");
                return true;
             }
 

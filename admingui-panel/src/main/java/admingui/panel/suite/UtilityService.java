@@ -58,6 +58,9 @@ public class UtilityService {
    }
 
    public void flySpeed(Player var1, float var2) {
+      if (Float.isNaN(var2)) {
+         var2 = 0.2F; // "/flyspeed NaN" used to throw an error
+      }
       var2 = Math.max(0.1F, Math.min(1.0F, var2));
       var1.setFlySpeed(var2);
       var1.sendMessage(StaffService.prefix() + StaffService.color("&aFly speed set to &f" + var2));

@@ -360,7 +360,19 @@ public final class RtpService {
          return;
       }
 
-      double cost = this.costFor(leader, countdown.destination) * group.size();
+      // only charge for people still online; anyone whose teleport then fails gets their share back
+      group.removeIf(id -> {
+         if (Bukkit.getPlayer(id) == null) {
+            this.busy.remove(id);
+            return true;
+         }
+         return false;
+      });
+      if (group.isEmpty()) {
+         return;
+      }
+      double each = this.costFor(leader, countdown.destination);
+      double cost = each * group.size();
       if (cost > 0.0 && !VaultHook.withdraw(leader, cost)) {
          group.forEach(this.busy::remove);
          Messages.send(leader, "rtp.cannot-afford", "cost", VaultHook.format(cost));
@@ -377,6 +389,9 @@ public final class RtpService {
             this.busy.remove(id);
             if (error != null || !Boolean.TRUE.equals(ok)) {
                Messages.send(member, "rtp.teleport-failed");
+               if (each > 0.0) {
+                  VaultHook.deposit(leader, each);
+               }
                return;
             }
             long cooldown = this.cooldownFor(member, countdown.destination);

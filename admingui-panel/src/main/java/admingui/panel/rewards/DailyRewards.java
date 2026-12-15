@@ -129,7 +129,7 @@ public final class DailyRewards implements Listener {
 
    @EventHandler
    public void onJoin(PlayerJoinEvent event) {
-      if (!this.joinReminder) {
+      if (!this.joinReminder || !admingui.panel.essentials.Features.enabled(admingui.panel.essentials.Features.Module.DAILY)) {
          return;
       }
       Player player = event.getPlayer();

@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import admingui.panel.essentials.Features;
+import admingui.panel.text.Messages;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
@@ -21,7 +23,7 @@ public class StaffService implements Listener {
    private final JavaPlugin plugin;
    private final SuiteData data;
    private final Set<UUID> staffMode = new HashSet<>();
-   private final Set<UUID> staffChat = new HashSet<>();
+   private final Set<UUID> staffChat = java.util.concurrent.ConcurrentHashMap.newKeySet();
    private final Set<UUID> watching = new HashSet<>();
    private final Map<UUID, GameMode> savedGm = new HashMap<>();
 
@@ -40,6 +42,26 @@ public class StaffService implements Listener {
 
    public boolean isStaff(Player var1) {
       return var1.isOp() || var1.hasPermission("adminpanel.staff") || var1.hasPermission("adminpanel.admin");
+   }
+
+   /** Staff, or anyone given adminpanel.staffchat (e.g. helpers). */
+   public boolean canStaffChat(Player var1) {
+      return this.isStaff(var1) || var1.hasPermission("adminpanel.staffchat");
+   }
+
+   /** Sends one message to staff chat (and the console). */
+   public void sendStaffChat(Player from, String message) {
+      if (!this.canStaffChat(from)) {
+         from.sendMessage(prefix() + color("&cNo permission."));
+         return;
+      }
+      var line = Messages.get("staffchat.format", "player", from.getName(), "message", message);
+      for (Player p : Bukkit.getOnlinePlayers()) {
+         if (this.canStaffChat(p)) {
+            p.sendMessage(line);
+         }
+      }
+      Bukkit.getConsoleSender().sendMessage(line);
    }
 
    public boolean inStaffMode(Player var1) {
@@ -83,7 +105,7 @@ public class StaffService implements Listener {
    }
 
    public void toggleStaffChat(Player var1) {
-      if (!this.isStaff(var1)) {
+      if (!this.canStaffChat(var1)) {
          var1.sendMessage(prefix() + color("&cNo permission."));
       } else {
          if (this.staffChat.contains(var1.getUniqueId())) {
@@ -122,26 +144,26 @@ public class StaffService implements Listener {
       }
    }
 
-   @EventHandler
+   @EventHandler(ignoreCancelled = true)
    public void onChat(AsyncPlayerChatEvent var1) {
       Player var2 = var1.getPlayer();
-      if (this.staffChat.contains(var2.getUniqueId())) {
+      if (this.staffChat.contains(var2.getUniqueId()) && Features.enabled(Features.Module.STAFFCHAT)) {
          var1.setCancelled(true);
-         String var3 = prefix() + color("&b" + var2.getName() + "&7: &f") + var1.getMessage();
-
-         for (Player var5 : Bukkit.getOnlinePlayers()) {
-            if (this.isStaff(var5) || this.staffChat.contains(var5.getUniqueId())) {
-               var5.sendMessage(var3);
-            }
-         }
-
-         Bukkit.getConsoleSender().sendMessage(var3);
+         this.sendStaffChat(var2, var1.getMessage());
       }
    }
 
    @EventHandler
    public void onQuit(PlayerQuitEvent var1) {
-      this.staffMode.remove(var1.getPlayer().getUniqueId());
+      Player quitter = var1.getPlayer();
+      if (this.staffMode.remove(quitter.getUniqueId())) {
+         // leave them as they were before staff mode, not stuck in spectator
+         quitter.removePotionEffect(PotionEffectType.INVISIBILITY);
+         GameMode before = this.savedGm.get(quitter.getUniqueId());
+         if (before != null) {
+            quitter.setGameMode(before);
+         }
+      }
       this.staffChat.remove(var1.getPlayer().getUniqueId());
       this.watching.remove(var1.getPlayer().getUniqueId());
       this.savedGm.remove(var1.getPlayer().getUniqueId());

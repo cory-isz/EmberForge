@@ -3,14 +3,17 @@ package admingui.panel.admin;
 import admingui.panel.text.Messages;
 import java.io.File;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.Registry;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -27,11 +30,13 @@ import org.bukkit.potion.PotionEffect;
 public final class Tools {
    /** Permission root for every admin tool, e.g. {@code adminpanel.tools.fly}. */
    public static final String PERM = "adminpanel.tools.";
+   /** Players with this can't be kicked, banned or muted (offline: ops). Console ignores it. */
+   public static final String EXEMPT = "adminpanel.moderation.exempt";
 
    private static JavaPlugin plugin;
    private static final Set<UUID> GOD = new HashSet<>();
    /** Muted players and when the mute ends (epoch ms, or Long.MAX_VALUE for no end). */
-   private static final Map<UUID, Long> MUTED = new HashMap<>();
+   private static final Map<UUID, Long> MUTED = new ConcurrentHashMap<>();
    private static File dataFile;
    /** Max health attribute ("max_health" since 1.21.3, "generic.max_health" before). */
    private static final Attribute MAX_HEALTH = attribute("max_health", "generic.max_health");
@@ -157,6 +162,81 @@ public final class Tools {
       }
    }
 
+   /** Every current mute: player and when it ends (epoch ms, Long.MAX_VALUE for no end). */
+   public static Map<UUID, Long> mutes() {
+      MUTED.entrySet().removeIf(e -> e.getValue() < System.currentTimeMillis());
+      return new HashMap<>(MUTED);
+   }
+
+   /** Mutes with the checks, messages and history the command and the menu share. False when refused. */
+   public static boolean applyMute(CommandSender by, OfflinePlayer t, long minutes) {
+      String name = t.getName() == null ? "That player" : t.getName();
+      if (exempt(by, t)) {
+         error(by, name + " can't be muted.");
+         return false;
+      }
+      mute(t.getUniqueId(), minutes);
+      if (t.getPlayer() != null) {
+         Messages.send(t.getPlayer(), minutes <= 0 ? "tools.muted-forever" : "tools.muted", "minutes", String.valueOf(minutes));
+      }
+      history(t.getName(), (minutes <= 0 ? "MUTE" : "MUTE " + describe(Duration.ofMinutes(minutes))) + " by " + by.getName());
+      ok(by, name + " is muted" + (minutes <= 0 ? " until unmuted." : " for " + describe(Duration.ofMinutes(minutes)) + "."));
+      return true;
+   }
+
+   public static void applyUnmute(CommandSender by, OfflinePlayer t) {
+      unmute(t.getUniqueId());
+      if (t.getPlayer() != null) {
+         Messages.send(t.getPlayer(), "tools.unmuted");
+      }
+      history(t.getName(), "UNMUTE by " + by.getName());
+      ok(by, (t.getName() == null ? "That player" : t.getName()) + " can talk again.");
+   }
+
+   // ------------------------------------------------------------------ moderation helpers
+
+   /** True when {@code t} is protected from {@code by}. The console and acting on yourself are never blocked. */
+   public static boolean exempt(CommandSender by, OfflinePlayer t) {
+      if (!(by instanceof Player p) || p.getUniqueId().equals(t.getUniqueId())) {
+         return false;
+      }
+      Player online = t.getPlayer();
+      return online != null ? online.hasPermission(EXEMPT) : t.isOp();
+   }
+
+   /** Adds a line to the player's /history, when the suite data is loaded. */
+   public static void history(String name, String text) {
+      if (name == null) {
+         return;
+      }
+      var data = admingui.panel.suite.SuiteBootstrap.data();
+      if (data != null) {
+         data.addHistory(name, text);
+      }
+   }
+
+   /** 90 minutes -> "1h 30m"; 0 or less -> "0m". */
+   public static String describe(Duration d) {
+      long secs = Math.max(0, d.getSeconds());
+      if (secs < 60) {
+         return secs + "s";
+      }
+      long days = secs / 86_400;
+      long hours = secs % 86_400 / 3600;
+      long mins = secs % 3600 / 60;
+      StringBuilder out = new StringBuilder();
+      if (days > 0) {
+         out.append(days).append("d ");
+      }
+      if (hours > 0) {
+         out.append(hours).append("h ");
+      }
+      if (mins > 0) {
+         out.append(mins).append("m");
+      }
+      return out.toString().trim();
+   }
+
    // ------------------------------------------------------------------ small actions
 
    public static void heal(Player player) {
@@ -254,6 +334,13 @@ public final class Tools {
 
    private static void save() {
       if (dataFile == null) {
+         return;
+      }
+      if (!Bukkit.isPrimaryThread()) {
+         // chat runs off the main thread; write the file from the main thread
+         if (plugin != null && plugin.isEnabled()) {
+            Bukkit.getScheduler().runTask(plugin, Tools::save);
+         }
          return;
       }
       YamlConfiguration yaml = new YamlConfiguration();

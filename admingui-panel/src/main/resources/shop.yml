@@ -19,6 +19,9 @@
 
 title: "<gradient:#ffd36e:#ff9f43><bold>Shop</bold></gradient>"
 rows: 4
+# Layout: row 2 holds the material shops, row 3 redstone, tools, utility and spawners, and slot 24 is the
+# Crates & Keys button (crates.yml settings.shop.slot). The bottom row has Sell, your balance and Close.
+layout-version: 2
 
 categories:
   blocks:
@@ -258,7 +261,7 @@ categories:
       - {material: MINECART, amount: 1, buy: 112, sell: -1}
 
   tools:
-    slot: 22
+    slot: 21
     icon: IRON_SWORD
     name: "<white><bold>Tools & combat"
     items:
@@ -280,7 +283,7 @@ categories:
       - {material: IRON_BOOTS, amount: 1, buy: 108, sell: -1}
 
   utility:
-    slot: 24
+    slot: 22
     icon: ENCHANTING_TABLE
     name: "<dark_aqua><bold>Utility & brewing"
     items:
@@ -324,7 +327,7 @@ categories:
       - {material: ENDER_EYE, amount: 4, buy: 450, sell: -1}
 
   spawners:
-    slot: 4
+    slot: 23
     icon: SPAWNER
     name: "<gradient:#ff6b6b:#feca57><bold>Spawners</bold></gradient>"
     items:
@@ -412,56 +415,3 @@ categories:
         requires-plugin: SmartSpawner
         commands:
           - "smartspawner give <player> slime 1"
-
-  keys:
-    slot: 2
-    icon: TRIPWIRE_HOOK
-    name: "<gradient:#48dbfb:#ff9ff3><bold>Crate Keys</bold></gradient>"
-    items:
-      - material: TRIPWIRE_HOOK
-        name: "<light_purple><bold>Common Crate Key"
-        lore:
-          - "<gray>Iron gear, golden apples"
-          - "<gray>Small chance of a Prime key"
-          - "<gray>Open it at the crates"
-          - ""
-        buy: 175000
-        sell: -1
-        requires-plugin: CoreCrates
-        commands:
-          - "corecrates keygive <player> common_crate 1"
-      - material: TRIPWIRE_HOOK
-        name: "<white><bold>Bliss Crate Key"
-        lore:
-          - "<gray>Gem trader, energy, fragments,"
-          - "<gray>repair items, upgraders"
-          - "<gray>Open it at the crates"
-          - ""
-        buy: 500000
-        sell: -1
-        requires-plugin: CoreCrates
-        commands:
-          - "corecrates keygive <player> bliss_crate 1"
-      - material: TRIPWIRE_HOOK
-        name: "<aqua><bold>Prime Crate Key"
-        lore:
-          - "<gray>Max diamond gear, elytra, mace"
-          - "<gray>Chance of an OP key"
-          - "<gray>Open it at the crates"
-          - ""
-        buy: 300000
-        sell: -1
-        requires-plugin: CoreCrates
-        commands:
-          - "corecrates keygive <player> prime_crate 1"
-      - material: TRIPWIRE_HOOK
-        name: "<red><bold>OP Crate Key"
-        lore:
-          - "<gray>The best crate on the server"
-          - "<gray>Open it at the crates"
-          - ""
-        buy: 450000
-        sell: -1
-        requires-plugin: CoreCrates
-        commands:
-          - "corecrates keygive <player> op_crate 1"

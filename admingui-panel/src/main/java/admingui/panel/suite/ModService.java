@@ -23,12 +23,14 @@ public class ModService implements Listener {
    }
 
    public void kick(Player var1, Player var2, String var3) {
-      if (!var1.isOp() && !var1.hasPermission("adminpanel.kick")) {
+      if (!var1.isOp() && !var1.hasPermission("adminpanel.kick") && !admingui.panel.admin.Tools.can(var1, "kick")) {
          var1.sendMessage(StaffService.prefix() + StaffService.color("&cNo permission."));
+      } else if (admingui.panel.admin.Tools.exempt(var1, var2)) {
+         admingui.panel.admin.Tools.error(var1, var2.getName() + " can't be kicked.");
       } else {
          String var4 = var3 != null && !var3.isEmpty() ? var3 : "Kicked by staff";
          this.data.addHistory(var2.getName(), "KICK: " + var4 + " by " + var1.getName());
-         var2.kickPlayer(StaffService.color("&cKicked: &f" + var4));
+         var2.kick(admingui.panel.text.Messages.get("tools.kick-screen", "reason", var4));
          var1.sendMessage(StaffService.prefix() + StaffService.color("&aKicked &f" + var2.getName()));
       }
    }

@@ -50,7 +50,7 @@ public class MainMenuInjector implements Listener {
    public static void decorate(Inventory var2, Player viewer) {
       CombinedPlugin plugin = CombinedPlugin.getExtras();
       var2.setItem(SLOT_NAME_COLOR, button(Material.NAME_TAG, "&b&lName Color", List.of("&7Change your chat & tab name color", "&eClick to open")));
-      var2.setItem(SLOT_RANKS, button(Material.NETHER_STAR, "&d&lRanks", List.of("&7Edit player ranks", "&7Admin GUI Panel hierarchy", "&eClick to open")));
+      var2.setItem(SLOT_RANKS, button(Material.GOLDEN_HELMET, "&d&lRanks", List.of("&7Edit player ranks", "&7Admin GUI Panel hierarchy", "&eClick to open")));
       var2.setItem(SLOT_RTP, button(Material.ENDER_PEARL, "&b&lRTP", List.of("&7Random teleport", "&f/rtp")));
       var2.setItem(SLOT_KITS, button(Material.CHEST, "&6&lKits", List.of("&7Claim or manage kits", "&f/kit")));
       var2.setItem(SLOT_LOBBY, button(Material.COMPASS, "&e&lLobby", List.of("&7Teleport to lobby", "&f/lobby", "&7Staff: /setlobby")));
