@@ -84,7 +84,7 @@ final class BossCommand implements TabExecutor {
             return;
         }
         Component line = m.get("info.boss", Messages.with("boss", b.def().name()), Messages.with("health", Math.round(b.health())),
-            Messages.with("max", Math.round(b.maxHealth())), Messages.with("direction", s instanceof Player p ? plugin.manager().direction(p, b) : b.worldName()));
+            Messages.with("max", Math.round(b.maxHealth())), b.place(), Messages.with("direction", s instanceof Player p ? plugin.manager().direction(p, b) : b.worldName()));
         if (may(s, "coords")) line = line.append(Component.text(" [" + b.where() + (b.hasBody() ? "" : ", chunk not loaded") + "]", NamedTextColor.GRAY));
         s.sendMessage(line);
     }

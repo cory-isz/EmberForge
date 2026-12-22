@@ -79,7 +79,7 @@ final class BossManager {
             try {
                 if (!b.tick()) {
                     end(b.def().id() + " left after no one fought it", true);
-                    plugin.messages().broadcast(plugin.messages().key("left", b.def()), Messages.with("boss", b.def().name()));
+                    plugin.messages().broadcast(plugin.messages().key("left", b.def()), Messages.with("boss", b.def().name()), b.place());
                 }
             } catch (RuntimeException e) {
                 // Never let one bad tick repeat 20 times a second
@@ -142,7 +142,7 @@ final class BossManager {
 
     private void announce(Boss b) {
         for (Player p : Bukkit.getOnlinePlayers()) {
-            plugin.messages().send(p, plugin.messages().key("spawn", b.def()), Messages.with("boss", b.def().name()), Messages.with("direction", direction(p, b)));
+            plugin.messages().send(p, plugin.messages().key("spawn", b.def()), Messages.with("boss", b.def().name()), Messages.with("direction", direction(p, b)), b.place());
         }
         Bukkit.getConsoleSender().sendMessage(b.def().name().append(Component.text(" has appeared at " + b.where(), NamedTextColor.GOLD)));
     }
@@ -174,7 +174,7 @@ final class BossManager {
         store.save(null, true); // dead and paid out in one write
         Messages m = plugin.messages();
         Component dealt = top.isEmpty() ? Component.empty() : m.get("damage", Messages.with("players", String.join(", ", top)));
-        m.broadcast(m.key("defeated", b.def()), Messages.with("boss", b.def().name()), Messages.with("damage", dealt));
+        m.broadcast(m.key("defeated", b.def()), Messages.with("boss", b.def().name()), Messages.with("damage", dealt), b.place());
         if (vanish) {
             b.cleanup(false);
             plugin.view().detach(asMob(body));

@@ -26,3 +26,4 @@
 - **All loot goes through `data.yml` first** and is removed there, on disk, before it is handed over. A crash in that instant can lose an item but never duplicate one.
 - **Dead players' loot** is saved for `/bosses claim`, so it can't drop or vanish.
 - **One resource pack:** the free CraftEngine merges BetterModel's pack, so CraftEngine sends the only pack.
+- **Coordinates in the spawn message** are on by default since 1.2.0. Removing `<x> <y> <z>` in `messages.yml` brings back direction only.

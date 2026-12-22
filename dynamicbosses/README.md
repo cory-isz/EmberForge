@@ -5,7 +5,7 @@ One boss appears every 6 hours while players are online, 500 to 3000 blocks from
 
 ## Install
 
-1. Put `DynamicBosses-1.1.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
+1. Put `DynamicBosses-1.2.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
 2. For the custom models, also add [BetterModel](https://modrinth.com/plugin/bettermodel) **3.8.0** (free, covers the same versions, **needs Java 25**). The models are copied into it automatically.
 3. Restart. Settings are in `config.yml`, `bosses.yml` and `messages.yml` (every text players see); `/bosses reload` applies them, even during a fight.
 
@@ -66,6 +66,8 @@ per-boss:
   yeti:
     spawn: "<aqua>The air turns cold...<newline><boss><aqua> is <direction>!"
 ```
+
+The spawn message shows the coordinates. For a hunt with only a rough direction, remove `<x> <y> <z>` from it. The defeat, leave and `info` texts can use them too, plus `<world>`.
 
 Boss names are in `bosses.yml`. Replies to admin commands and the console stay in English.
 

@@ -3,6 +3,7 @@ package emberforge.dynamicbosses;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
@@ -691,6 +692,12 @@ final class Boss {
     void forgetViewer(Player p) {
         barViewers.remove(p.getUniqueId());
         if (p.equals(lastIgniter)) lastIgniter = null;
+    }
+
+    /** x, y, z and world for the messages. */
+    TagResolver place() {
+        return TagResolver.resolver(Messages.with("x", (long) Math.floor(x)), Messages.with("y", (long) Math.floor(y)),
+            Messages.with("z", (long) Math.floor(z)), Messages.with("world", world));
     }
 
     String where() {

@@ -6,8 +6,11 @@
 # Turn a message off: ""
 # Words like <boss> are filled in by the plugin. Boss names themselves are in bosses.yml.
 
+# spawn, defeated, left and info.boss can also use the coordinates: <x> <y> <z> <world>
+
 # To everyone. <boss> <direction>
-spawn: "<boss><gold> has appeared <direction>."
+# To keep the place secret: "<boss><gold> has appeared <direction>."
+spawn: "<boss><gold> has appeared at <white><x> <y> <z></white>, <direction>."
 # To everyone. <boss> <damage> (the damage text below, or nothing if no player hurt it)
 defeated: "<boss><gold> has been defeated!<damage>"
 damage: "<gray> Damage: <players>"
