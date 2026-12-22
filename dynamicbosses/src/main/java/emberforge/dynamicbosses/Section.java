@@ -1,9 +1,16 @@
 package emberforge.dynamicbosses;
 
+import io.papermc.paper.registry.RegistryAccess;
+import io.papermc.paper.registry.RegistryKey;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
+import org.bukkit.Color;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
@@ -79,6 +86,39 @@ final class Section {
         if (raw instanceof String s && !s.isBlank()) return s;
         if (raw != null) bad(key, raw, "expected text");
         return def.getString(key, "");
+    }
+
+    /** One of these words, in lower case. */
+    String choice(String key, List<String> options) {
+        String value = text(key).trim().toLowerCase(Locale.ROOT);
+        if (options.contains(value)) return value;
+        bad(key, value, "expected " + String.join(", ", options));
+        return def.getString(key, options.getFirst());
+    }
+
+    /** #ff8800, or a name such as red. */
+    Color color(String key) {
+        TextColor c = parseColor(text(key));
+        if (c == null) {
+            bad(key, text(key), "expected a colour like #ff8800 or red");
+            c = parseColor(def.getString(key, "red"));
+        }
+        return Color.fromRGB(c == null ? 0xff0000 : c.value());
+    }
+
+    static TextColor parseColor(String text) {
+        String t = text.trim().toLowerCase(Locale.ROOT);
+        return t.startsWith("#") ? TextColor.fromHexString(t) : NamedTextColor.NAMES.value(t);
+    }
+
+    /** A sound key, or "none". Sounds of a resource pack need their namespace, as only the client knows them. */
+    String sound(String key) {
+        String value = text(key).trim().toLowerCase(Locale.ROOT);
+        if (value.equals("none")) return value;
+        NamespacedKey k = NamespacedKey.fromString(value);
+        if (k != null && (!k.getNamespace().equals("minecraft") || RegistryAccess.registryAccess().getRegistry(RegistryKey.SOUND_EVENT).get(k) != null)) return value;
+        bad(key, value, "no such sound, see /playsound for the names, or use none");
+        return def.getString(key, "none");
     }
 
     /** A list as written. Falls back to the default when it isn't a list. */

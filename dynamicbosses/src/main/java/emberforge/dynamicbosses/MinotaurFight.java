@@ -1,6 +1,5 @@
 package emberforge.dynamicbosses;
 
-import org.bukkit.Color;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -27,16 +26,16 @@ final class MinotaurFight extends Fight {
         Section a = s.sub("attacks");
         int shieldTicks = a.sub("chop").integer("shield-disable-ticks", 0, 12_000);
         double knockback = a.sub("sweep").num("knockback", 0, 4);
-        attacks = List.of(
-            new Strike("chop", "attack_1", a.sub("chop"), 100, true, "entity.ravager.attack", (b, p, blocking) -> {
+        attacks = on(
+            new Strike("chop", "attack_1", a.sub("chop"), 100, true, (b, p, blocking) -> {
                 if (!blocking) return;
                 p.clearActiveItem();
                 p.setCooldown(Material.SHIELD, shieldTicks);
                 Keys.sound(p.getLocation(), 1, 0.8f, "item.shield.break");
             }),
-            new Strike("sweep", "attack_2", a.sub("sweep"), a.sub("sweep").num("arc", 10, 360), false, "entity.player.attack.sweep",
+            new Strike("sweep", "attack_2", a.sub("sweep"), a.sub("sweep").num("arc", 10, 360), false,
                 (b, p, blocking) -> Effects.push(p, b.mob().getLocation(), knockback, 0.3)));
-        special = new Charge(a.sub("charge"), stunTicks);
+        special = onOrNull(new Charge(a.sub("charge"), stunTicks));
     }
 
     @Override
@@ -95,10 +94,10 @@ final class MinotaurFight extends Fight {
                     if (direction == null) {
                         direction = boss.facing();
                         from = at;
-                        Keys.sound(at, 2, 0.8f, "entity.ravager.roar");
+                        Keys.sound(at, 2, 0.8f, startSound);
                     }
                     if (t < hitTick) {
-                        if (t % 3 == 0) Effects.line(at, direction, distance, Color.fromRGB(230, 60, 40));
+                        if (t % 3 == 0) Effects.line(at, direction, distance, color);
                         return;
                     }
                     if (!over) run(at, t);
@@ -120,7 +119,7 @@ final class MinotaurFight extends Fight {
                     if (blocked >= 3 || wallAhead(at, step)) {
                         over = true;
                         Effects.impact(at.clone().add(0, 1, 0), 1);
-                        Keys.sound(at, 2, 0.7f, "entity.ravager.stunned");
+                        Keys.sound(at, 2, 0.7f, hitSound);
                         boss.stun(stunTicks);
                         return;
                     }

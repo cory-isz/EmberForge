@@ -14,7 +14,7 @@ softdepend:
 commands:
   bosses:
     description: DynamicBosses command
-    usage: /bosses <info|claim|spawn|kill|reload|log>
+    usage: /bosses <info|claim|spawn|kill|reload|log|gui>
     permission: dynamicbosses.use
 
 permissions:
@@ -38,6 +38,9 @@ permissions:
     default: op
   dynamicbosses.log:
     description: See the last 20 boss events
+    default: op
+  dynamicbosses.gui:
+    description: Change every setting in a menu. Loot commands run from the console, so give this only to people you trust
     default: op
   dynamicbosses.coords:
     description: See the boss's exact coordinates in /bosses info

@@ -15,6 +15,7 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.List;
@@ -60,6 +61,17 @@ final class Keys {
         if (sound == null) return;
         Key key = RegistryAccess.registryAccess().getRegistry(RegistryKey.SOUND_EVENT).getKey(sound);
         if (key != null) at.getWorld().playSound(Sound.sound(key, Sound.Source.HOSTILE, volume, pitch), at.getX(), at.getY(), at.getZ());
+    }
+
+    /** A sound from the settings: "none", a Minecraft sound, or one from a resource pack. */
+    static void sound(Location at, float volume, float pitch, String name) {
+        if (name.equals("none")) return;
+        at.getWorld().playSound(Sound.sound(Key.key(name), Sound.Source.HOSTILE, volume, pitch), at.getX(), at.getY(), at.getZ());
+    }
+
+    /** Menu feedback only this player hears. */
+    static void click(Player p, String name) {
+        p.playSound(Sound.sound(Key.key(name), Sound.Source.MASTER, 0.5f, 1));
     }
 
     static void particle(Location at, int count, double spread, double speed, String... keys) {

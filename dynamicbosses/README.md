@@ -5,7 +5,7 @@ One boss appears every 6 hours while players are online, 500 to 3000 blocks from
 
 ## Install
 
-1. Put `DynamicBosses-1.2.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
+1. Put `DynamicBosses-1.3.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
 2. For the custom models, also add [BetterModel](https://modrinth.com/plugin/bettermodel) **3.8.0** (free, covers the same versions, **needs Java 25**). The models are copied into it automatically.
 3. Restart. Settings are in `config.yml`, `bosses.yml` and `messages.yml` (every text players see); `/bosses reload` applies them, even during a fight.
 
@@ -41,9 +41,23 @@ Use [CraftEngine](https://modrinth.com/plugin/craftengine) (tested: 26.12, free 
 | `/bosses spawn <boss> [here\|natural\|x y z [world]]` | Spawn at you, at a random fitting spot, or at coordinates | `dynamicbosses.spawn` | op |
 | `/bosses kill` | Remove the boss, without loot | `dynamicbosses.kill` | op |
 | `/bosses reload` | Reload all configs | `dynamicbosses.reload` | op |
+| `/bosses gui` | Change every setting in a menu | `dynamicbosses.gui` | op |
 | `/bosses log` | The last 20 events | `dynamicbosses.log` | op |
 
 `dynamicbosses.use` allows the command at all (everyone). `dynamicbosses.coords` adds exact coordinates to `info` (op).
+
+## Settings menu
+
+`/bosses gui` changes everything in `config.yml`, `bosses.yml` and `messages.yml` from inside the game. Changes work right away.
+
+- **Numbers:** left / right click for more / less, with shift for bigger steps, `Q` to type one in chat.
+- **Texts, colours, sounds:** click, then type in chat. Right click a sound to hear it, or a message to turn it off.
+- **`F`** puts a setting back to its default.
+- **Drops:** click an item in your own inventory to add it, enchantments and name included. You keep the item.
+- **New bosses:** "Copy this boss" or "New golem / minotaur / yeti". They use one of the three fights.
+- A value that isn't allowed is refused, and nothing is saved. The files from before the first change since the last start are kept as `<file>.backup`.
+
+Loot commands run from the console, so give `dynamicbosses.gui` only to people you trust.
 
 ## The fights
 
@@ -138,6 +152,8 @@ Version 1.0.0, on real local Paper servers with Java 25. BetterModel 3.8.0 was i
 – means not tested on that version. \* means tested on a build from just before the final review fixes, not repeated on the final jar.
 
 **Version 1.1.0** (editable messages): the full test was repeated on 1.21.11 and 26.3, and custom, disabled, per-boss and broken messages were tested on 1.21.11.
+
+**Version 1.3.0** (settings menu): 64 menu checks and the full test passed on 1.21.11 and 26.3, with a scripted player clicking and typing. Not repeated on 26.1.2 and 26.2.
 
 ### Not testable without a real player
 

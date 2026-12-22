@@ -25,7 +25,7 @@ record LootEntry(Type type, String value, int min, int max, double chance) {
         return List.copyOf(out);
     }
 
-    private static LootEntry parse(Object o) {
+    static LootEntry parse(Object o) {
         if (!(o instanceof Map<?, ?> m)) throw new IllegalArgumentException("expected {type: ..., ...}");
         Type type;
         try {

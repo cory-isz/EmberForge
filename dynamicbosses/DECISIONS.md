@@ -27,3 +27,5 @@
 - **Dead players' loot** is saved for `/bosses claim`, so it can't drop or vanish.
 - **One resource pack:** the free CraftEngine merges BetterModel's pack, so CraftEngine sends the only pack.
 - **Coordinates in the spawn message** are on by default since 1.2.0. Removing `<x> <y> <z>` in `messages.yml` brings back direction only.
+- **Settings menu**: every change is checked by the code that reads the files, and saved only if it adds no new problem. Typing goes through chat, because dialogs are still experimental API. Saving rewrites lists over several lines; comments stay.
+- **Menu and running fights**: only a change to the living boss (or the per-player health) resets its current attack.

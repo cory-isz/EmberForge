@@ -10,7 +10,7 @@ abstract class Fight {
 
     /** Basic attacks. */
     List<Attack> attacks = List.of();
-    /** Used whenever it is ready and makes sense. */
+    /** Used whenever it is ready and makes sense. Null when turned off. */
     Attack special;
 
     static Fight read(BossDef.Type type, Section s) {
@@ -19,6 +19,14 @@ abstract class Fight {
             case MINOTAUR -> new MinotaurFight(s);
             case YETI -> new YetiFight(s);
         };
+    }
+
+    static List<Attack> on(Attack... all) {
+        return java.util.Arrays.stream(all).filter(a -> a.enabled).toList();
+    }
+
+    static Attack onOrNull(Attack special) {
+        return special.enabled ? special : null;
     }
 
     /** Multiplier for damage the boss takes. {@code direct} is what touched it: a player, a pet, an arrow. */

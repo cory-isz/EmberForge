@@ -15,8 +15,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 
@@ -34,6 +36,7 @@ public final class DynamicBosses extends JavaPlugin {
     private Store store;
     private BossManager manager;
     private Loot loot;
+    private Gui gui;
 
     /** Runs before BetterModel starts, so the models are in its first resource pack. */
     @Override
@@ -68,6 +71,8 @@ public final class DynamicBosses extends JavaPlugin {
         manager.restore();
 
         getServer().getPluginManager().registerEvents(new BossListener(this), this);
+        gui = new Gui(this);
+        getServer().getPluginManager().registerEvents(gui, this);
         BossCommand command = new BossCommand(this);
         var bossesCommand = java.util.Objects.requireNonNull(getCommand("bosses"));
         bossesCommand.setExecutor(command);
@@ -88,6 +93,7 @@ public final class DynamicBosses extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (gui != null) gui.closeAll();
         if (manager != null) manager.shutdown();
         view.shutdown();
         if (store != null) store.close();
@@ -101,15 +107,53 @@ public final class DynamicBosses extends JavaPlugin {
             getLogger().warning(m);
         };
         YamlConfiguration config = read("config.yml", settings == null, warn);
-        if (config != null) settings = Settings.read(new Section(config, bundled("config.yml"), "config.yml ", warn));
+        if (config != null) settings = settings(config, warn);
         YamlConfiguration list = read("bosses.yml", bosses.isEmpty(), warn);
-        if (list != null) bosses = Collections.unmodifiableMap(BossDef.readAll(list, bundled("bosses.yml"), warn));
+        if (list != null) bosses = bosses(list, warn);
         if (bosses.isEmpty()) warn.accept("bosses.yml has no enabled boss, so none will appear.");
         YamlConfiguration texts = read("messages.yml", messages == null, warn);
-        if (texts != null) messages = new Messages(texts, bundled("messages.yml"), warn);
+        if (texts != null) messages = messages(texts, warn);
         protection = new Protection(getLogger(), settings);
         manager.redefine();
         return problems;
+    }
+
+    private Settings settings(YamlConfiguration yml, Consumer<String> warn) {
+        return Settings.read(new Section(yml, bundled("config.yml"), "config.yml ", warn));
+    }
+
+    private Map<String, BossDef> bosses(YamlConfiguration yml, Consumer<String> warn) {
+        return Collections.unmodifiableMap(BossDef.readAll(yml, bundled("bosses.yml"), warn));
+    }
+
+    private Messages messages(YamlConfiguration yml, Consumer<String> warn) {
+        return new Messages(yml, bundled("messages.yml"), warn);
+    }
+
+    /** What is wrong with a settings file, without using it. */
+    Set<String> problems(String file, YamlConfiguration yml) {
+        Set<String> out = new LinkedHashSet<>();
+        switch (file) {
+            case "config.yml" -> settings(yml, out::add);
+            case "bosses.yml" -> bosses(yml, out::add);
+            default -> messages(yml, out::add);
+        }
+        return out;
+    }
+
+    /** Uses one changed file. A running fight is only touched if the change is about it. */
+    void apply(String file, YamlConfiguration yml, boolean touchesFight) {
+        Consumer<String> known = m -> { };
+        switch (file) {
+            case "config.yml" -> {
+                settings = settings(yml, known);
+                protection = new Protection(getLogger(), settings);
+                manager.intervalChanged();
+            }
+            case "bosses.yml" -> bosses = bosses(yml, known);
+            default -> messages = messages(yml, known);
+        }
+        if (touchesFight) manager.redefine();
     }
 
     /** @return null if the file is broken and the settings in use should stay */
@@ -127,7 +171,7 @@ public final class DynamicBosses extends JavaPlugin {
         }
     }
 
-    private YamlConfiguration bundled(String name) {
+    YamlConfiguration bundled(String name) {
         try (InputStream in = getResource(name)) {
             return YamlConfiguration.loadConfiguration(new InputStreamReader(java.util.Objects.requireNonNull(in, name), StandardCharsets.UTF_8));
         } catch (IOException e) {
@@ -169,6 +213,10 @@ public final class DynamicBosses extends JavaPlugin {
 
     Loot loot() {
         return loot;
+    }
+
+    Gui gui() {
+        return gui;
     }
 
     BossManager manager() {

@@ -1,6 +1,5 @@
 package emberforge.dynamicbosses;
 
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.entity.AbstractArrow;
@@ -31,12 +30,12 @@ final class GolemFight extends Fight {
         Section a = s.sub("attacks");
         double knockUp = a.sub("slam").num("knock-up", 0, 4);
         double knockback = a.sub("backhand").num("knockback", 0, 4);
-        attacks = List.of(
-            new Strike("slam", "attack_1", a.sub("slam"), 360, false, "entity.iron_golem.attack",
+        attacks = on(
+            new Strike("slam", "attack_1", a.sub("slam"), 360, false,
                 (b, p, blocking) -> Effects.push(p, b.mob().getLocation(), 0.2, knockUp)),
-            new Strike("backhand", "attack_2", a.sub("backhand"), a.sub("backhand").num("arc", 10, 360), false, "entity.iron_golem.attack",
+            new Strike("backhand", "attack_2", a.sub("backhand"), a.sub("backhand").num("arc", 10, 360), false,
                 (b, p, blocking) -> Effects.push(p, b.mob().getLocation(), knockback, 0.35)));
-        special = new Rings(a.sub("rings"));
+        special = onOrNull(new Rings(a.sub("rings")));
     }
 
     @Override
@@ -86,11 +85,11 @@ final class GolemFight extends Fight {
                 @Override
                 void tick(int t) {
                     Location at = boss.mob().getLocation();
-                    if (t == 1) Keys.sound(at, 2, 0.5f, "block.beacon.activate");
+                    if (t == 1) Keys.sound(at, 2, 0.5f, startSound);
                     if (t < ringTicks.getFirst() && t % 3 == 0) Keys.particle(at.clone().add(0, 3, 0), 12, 0.8, 0.5, "enchant");
                     if (ringTicks.contains(t)) {
                         rings.add(new Ring(at, t, new HashSet<>()));
-                        Keys.sound(at, 2, 0.8f, "entity.warden.sonic_boom", "entity.generic.explode");
+                        Keys.sound(at, 2, 0.8f, hitSound);
                     }
                     rings.removeIf(r -> (t - r.born()) * speed > radius);
                     for (Ring r : rings) spread(boss, r, Math.max(0.5, (t - r.born()) * speed), t % 2 == 0);
@@ -105,7 +104,7 @@ final class GolemFight extends Fight {
 
         private void spread(Boss boss, Ring ring, double r, boolean draw) {
             Location c = ring.center();
-            if (draw) Effects.outline(c, r, 360, new Vector(), Color.fromRGB(190, 240, 90));
+            if (draw) Effects.outline(c, r, 360, new Vector(), color);
             for (Player p : c.getNearbyPlayers(r + 2)) {
                 Location l = p.getLocation();
                 double d = Math.hypot(l.getX() - c.getX(), l.getZ() - c.getZ());

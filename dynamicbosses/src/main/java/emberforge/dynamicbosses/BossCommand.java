@@ -16,7 +16,7 @@ import java.util.Locale;
 
 final class BossCommand implements TabExecutor {
 
-    private static final List<String> SUBS = List.of("info", "claim", "spawn", "kill", "reload", "log");
+    private static final List<String> SUBS = List.of("info", "claim", "spawn", "kill", "reload", "log", "gui");
 
     private final DynamicBosses plugin;
 
@@ -60,6 +60,10 @@ final class BossCommand implements TabExecutor {
                 List<String> problems = plugin.reload();
                 if (problems.isEmpty()) good(s, "Reloaded.");
                 else bad(s, "Reloaded with " + problems.size() + " problem(s), see the console. First: " + problems.getFirst());
+            }
+            case "gui" -> {
+                if (s instanceof Player p) plugin.gui().open(p);
+                else bad(s, "Only players can open the menu.");
             }
             case "log" -> {
                 List<String> lines = plugin.manager().history();

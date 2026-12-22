@@ -1,6 +1,5 @@
 package emberforge.dynamicbosses;
 
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -21,17 +20,15 @@ class Strike extends Attack {
     private final double arc;
     private final boolean single;
     private final int hitTick;
-    private final String windupSound;
     private final OnHit onHit;
 
-    Strike(String id, String animation, Section s, double arc, boolean single, String windupSound, OnHit onHit) {
+    Strike(String id, String animation, Section s, double arc, boolean single, OnHit onHit) {
         super(id, animation, s);
         this.damage = s.num("damage", 0, 10_000);
         this.radius = s.num("radius", 0.5, 64);
         this.arc = arc;
         this.single = single;
         this.hitTick = hitTick(s);
-        this.windupSound = windupSound;
         this.onHit = onHit;
     }
 
@@ -46,10 +43,10 @@ class Strike extends Attack {
             @Override
             void tick(int t) {
                 Location at = boss.mob().getLocation();
-                if (t == 1) Keys.sound(at, 1.5f, 0.7f, windupSound);
+                if (t == 1) Keys.sound(at, 1.5f, 0.7f, startSound);
                 if (t < hitTick) {
                     if (t < hitTick - AIM_LOCK && boss.canHurt(target)) boss.face(target.getLocation());
-                    if (t % 4 == 1) Effects.outline(at, radius, arc, boss.facing(), Color.fromRGB(230, 60, 40));
+                    if (t % 4 == 1) Effects.outline(at, radius, arc, boss.facing(), color);
                 } else if (t == hitTick) land(boss, at);
             }
         };
@@ -58,7 +55,7 @@ class Strike extends Attack {
     private void land(Boss boss, Location at) {
         boss.mob().swingMainHand();
         Effects.impact(at.clone().add(boss.facing().multiply(arc < 360 ? 2 : 0)), arc < 360 ? 1 : radius / 2);
-        Keys.sound(at, 1.5f, 0.6f, "entity.generic.explode");
+        Keys.sound(at, 1.5f, 0.6f, hitSound);
         List<Player> hit = boss.targets(radius);
         for (Player p : hit) {
             if (boss.mob() == null) return; // killed by reflected damage

@@ -223,6 +223,11 @@ final class BossManager {
         return new ArrayList<>(store.history);
     }
 
+    /** A shorter interval counts right away. */
+    void intervalChanged() {
+        store.nextSpawn = Math.min(store.nextSpawn, System.currentTimeMillis() + plugin.settings().intervalMillis());
+    }
+
     long nextSpawn() {
         return store.nextSpawn;
     }

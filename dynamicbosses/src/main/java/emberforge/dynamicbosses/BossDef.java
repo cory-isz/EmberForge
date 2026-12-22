@@ -2,6 +2,7 @@ package emberforge.dynamicbosses;
 
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.NamespacedKey;
@@ -12,6 +13,7 @@ import org.bukkit.entity.Mob;
 import org.bukkit.entity.PigZombie;
 import org.bukkit.entity.PolarBear;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -23,8 +25,16 @@ import java.util.function.Consumer;
 /** One boss from bosses.yml. */
 record BossDef(
     String id, Type type, Component name, double weight, String model, float modelScale, double mobScale,
-    double health, double speed, Set<NamespacedKey> biomes, Fight fight, List<LootEntry> loot
+    double health, double speed, Set<NamespacedKey> biomes, Fight fight, List<LootEntry> loot,
+    BossBar.Color barColor, BossBar.Overlay barStyle
 ) {
+
+    static final List<String> BAR_COLORS = names(BossBar.Color.values());
+    static final List<String> BAR_STYLES = names(BossBar.Overlay.values());
+
+    static List<String> names(Enum<?>[] values) {
+        return Arrays.stream(values).map(v -> v.name().toLowerCase(Locale.ROOT)).toList();
+    }
 
     enum Type {
         GOLEM(IronGolem.class), MINOTAUR(PigZombie.class), YETI(PolarBear.class);
@@ -63,7 +73,7 @@ record BossDef(
         return out;
     }
 
-    private static Type type(String text) {
+    static Type type(String text) {
         for (Type t : Type.values()) if (t.key().equalsIgnoreCase(text)) return t;
         return null;
     }
@@ -83,7 +93,9 @@ record BossDef(
         }
         return new BossDef(id, type, name, s.num("weight", 0, 1000), s.text("model"),
             (float) s.num("model-scale", 0.1, 10), s.num("mob-scale", 0.1, 10),
-            s.num("health", 1, 1_000_000), s.num("speed", 0.01, 2), biomes, Fight.read(type, s), LootEntry.read(s));
+            s.num("health", 1, 1_000_000), s.num("speed", 0.01, 2), biomes, Fight.read(type, s), LootEntry.read(s),
+            BossBar.Color.valueOf(s.choice("bar-color", BAR_COLORS).toUpperCase(Locale.ROOT)),
+            BossBar.Overlay.valueOf(s.choice("bar-style", BAR_STYLES).toUpperCase(Locale.ROOT)));
     }
 
     private static Set<NamespacedKey> biomes(Section s, List<?> names) {

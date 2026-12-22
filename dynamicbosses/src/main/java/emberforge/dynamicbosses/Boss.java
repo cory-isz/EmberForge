@@ -297,6 +297,7 @@ final class Boss {
         endAttack(true);
         double share = health / maxHealth;
         def = fresh;
+        bar.color(def.barColor()).overlay(def.barStyle());
         maxHealth = maxHealthFor(players);
         health = share * maxHealth;
         readyAt.clear();
@@ -664,7 +665,7 @@ final class Boss {
     // ------------------------------------------------------------------ boss bar
 
     private BossBar newBar() {
-        return BossBar.bossBar(def.name(), 1, BossBar.Color.RED, BossBar.Overlay.NOTCHED_10);
+        return BossBar.bossBar(def.name(), 1, def.barColor(), def.barStyle());
     }
 
     private void updateBar() {

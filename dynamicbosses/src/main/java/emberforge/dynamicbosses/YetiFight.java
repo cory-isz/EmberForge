@@ -1,6 +1,5 @@
 package emberforge.dynamicbosses;
 
-import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -40,13 +39,13 @@ final class YetiFight extends Fight {
         int slowTicks = a.sub("pound").integer("slowness-ticks", 0, 12_000);
         int slowLevel = a.sub("pound").integer("slowness-level", 1, 10);
         int freezeTicks = a.sub("swipe").integer("freeze-ticks", 0, 12_000);
-        attacks = List.of(
-            new Strike("pound", "attack_1", a.sub("pound"), 360, false, "entity.polar_bear.warning", (b, p, blocking) -> {
+        attacks = on(
+            new Strike("pound", "attack_1", a.sub("pound"), 360, false, (b, p, blocking) -> {
                 if (slowTicks > 0) p.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, slowTicks, slowLevel - 1));
             }),
-            new Strike("swipe", "attack_2", a.sub("swipe"), a.sub("swipe").num("arc", 10, 360), false, "entity.polar_bear.warning",
+            new Strike("swipe", "attack_2", a.sub("swipe"), a.sub("swipe").num("arc", 10, 360), false,
                 (b, p, blocking) -> p.setFreezeTicks(Math.min(p.getMaxFreezeTicks() + 100, p.getFreezeTicks() + freezeTicks))));
-        special = new Spikes(a.sub("spikes"));
+        special = onOrNull(new Spikes(a.sub("spikes")));
     }
 
     @Override
@@ -106,15 +105,15 @@ final class YetiFight extends Fight {
 
                 @Override
                 void tick(int t) {
-                    if (t == 1) Keys.sound(boss.mob().getLocation(), 2, 0.5f, "entity.polar_bear.warning");
+                    if (t == 1) Keys.sound(boss.mob().getLocation(), 2, 0.5f, startSound);
                     if (t < warnTick && boss.canHurt(target)) boss.face(target.getLocation());
                     if (t == warnTick) {
                         boss.targets(range).stream().limit(maxTargets).forEach(p -> spots.add(groundBelow(p.getLocation())));
-                        spots.forEach(s -> Keys.sound(s, 1.5f, 0.6f, "block.glass.break"));
+                        spots.forEach(s -> Keys.sound(s, 1.5f, 0.6f, hitSound));
                     }
                     if (t >= warnTick && t < hitTick && (t - warnTick) % 3 == 0) {
                         for (Location s : spots) {
-                            Effects.outline(s, radius, 360, null, Color.fromRGB(120, 200, 255));
+                            Effects.outline(s, radius, 360, null, color);
                             Keys.particle(s, 8, radius / 2, 0.02, "snowflake");
                         }
                     }
@@ -124,7 +123,7 @@ final class YetiFight extends Fight {
                 private void erupt() {
                     Set<UUID> hit = new HashSet<>(); // overlapping spikes hurt once
                     for (Location s : spots) {
-                        Keys.sound(s, 1.5f, 0.8f, "block.glass.break");
+                        Keys.sound(s, 1.5f, 0.8f, hitSound);
                         Keys.blockBurst(s, Material.PACKED_ICE.createBlockData(), 40, radius / 2);
                         for (int i = 0; i < 3; i++) spike(boss, s, i);
                         for (Player p : s.getNearbyPlayers(radius + 1, 4)) {

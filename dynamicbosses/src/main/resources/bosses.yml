@@ -1,5 +1,7 @@
 # DynamicBosses - boss settings.
 # Damage and health are Minecraft health points: 2 = 1 heart. Times are in ticks: 20 = 1 second.
+# Everything here can also be changed in the game with /bosses gui.
+# color is the warning on the ground. Sounds: any name from /playsound, or none.
 # hit-tick is the animation's own hit frame. Change it only if you change the model.
 #
 # Loot types:
@@ -18,19 +20,26 @@ golem:
   health: 500
   speed: 0.21
   biomes: [forest, flower_forest, birch_forest, old_growth_birch_forest, dark_forest, pale_garden, jungle, sparse_jungle, bamboo_jungle]
+  bar-color: red               # pink, blue, red, green, yellow, purple, white
+  bar-style: notched_10        # progress, notched_6, notched_10, notched_12, notched_20
   arrow-damage-multiplier: 0.5
   pickaxe-damage-multiplier: 2.0
   exposed-damage-multiplier: 1.5   # after its special
   exposed-ticks: 80
   attacks:
     slam:
+      enabled: true
       damage: 10
       radius: 5
       knock-up: 0.9
       cooldown: 100
       hit-tick: 25
       length: 48
+      color: "#e63c28"
+      start-sound: entity.iron_golem.attack
+      hit-sound: entity.generic.explode
     backhand:
+      enabled: true
       damage: 8
       radius: 5
       arc: 120
@@ -38,13 +47,20 @@ golem:
       cooldown: 70
       hit-tick: 19
       length: 40
+      color: "#e63c28"
+      start-sound: entity.iron_golem.attack
+      hit-sound: entity.generic.explode
     rings:
+      enabled: true
       damage: 6
       radius: 12               # how far a ring travels
       speed: 0.5               # blocks per tick
       ring-ticks: [24, 38, 52]
       cooldown: 360
       length: 72
+      color: "#bef05a"
+      start-sound: block.beacon.activate
+      hit-sound: entity.warden.sonic_boom
   loot:
     - {type: item, item: "diamond", amount: "2-5", chance: 100}
     - {type: item, item: "emerald", amount: "4-12", chance: 80}
@@ -63,19 +79,26 @@ minotaur:
   health: 400
   speed: 0.34
   biomes: [plains, sunflower_plains, savanna, savanna_plateau, windswept_savanna, badlands, eroded_badlands, wooded_badlands]
+  bar-color: red               # pink, blue, red, green, yellow, purple, white
+  bar-style: notched_10        # progress, notched_6, notched_10, notched_12, notched_20
   enrage-below: 0.3
   enrage-speed: 1.25
   stun-ticks: 100
   stun-damage-multiplier: 2.0
   attacks:
     chop:
+      enabled: true
       damage: 14
       radius: 4.5
       shield-disable-ticks: 100
       cooldown: 60
       hit-tick: 20
       length: 38
+      color: "#e63c28"
+      start-sound: entity.ravager.attack
+      hit-sound: entity.generic.explode
     sweep:
+      enabled: true
       damage: 9
       radius: 5
       arc: 180
@@ -83,7 +106,11 @@ minotaur:
       cooldown: 80
       hit-tick: 19
       length: 38
+      color: "#e63c28"
+      start-sound: entity.player.attack.sweep
+      hit-sound: entity.generic.explode
     charge:
+      enabled: true
       damage: 16
       distance: 15
       speed: 0.8               # blocks per tick
@@ -92,6 +119,9 @@ minotaur:
       cooldown: 240
       hit-tick: 30             # the stomp lasts 1.5 seconds
       length: 68
+      color: "#e63c28"
+      start-sound: entity.ravager.roar
+      hit-sound: entity.ravager.stunned
   loot:
     - {type: item, item: "gold_ingot", amount: "8-20", chance: 100}
     - {type: item, item: "diamond", amount: "2-4", chance: 90}
@@ -110,11 +140,14 @@ yeti:
   health: 450
   speed: 0.27
   biomes: [snowy_plains, ice_spikes, snowy_taiga, snowy_beach, grove, snowy_slopes, frozen_peaks, jagged_peaks, frozen_river]
+  bar-color: red               # pink, blue, red, green, yellow, purple, white
+  bar-style: notched_10        # progress, notched_6, notched_10, notched_12, notched_20
   heal-per-second: 2
   fire-damage-multiplier: 1.5
   fire-stops-healing-ticks: 100
   attacks:
     pound:
+      enabled: true
       damage: 11
       radius: 4
       slowness-ticks: 80
@@ -122,7 +155,11 @@ yeti:
       cooldown: 100
       hit-tick: 23
       length: 44
+      color: "#e63c28"
+      start-sound: entity.polar_bear.warning
+      hit-sound: entity.generic.explode
     swipe:
+      enabled: true
       damage: 8
       radius: 5
       arc: 130
@@ -130,7 +167,11 @@ yeti:
       cooldown: 60
       hit-tick: 19
       length: 38
+      color: "#e63c28"
+      start-sound: entity.polar_bear.warning
+      hit-sound: entity.generic.explode
     spikes:
+      enabled: true
       damage: 12
       radius: 1.5
       range: 24
@@ -139,6 +180,9 @@ yeti:
       cooldown: 280
       hit-tick: 50
       length: 80
+      color: "#78c8ff"
+      start-sound: entity.polar_bear.warning
+      hit-sound: block.glass.break
   loot:
     - {type: item, item: "diamond", amount: "2-5", chance: 100}
     - {type: item, item: "blue_ice", amount: "8-24", chance: 80}
