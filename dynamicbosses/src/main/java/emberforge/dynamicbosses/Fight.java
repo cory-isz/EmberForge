@@ -1,0 +1,41 @@
+package emberforge.dynamicbosses;
+
+import org.bukkit.entity.Entity;
+import org.bukkit.event.entity.EntityDamageEvent;
+
+import java.util.List;
+
+/** The numbers and rules of one boss's fight. Immutable: everything that changes lives in {@link Boss}. */
+abstract class Fight {
+
+    /** Basic attacks. */
+    List<Attack> attacks = List.of();
+    /** Used whenever it is ready and makes sense. */
+    Attack special;
+
+    static Fight read(BossDef.Type type, Section s) {
+        return switch (type) {
+            case GOLEM -> new GolemFight(s);
+            case MINOTAUR -> new MinotaurFight(s);
+            case YETI -> new YetiFight(s);
+        };
+    }
+
+    /** Multiplier for damage the boss takes. {@code direct} is what touched it: a player, a pet, an arrow. */
+    abstract double damageTaken(Boss boss, EntityDamageEvent event, Entity direct);
+
+    /** Movement and attack speed multiplier. */
+    double tempo(Boss boss) {
+        return 1;
+    }
+
+    boolean ignoresCold() {
+        return false;
+    }
+
+    void everySecond(Boss boss) {
+    }
+
+    void attackEnded(Boss boss, Attack attack) {
+    }
+}

@@ -21,7 +21,14 @@ val hooks = listOf(
 )
 
 /** Classpath for the "does it still compile on 26.3?" check. */
-val paperLatest: Configuration by configurations.creating
+val paperLatest: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    attributes {
+        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_API))
+        attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
+        attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
+    }
+}
 
 // BetterModel's API is Java 25 bytecode. We only compile against it, so allow it.
 listOf(configurations.compileClasspath.get(), paperLatest).forEach {
@@ -51,6 +58,8 @@ val compileAgainst263 by tasks.registering(JavaCompile::class) {
     description = "Compiles the same sources against the Paper 26.3 API. The output is thrown away."
     source(sourceSets.main.get().java)
     classpath = paperLatest
+    javaCompiler = javaToolchains.compilerFor(java.toolchain)
+    options.release = 25 // the 26.3 API itself is Java 25 bytecode
     destinationDirectory = layout.buildDirectory.dir("classes/against263")
 }
 
@@ -60,6 +69,8 @@ tasks.check {
 
 tasks.jar {
     archiveBaseName = "DynamicBosses"
+    // API only, so there is nothing for Paper to remap
+    manifest.attributes("paperweight-mappings-namespace" to "mojang")
     // The CC BY 4.0 models travel with their credit.
     from("models") { into("models") }
 }

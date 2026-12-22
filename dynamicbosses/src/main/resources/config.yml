@@ -1,0 +1,33 @@
+# DynamicBosses - general settings. The bosses themselves are in bosses.yml.
+# A bad value prints a warning and the default is used instead.
+
+schedule:
+  enabled: true
+  interval-minutes: 360        # one boss every 6 hours, only while players are online
+  retry-minutes: 10            # wait this long after no good spot was found
+
+spawn:
+  worlds: []                   # empty = every overworld-type world
+  min-distance: 500            # blocks from a random online player
+  max-distance: 3000
+  max-attempts: 30             # chunks loaded per search before giving up
+  biome-probes: 3000           # cheap biome lookups per search (loads no chunks)
+
+boss:
+  leash-distance: 60           # further than this from its spawn and it is sent back
+  despawn-minutes: 20          # without any fighting
+  aggro-range: 32
+  bossbar-range: 50
+  attack-gap-ticks: 20         # rest between two attacks
+  extra-player-range: 50       # players in this range raise max health
+  extra-player-health: 0.15    # +15% per extra player
+
+protection:
+  worldguard: true
+  griefprevention: true
+  # Players inside a region or claim can't be hurt by the boss, and can't hurt it either.
+  safe-inside: true
+
+loot:
+  min-share: 0.05              # share of the boss's max health a player must have dealt
+  luck: 1.5                    # drop chance is multiplied by (1 + share x luck)

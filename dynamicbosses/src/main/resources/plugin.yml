@@ -1,0 +1,44 @@
+name: DynamicBosses
+version: '${version}'
+main: emberforge.dynamicbosses.DynamicBosses
+api-version: '1.21.11'
+author: Emberforge
+description: Roaming world bosses with animated models, fair fights and shared loot.
+
+softdepend:
+  - BetterModel
+  - WorldGuard
+  - GriefPrevention
+  - CraftEngine
+
+commands:
+  bosses:
+    description: DynamicBosses command
+    usage: /bosses <info|claim|spawn|kill|reload|log>
+    permission: dynamicbosses.use
+
+permissions:
+  dynamicbosses.use:
+    description: Use /bosses at all
+    default: true
+  dynamicbosses.info:
+    description: See the current boss and its rough direction
+    default: true
+  dynamicbosses.claim:
+    description: Claim saved boss loot
+    default: true
+  dynamicbosses.spawn:
+    description: Spawn a boss
+    default: op
+  dynamicbosses.kill:
+    description: Remove the current boss without loot
+    default: op
+  dynamicbosses.reload:
+    description: Reload the configuration
+    default: op
+  dynamicbosses.log:
+    description: See the last 20 boss events
+    default: op
+  dynamicbosses.coords:
+    description: See the boss's exact coordinates in /bosses info
+    default: op

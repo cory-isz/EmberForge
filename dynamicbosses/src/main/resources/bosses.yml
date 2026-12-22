@@ -1,0 +1,147 @@
+# DynamicBosses - boss settings.
+# Damage and health are Minecraft health points: 2 = 1 heart. Times are in ticks: 20 = 1 second.
+# hit-tick is the animation's own hit frame. Change it only if you change the model.
+#
+# Loot types:
+#   {type: item, item: "diamond", amount: "2-5", chance: 100}          item also takes /give components
+#   {type: command, command: "xp add %player% 500 points", chance: 50}
+#   {type: craftengine, item: "default:topaz", amount: "1", chance: 20}
+
+golem:
+  enabled: true
+  type: golem
+  name: "<gradient:#7a8b6f:#c9e265>Runestone Warden</gradient>"
+  weight: 1                    # chance of being picked, compared to the others
+  model: db_golem
+  model-scale: 1.0
+  mob-scale: 1.35              # size of the vanilla mob (iron golem), which is also the hitbox
+  health: 500
+  speed: 0.21
+  biomes: [forest, flower_forest, birch_forest, old_growth_birch_forest, dark_forest, pale_garden, jungle, sparse_jungle, bamboo_jungle]
+  arrow-damage-multiplier: 0.5
+  pickaxe-damage-multiplier: 2.0
+  exposed-damage-multiplier: 1.5   # after its special
+  exposed-ticks: 80
+  attacks:
+    slam:
+      damage: 10
+      radius: 5
+      knock-up: 0.9
+      cooldown: 100
+      hit-tick: 25
+      length: 48
+    backhand:
+      damage: 8
+      radius: 5
+      arc: 120
+      knockback: 1.8
+      cooldown: 70
+      hit-tick: 19
+      length: 40
+    rings:
+      damage: 6
+      radius: 12               # how far a ring travels
+      speed: 0.5               # blocks per tick
+      ring-ticks: [24, 38, 52]
+      cooldown: 360
+      length: 72
+  loot:
+    - {type: item, item: "diamond", amount: "2-5", chance: 100}
+    - {type: item, item: "emerald", amount: "4-12", chance: 80}
+    - {type: item, item: "ancient_debris", amount: "1-2", chance: 25}
+    - {type: item, item: "enchanted_golden_apple", amount: "1", chance: 8}
+    - {type: command, command: "xp add %player% 500 points", chance: 100}
+
+minotaur:
+  enabled: true
+  type: minotaur
+  name: "<gradient:#8c3b1a:#f2a33c>The Hornbreaker</gradient>"
+  weight: 1
+  model: db_minotaur
+  model-scale: 1.0
+  mob-scale: 2.2               # zombified piglin
+  health: 400
+  speed: 0.34
+  biomes: [plains, sunflower_plains, savanna, savanna_plateau, windswept_savanna, badlands, eroded_badlands, wooded_badlands]
+  enrage-below: 0.3
+  enrage-speed: 1.25
+  stun-ticks: 100
+  stun-damage-multiplier: 2.0
+  attacks:
+    chop:
+      damage: 14
+      radius: 4.5
+      shield-disable-ticks: 100
+      cooldown: 60
+      hit-tick: 20
+      length: 38
+    sweep:
+      damage: 9
+      radius: 5
+      arc: 180
+      knockback: 0.8
+      cooldown: 80
+      hit-tick: 19
+      length: 38
+    charge:
+      damage: 16
+      distance: 15
+      speed: 0.8               # blocks per tick
+      width: 1.8               # half width of the lane
+      knockback: 1.4
+      cooldown: 240
+      hit-tick: 30             # the stomp lasts 1.5 seconds
+      length: 68
+  loot:
+    - {type: item, item: "gold_ingot", amount: "8-20", chance: 100}
+    - {type: item, item: "diamond", amount: "2-4", chance: 90}
+    - {type: item, item: "netherite_scrap", amount: "1-2", chance: 25}
+    - {type: item, item: "totem_of_undying", amount: "1", chance: 15}
+    - {type: command, command: "xp add %player% 500 points", chance: 100}
+
+yeti:
+  enabled: true
+  type: yeti
+  name: "<gradient:#6fb7e0:#ffffff>Frostmaw, the Alpha</gradient>"
+  weight: 1
+  model: db_yeti
+  model-scale: 1.0
+  mob-scale: 1.7               # polar bear
+  health: 450
+  speed: 0.27
+  biomes: [snowy_plains, ice_spikes, snowy_taiga, snowy_beach, grove, snowy_slopes, frozen_peaks, jagged_peaks, frozen_river]
+  heal-per-second: 2
+  fire-damage-multiplier: 1.5
+  fire-stops-healing-ticks: 100
+  attacks:
+    pound:
+      damage: 11
+      radius: 4
+      slowness-ticks: 80
+      slowness-level: 2
+      cooldown: 100
+      hit-tick: 23
+      length: 44
+    swipe:
+      damage: 8
+      radius: 5
+      arc: 130
+      freeze-ticks: 100        # 140 = fully frozen
+      cooldown: 60
+      hit-tick: 19
+      length: 38
+    spikes:
+      damage: 12
+      radius: 1.5
+      range: 24
+      max-targets: 5
+      warning-ticks: 20
+      cooldown: 280
+      hit-tick: 50
+      length: 80
+  loot:
+    - {type: item, item: "diamond", amount: "2-5", chance: 100}
+    - {type: item, item: "blue_ice", amount: "8-24", chance: 80}
+    - {type: item, item: "netherite_scrap", amount: "1-2", chance: 25}
+    - {type: item, item: "enchanted_golden_apple", amount: "1", chance: 8}
+    - {type: command, command: "xp add %player% 500 points", chance: 100}
