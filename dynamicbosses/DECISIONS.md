@@ -16,3 +16,9 @@
 - **Exact damage:** the difficulty multiplier is undone, so config numbers are what an unarmoured player takes. Armour and shields still work.
 - **The 6 hour timer** restarts whenever a boss appears, and is saved across restarts.
 - **`setRemoveWhenFarAway`** is deprecated in 26.3 but still present; its replacement doesn't exist in 1.21.11.
+- **Attacks lock their aim** 6 ticks before the hit (the charge after 70% of its stomp), so they can be sidestepped. Every attack also draws its danger area with particles, for players without the pack.
+- **Fire weakness (yeti)** covers burning, flaming arrows and Fire Aspect weapons. Burning alone would barely matter.
+- **Enrage (minotaur)** speeds up movement, attack animations and the charge together.
+- **Minotaur's axe** has its shield-disabling component removed, so only the Chop disables shields.
+- **Body armour is set to 0**, so configured health is real health.
+- **Big mobs hop** towards their target when they make no progress for 2 s.

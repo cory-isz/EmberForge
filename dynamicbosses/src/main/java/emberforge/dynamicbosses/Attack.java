@@ -17,6 +17,14 @@ abstract class Attack {
         this.length = s.integer("length", 1, 1200);
     }
 
+    /** The animation's hit frame. It has to be inside the attack, or it would never hit. */
+    final int hitTick(Section s) {
+        int hit = s.integer("hit-tick", 1, 1200);
+        if (hit <= length) return hit;
+        s.bad("hit-tick", hit, "must not be larger than length");
+        return Math.max(1, length / 2);
+    }
+
     abstract boolean wants(Boss boss, Player target);
 
     abstract Run start(Boss boss, Player target);

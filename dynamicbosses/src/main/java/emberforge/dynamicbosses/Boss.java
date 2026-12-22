@@ -1,5 +1,6 @@
 package emberforge.dynamicbosses;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -252,10 +253,13 @@ final class Boss {
             EntityEquipment gear = m.getEquipment();
             gear.clear();
             if (def.type() == BossDef.Type.MINOTAUR) {
-                gear.setItemInMainHand(new ItemStack(Material.GOLDEN_AXE));
+                ItemStack axe = new ItemStack(Material.GOLDEN_AXE);
+                axe.unsetData(DataComponentTypes.WEAPON); // or every hit would disable shields, not just the chop
+                gear.setItemInMainHand(axe);
                 gear.setItemInMainHandDropChance(0);
             }
             Bukkit.getMobGoals().removeAllGoals(m); // we do all the thinking
+            Keys.setAttribute(m, "armor", 0); // zombies have some, which would make health worth more than configured
             Keys.setAttribute(m, "scale", def.mobScale());
             Keys.setAttribute(m, "movement_speed", def.speed());
             Keys.setAttribute(m, "knockback_resistance", 1);
