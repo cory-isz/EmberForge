@@ -5,9 +5,9 @@ One boss appears every 6 hours while players are online, 500 to 3000 blocks from
 
 ## Install
 
-1. Put `DynamicBosses-1.0.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
+1. Put `DynamicBosses-1.1.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
 2. For the custom models, also add [BetterModel](https://modrinth.com/plugin/bettermodel) **3.8.0** (free, covers the same versions, **needs Java 25**). The models are copied into it automatically.
-3. Restart. Settings are in `config.yml` and `bosses.yml`; `/bosses reload` applies them, even during a fight.
+3. Restart. Settings are in `config.yml`, `bosses.yml` and `messages.yml` (every text players see); `/bosses reload` applies them, even during a fight.
 
 Without BetterModel the bosses are an iron golem, a zombified piglin and a polar bear, with exactly the same fight.
 WorldGuard, GriefPrevention and CraftEngine are optional and found automatically.
@@ -40,7 +40,7 @@ Use [CraftEngine](https://modrinth.com/plugin/craftengine) (tested: 26.12, free 
 | `/bosses claim` | Get saved loot | `dynamicbosses.claim` | everyone |
 | `/bosses spawn <boss> [here\|natural\|x y z [world]]` | Spawn at you, at a random fitting spot, or at coordinates | `dynamicbosses.spawn` | op |
 | `/bosses kill` | Remove the boss, without loot | `dynamicbosses.kill` | op |
-| `/bosses reload` | Reload both configs | `dynamicbosses.reload` | op |
+| `/bosses reload` | Reload all configs | `dynamicbosses.reload` | op |
 | `/bosses log` | The last 20 events | `dynamicbosses.log` | op |
 
 `dynamicbosses.use` allows the command at all (everyone). `dynamicbosses.coords` adds exact coordinates to `info` (op).
@@ -55,6 +55,19 @@ Use [CraftEngine](https://modrinth.com/plugin/craftengine) (tested: 26.12, free 
 | **Watch out** | Arrows do half damage | 25% faster below 30% health | Heals on snow and ice |
 
 Damage values are for unarmoured players. Armour and shields help as usual.
+
+## Messages
+
+Every text players see is in `messages.yml`. Colours use [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) such as `<red>`, not `&c`. An empty text (`""`) turns a message off.
+A boss can have its own spawn, defeat and leave text:
+
+```yaml
+per-boss:
+  yeti:
+    spawn: "<aqua>The air turns cold...<newline><boss><aqua> is <direction>!"
+```
+
+Boss names are in `bosses.yml`. Replies to admin commands and the console stay in English.
 
 ## Loot
 
@@ -98,7 +111,7 @@ lands (or sweeps across the front), found by replaying the bones. The attack dam
 
 ## Test results
 
-The final jar, on real local Paper servers with Java 25. BetterModel 3.8.0 was installed unless noted. Players were scripted 1.21.11 clients (through ViaVersion on 26.3).
+Version 1.0.0, on real local Paper servers with Java 25. BetterModel 3.8.0 was installed unless noted. Players were scripted 1.21.11 clients (through ViaVersion on 26.3).
 
 | Test | 1.21.11 | 26.1.2 | 26.2 | 26.3 |
 |---|---|---|---|---|
@@ -121,6 +134,8 @@ The final jar, on real local Paper servers with Java 25. BetterModel 3.8.0 was i
 | No console exceptions from DynamicBosses | pass | pass | pass | pass |
 
 – means not tested on that version. \* means tested on a build from just before the final review fixes, not repeated on the final jar.
+
+**Version 1.1.0** (editable messages): the full test was repeated on 1.21.11 and 26.3, and custom, disabled, per-boss and broken messages were tested on 1.21.11.
 
 ### Not testable without a real player
 

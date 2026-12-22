@@ -1,7 +1,5 @@
 package emberforge.dynamicbosses;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
@@ -90,7 +88,7 @@ final class BossListener implements Listener {
         Player p = by == null ? null : Bukkit.getPlayer(by);
         if (p != null && plugin.settings().safeInside() && plugin.protection().isProtected(p.getLocation())) {
             e.setCancelled(true);
-            p.sendActionBar(Component.text("You can't hurt the boss from a protected area.", NamedTextColor.RED));
+            if (!plugin.messages().off("protected-area")) p.sendActionBar(plugin.messages().get("protected-area"));
             return;
         }
         Entity direct = e instanceof EntityDamageByEntityEvent d ? d.getDamager() : null;
@@ -218,7 +216,7 @@ final class BossListener implements Listener {
     public void onJoin(PlayerJoinEvent e) {
         plugin.packs().update(e.getPlayer(), e.getPlayer().getResourcePackStatus());
         if (plugin.loot().waiting(e.getPlayer().getUniqueId()) > 0) {
-            e.getPlayer().sendMessage(Component.text("You have boss loot waiting: /bosses claim", NamedTextColor.GOLD));
+            plugin.messages().send(e.getPlayer(), "loot.waiting");
         }
     }
 

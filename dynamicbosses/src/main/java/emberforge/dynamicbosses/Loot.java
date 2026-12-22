@@ -2,7 +2,6 @@ package emberforge.dynamicbosses;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -49,7 +48,7 @@ final class Loot {
             }
             if (list.isEmpty()) store.claims.remove(id);
             Player p = Bukkit.getPlayer(id);
-            if (p != null) p.sendMessage(Component.text("You dealt " + Math.round(share * 100) + "% of the damage.", NamedTextColor.GOLD));
+            if (p != null) plugin.messages().send(p, "loot.share", Messages.with("percent", Math.round(share * 100)));
         });
         return earned;
     }
@@ -134,10 +133,9 @@ final class Loot {
         }
         p.saveData(); // the items are in the player file right away, not at the next autosave
         if (!got.isEmpty()) {
-            p.sendMessage(Component.text("Boss loot: ", NamedTextColor.GOLD)
-                .append(Component.join(JoinConfiguration.commas(true), got).color(NamedTextColor.WHITE)));
+            plugin.messages().send(p, "loot.received", Messages.with("items", Component.join(JoinConfiguration.commas(true), got)));
         }
-        if (full) p.sendMessage(Component.text("Your inventory is full. The rest is saved: make room and use /bosses claim.", NamedTextColor.YELLOW));
+        if (full) plugin.messages().send(p, "loot.full");
     }
 
     private void run(String command) {

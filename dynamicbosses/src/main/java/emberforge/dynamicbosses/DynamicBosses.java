@@ -27,6 +27,7 @@ public final class DynamicBosses extends JavaPlugin {
     private final Packs packs = new Packs();
     private NamespacedKey bossKey;
     private Settings settings;
+    private Messages messages;
     private Map<String, BossDef> bosses = Map.of();
     private Protection protection;
     private ModelView view = ModelView.VANILLA;
@@ -104,6 +105,8 @@ public final class DynamicBosses extends JavaPlugin {
         YamlConfiguration list = read("bosses.yml", bosses.isEmpty(), warn);
         if (list != null) bosses = Collections.unmodifiableMap(BossDef.readAll(list, bundled("bosses.yml"), warn));
         if (bosses.isEmpty()) warn.accept("bosses.yml has no enabled boss, so none will appear.");
+        YamlConfiguration texts = read("messages.yml", messages == null, warn);
+        if (texts != null) messages = new Messages(texts, bundled("messages.yml"), warn);
         protection = new Protection(getLogger(), settings);
         manager.redefine();
         return problems;
@@ -142,6 +145,10 @@ public final class DynamicBosses extends JavaPlugin {
 
     Settings settings() {
         return settings;
+    }
+
+    Messages messages() {
+        return messages;
     }
 
     Map<String, BossDef> bosses() {

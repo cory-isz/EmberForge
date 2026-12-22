@@ -1,0 +1,60 @@
+# DynamicBosses - every text players see. Apply changes with /bosses reload.
+#
+# Colours and styles: <red>, <gold>, <#ff8800>, <bold>, <gradient:#ff0000:#ffff00>text</gradient>
+#   Everything that works: https://docs.papermc.io/adventure/minimessage/format/   (& codes do not work)
+# New line: <newline>
+# Turn a message off: ""
+# Words like <boss> are filled in by the plugin. Boss names themselves are in bosses.yml.
+
+# To everyone. <boss> <direction>
+spawn: "<boss><gold> has appeared <direction>."
+# To everyone. <boss> <damage> (the damage text below, or nothing if no player hurt it)
+defeated: "<boss><gold> has been defeated!<damage>"
+damage: "<gray> Damage: <players>"
+# To everyone, when nobody fought it for too long. <boss>
+left: "<boss><gray> grew bored and left."
+
+# Different texts for one boss. Works for spawn, defeated and left. Remove the # to use it.
+per-boss: {}
+#per-boss:
+#  yeti:
+#    spawn: "<aqua>The air turns cold...<newline><boss><aqua> is <direction>!"
+
+# What <direction> becomes. <distance> is rounded to 100 blocks.
+direction:
+  far: "about <distance> blocks to the <compass>"
+  near: "close to you"
+  other-world: "in another world"
+compass:
+  north: "north"
+  north-east: "north-east"
+  east: "east"
+  south-east: "south-east"
+  south: "south"
+  south-west: "south-west"
+  west: "west"
+  north-west: "north-west"
+
+# Behind the name on the boss bar.
+bar:
+  stunned: "<yellow> - Stunned!"
+  weakened: "<yellow> - Weakened!"
+  enraged: "<red> - Enraged!"
+
+loot:
+  share: "<gold>You dealt <percent>% of the damage."
+  received: "<gold>Boss loot: <white><items>"
+  full: "<yellow>Your inventory is full. The rest is saved: make room and use /bosses claim."
+  waiting: "<gold>You have boss loot waiting: /bosses claim"
+  none: "<red>Nothing to claim."
+  dead: "<red>Respawn first."
+
+# Above the hotbar.
+protected-area: "<red>You can't hurt the boss from a protected area."
+
+info:
+  boss: "<boss><gold> - <health>/<max> health, <direction>"
+  next: "<gray>No boss right now. The next one comes in about <time>."
+  none: "<gray>No boss right now."
+  searching: "<gold>A boss is looking for a place to appear."
+no-permission: "<red>You don't have permission to do that."

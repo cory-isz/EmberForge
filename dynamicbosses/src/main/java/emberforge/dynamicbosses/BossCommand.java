@@ -48,7 +48,7 @@ final class BossCommand implements TabExecutor {
             return true;
         }
         if (!may(s, sub)) {
-            bad(s, "You don't have permission to do that.");
+            plugin.messages().send(s, "no-permission");
             return true;
         }
         switch (sub) {
@@ -72,18 +72,19 @@ final class BossCommand implements TabExecutor {
     }
 
     private void info(CommandSender s) {
+        Messages m = plugin.messages();
         Boss b = plugin.manager().boss();
         if (b == null) {
-            if (plugin.manager().searching()) say(s, "A boss is looking for a place to appear.", NamedTextColor.GOLD);
-            else if (!plugin.settings().scheduleEnabled()) say(s, "No boss right now.", NamedTextColor.GRAY);
+            if (plugin.manager().searching()) m.send(s, "info.searching");
+            else if (!plugin.settings().scheduleEnabled()) m.send(s, "info.none");
             else {
                 long min = Math.max(0, (plugin.manager().nextSpawn() - System.currentTimeMillis()) / 60_000);
-                say(s, "No boss right now. The next one comes in about " + (min >= 60 ? min / 60 + "h " : "") + min % 60 + "min.", NamedTextColor.GRAY);
+                m.send(s, "info.next", Messages.with("time", (min >= 60 ? min / 60 + "h " : "") + min % 60 + "min"));
             }
             return;
         }
-        Component line = b.def().name().append(Component.text(" - " + Math.round(b.health()) + "/" + Math.round(b.maxHealth()) + " health", NamedTextColor.GOLD));
-        if (s instanceof Player p) line = line.append(Component.text(", " + BossManager.direction(p, b), NamedTextColor.GOLD));
+        Component line = m.get("info.boss", Messages.with("boss", b.def().name()), Messages.with("health", Math.round(b.health())),
+            Messages.with("max", Math.round(b.maxHealth())), Messages.with("direction", s instanceof Player p ? plugin.manager().direction(p, b) : b.worldName()));
         if (may(s, "coords")) line = line.append(Component.text(" [" + b.where() + (b.hasBody() ? "" : ", chunk not loaded") + "]", NamedTextColor.GRAY));
         s.sendMessage(line);
     }
@@ -93,8 +94,8 @@ final class BossCommand implements TabExecutor {
             bad(s, "Only players can claim loot.");
             return;
         }
-        if (plugin.loot().waiting(p.getUniqueId()) == 0) bad(s, "Nothing to claim.");
-        else if (p.isDead()) bad(s, "Respawn first.");
+        if (plugin.loot().waiting(p.getUniqueId()) == 0) plugin.messages().send(s, "loot.none");
+        else if (p.isDead()) plugin.messages().send(s, "loot.dead");
         else plugin.loot().deliver(p);
     }
 

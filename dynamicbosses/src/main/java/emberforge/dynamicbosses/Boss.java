@@ -3,7 +3,6 @@ package emberforge.dynamicbosses;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
@@ -669,9 +668,9 @@ final class Boss {
 
     private void updateBar() {
         Component title = def.name();
-        if (stunned()) title = title.append(Component.text(" - Stunned!", NamedTextColor.YELLOW));
-        else if (exposed()) title = title.append(Component.text(" - Weakened!", NamedTextColor.YELLOW));
-        else if (enraged) title = title.append(Component.text(" - Enraged!", NamedTextColor.RED));
+        if (stunned()) title = title.append(plugin.messages().get("bar.stunned"));
+        else if (exposed()) title = title.append(plugin.messages().get("bar.weakened"));
+        else if (enraged) title = title.append(plugin.messages().get("bar.enraged"));
         bar.name(title);
         bar.progress((float) Math.max(0, Math.min(1, health / maxHealth)));
 

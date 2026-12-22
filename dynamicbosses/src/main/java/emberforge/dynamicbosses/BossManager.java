@@ -79,7 +79,7 @@ final class BossManager {
             try {
                 if (!b.tick()) {
                     end(b.def().id() + " left after no one fought it", true);
-                    broadcast(b.def().name().append(Component.text(" grew bored and left.", NamedTextColor.GRAY)));
+                    plugin.messages().broadcast(plugin.messages().key("left", b.def()), Messages.with("boss", b.def().name()));
                 }
             } catch (RuntimeException e) {
                 // Never let one bad tick repeat 20 times a second
@@ -142,21 +142,22 @@ final class BossManager {
 
     private void announce(Boss b) {
         for (Player p : Bukkit.getOnlinePlayers()) {
-            p.sendMessage(Component.text().append(b.def().name()).append(Component.text(" has appeared " + direction(p, b) + ".", NamedTextColor.GOLD)));
+            plugin.messages().send(p, plugin.messages().key("spawn", b.def()), Messages.with("boss", b.def().name()), Messages.with("direction", direction(p, b)));
         }
         Bukkit.getConsoleSender().sendMessage(b.def().name().append(Component.text(" has appeared at " + b.where(), NamedTextColor.GOLD)));
     }
 
     /** "about 1200 blocks to the north-east". Never exact. */
-    static String direction(Player p, Boss b) {
+    Component direction(Player p, Boss b) {
+        Messages m = plugin.messages();
         Location at = b.location();
-        if (at == null || !p.getWorld().equals(at.getWorld())) return "in another world";
+        if (at == null || !p.getWorld().equals(at.getWorld())) return m.get("direction.other-world");
         double dx = at.getX() - p.getX(), dz = at.getZ() - p.getZ();
         long distance = Math.round(Math.hypot(dx, dz) / 100) * 100;
-        if (distance < 100) return "close to you";
+        if (distance < 100) return m.get("direction.near");
         String[] names = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
         int i = (int) Math.round(Math.toDegrees(Math.atan2(-dx, dz)) / 45);
-        return "about " + distance + " blocks to the " + names[Math.floorMod(i, 8)];
+        return m.get("direction.far", Messages.with("distance", distance), Messages.with("compass", m.get("compass." + names[Math.floorMod(i, 8)])));
     }
 
     /** The body died. */
@@ -171,8 +172,9 @@ final class BossManager {
         store.addLog(b.def().id() + " was defeated" + (top.isEmpty() ? "" : " (" + String.join(", ", top) + ")"));
         Set<UUID> earned = plugin.loot().award(b);
         store.save(null, true); // dead and paid out in one write
-        Component message = b.def().name().append(Component.text(" has been defeated!", NamedTextColor.GOLD));
-        broadcast(top.isEmpty() ? message : message.append(Component.text(" Damage: " + String.join(", ", top), NamedTextColor.GRAY)));
+        Messages m = plugin.messages();
+        Component dealt = top.isEmpty() ? Component.empty() : m.get("damage", Messages.with("players", String.join(", ", top)));
+        m.broadcast(m.key("defeated", b.def()), Messages.with("boss", b.def().name()), Messages.with("damage", dealt));
         if (vanish) {
             b.cleanup(false);
             plugin.view().detach(asMob(body));
@@ -215,10 +217,6 @@ final class BossManager {
 
     void save(boolean now) {
         store.save(boss, now);
-    }
-
-    private static void broadcast(Component message) {
-        Bukkit.broadcast(message);
     }
 
     List<String> history() {
