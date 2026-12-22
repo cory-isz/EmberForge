@@ -1,7 +1,71 @@
 # DynamicBosses
 
 Three roaming world bosses for any SMP: the Runestone Warden (golem), the Hornbreaker (minotaur) and the Frostmaw (yeti).
-One jar for Paper 1.21.11 – 26.3.
+One boss appears every 6 hours while players are online, 500 to 3000 blocks from one of them, in its own biome.
+
+## Install
+
+1. Put `DynamicBosses-1.0.0.jar` in `plugins/`. It runs on **Paper 1.21.11 – 26.3** with Java 21 or newer.
+2. For the custom models, also add [BetterModel](https://modrinth.com/plugin/bettermodel) **3.8.0** (free, covers the same versions, **needs Java 25**). The models are copied into it automatically.
+3. Restart. Settings are in `config.yml` and `bosses.yml`; `/bosses reload` applies them, even during a fight.
+
+Without BetterModel the bosses are an iron golem, a zombified piglin and a polar bear, with exactly the same fight.
+WorldGuard, GriefPrevention and CraftEngine are optional and found automatically.
+
+## Resource pack: one pack for everything
+
+With the models, players need a resource pack. The free CraftEngine can merge BetterModel's pack into its own and send just that one.
+Use [CraftEngine](https://modrinth.com/plugin/craftengine) (tested: 26.12, free edition).
+
+1. Install BetterModel, CraftEngine and DynamicBosses, start the server once, and wait until it is up.
+2. In `plugins/CraftEngine/config.yml`:
+   - Under `merge-external-zip-files`, check that `"BetterModel/build.zip"` is listed. It is by default.
+   - Set `kick-if-declined: false`. **The default kicks everyone who declines the pack.**
+   - Under `self-host`, set `ip` to your server's public address if players can't download the pack with `auto`.
+3. Leave `pack-type: zip` in `plugins/BetterModel/config.yml` as it is.
+4. Run `/ce reload`, then `/ce reload pack`. Players who join now get the one merged pack.
+5. Run `/ce reload pack` again after every change to a model or after updating BetterModel. A restart alone does **not** rebuild it.
+
+**Using another pack too?** Add its zip to the same `merge-external-zip-files` list, and stop its plugin (and `resource-pack=` in `server.properties`) from sending it.
+
+**Not using CraftEngine?** Host `plugins/BetterModel/build.zip` yourself and put its link and SHA-1 in `resource-pack=` and `resource-pack-sha1=` in `server.properties`.
+
+**Declining the pack** is fine: that player sees the vanilla mob instead of the model. Every attack also shows its danger area with particles and plays a sound.
+
+## Commands
+
+| Command | What it does | Permission | Default |
+|---|---|---|---|
+| `/bosses info` | Current boss, health and rough direction, or the time until the next one | `dynamicbosses.info` | everyone |
+| `/bosses claim` | Get saved loot | `dynamicbosses.claim` | everyone |
+| `/bosses spawn <boss> [here\|natural\|x y z [world]]` | Spawn at you, at a random fitting spot, or at coordinates | `dynamicbosses.spawn` | op |
+| `/bosses kill` | Remove the boss, without loot | `dynamicbosses.kill` | op |
+| `/bosses reload` | Reload both configs | `dynamicbosses.reload` | op |
+| `/bosses log` | The last 20 events | `dynamicbosses.log` | op |
+
+`dynamicbosses.use` allows the command at all (everyone). `dynamicbosses.coords` adds exact coordinates to `info` (op).
+
+## The fights
+
+| | Golem, 500 HP | Minotaur, 400 HP | Yeti, 450 HP |
+|---|---|---|---|
+| **Attacks** | Slam, Backhand | Chop (disables shields), Sweep | Pound (slowness), Swipe (freezing) |
+| **Special** | 3 rune rings: jump over each one | Charge: step aside | Ice spikes: leave the marked ground |
+| **Weak to** | Pickaxes 2x; +50% for 4 s after the rings | Bait the charge into a wall: 5 s stun, 2x damage | Fire +50%, and it stops healing for 5 s |
+| **Watch out** | Arrows do half damage | 25% faster below 30% health | Heals on snow and ice |
+
+Damage values are for unarmoured players. Armour and shields help as usual.
+
+## Loot
+
+You need at least 5% of the damage; more damage means better chances and amounts. Loot goes straight to your inventory. If you are offline, dead or full, it waits for `/bosses claim`.
+In `bosses.yml`, each entry is one of:
+
+```yaml
+- {type: item, item: "diamond_sword[enchantments={sharpness:5}]", amount: "1-2", chance: 50}
+- {type: command, command: "experience add %player% 500 points", chance: 100}
+- {type: craftengine, item: "default:topaz", amount: 3, chance: 25}
+```
 
 ## Model credits
 
@@ -31,3 +95,40 @@ lands (or sweeps across the front), found by replaying the bones. The attack dam
 | Golem | 1.25 s, both fists reach the ground (Slam) | 0.95 s, right fist crosses the front (Backhand) | arms up from 0.9 to 3.1 s while the rune rings pulse; rings leave at 1.2, 1.9 and 2.6 s |
 | Minotaur | 1.00 s, axe reaches the ground (Chop) | 0.95 s, axe crosses the front (Sweep) | two stomps, head down by 1.2 s, charge from 1.5 s |
 | Yeti | 1.15 s, both hands reach the ground (Pound) | 0.95 s, right claw crosses the front (Swipe) | chest beating, arms thrown up at 2.5 s, when the spikes erupt (warning at 1.5 s) |
+
+## Test results
+
+Same jar everywhere, on real local Paper servers with Java 25. BetterModel 3.8.0 was installed unless noted. Players were scripted 1.21.11 clients (through ViaVersion on 26.3).
+
+| Test | 1.21.11 | 26.1.2 | 26.2 | 26.3 |
+|---|---|---|---|---|
+| Startup with BetterModel | pass | pass | pass | pass |
+| Startup without BetterModel | pass (also on Java 21) | – | – | pass |
+| Each boss spawns and can be killed | pass | pass | pass | pass |
+| Every command, tab completion, permissions | pass | `spawn`, `kill`, `reload`, `info` | `spawn`, `kill`, `reload`, `info` | pass |
+| Exact damage, loot given | pass | – | – | pass |
+| Restart and crash mid-fight | pass | – | – | pass |
+| Chunk unload and reload | pass | – | – | pass |
+| `/bosses reload` in the middle of an attack | pass | – | – | pass |
+| Broken configs, at startup and mid-fight | pass | – | – | pass |
+| Boss or player dies in the middle of an attack | pass | – | – | pass |
+| Automatic spawn, direction-only announcement | pass | – | – | pass |
+| Special weaknesses, stun, enrage, healing, shields, dodging | pass | – | – | – |
+| Offline, full-inventory and crash-safe loot, CraftEngine items | pass | – | – | – |
+| WorldGuard and GriefPrevention refuse a spawn | pass | – | – | loads |
+| One merged CraftEngine pack, declining it | pass | – | – | pass |
+| No console exceptions from DynamicBosses | pass | pass | pass | pass |
+
+– means not tested on that version.
+
+### Not testable without a real player
+
+- **Looks:** how the models, animations and ice spikes look, and whether each hit matches the swing.
+- **Fight feel:** difficulty, speed, dodge timing with real ping, pathfinding on hills and in forests.
+- **Lag** with many players and your other plugins.
+- **Pack download** from outside your network, and on 26.x clients (tested with 1.21.11 clients only).
+- **WorldGuard and GriefPrevention on 26.3** with your own regions, and CraftEngine items as loot on 26.x.
+
+## Building
+
+`./gradlew :dynamicbosses:build` also compiles everything against the 26.3 API as a check. Design choices are in [DECISIONS.md](DECISIONS.md).

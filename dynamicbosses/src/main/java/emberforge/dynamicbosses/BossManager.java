@@ -207,6 +207,7 @@ final class BossManager {
     }
 
     void shutdown() {
+        if (store.savedBoss != null) return; // startup failed before restoring: leave data.yml alone
         store.save(boss, true);
         if (boss != null) boss.cleanup(true);
         boss = null;

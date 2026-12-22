@@ -48,6 +48,20 @@ final class SpotFinder {
     }
 
     void search() {
+        try {
+            probe();
+        } catch (RuntimeException e) {
+            fail(e);
+        }
+    }
+
+    /** Always reports back, or no boss could ever spawn again. */
+    private void fail(Throwable e) {
+        plugin.getLogger().log(Level.WARNING, "Looking for a boss spot failed", e);
+        done.accept(null);
+    }
+
+    private void probe() {
         Settings s = plugin.settings();
         List<Player> anchors = anchors(s);
         if (anchors.isEmpty()) {
@@ -72,7 +86,13 @@ final class SpotFinder {
             chunks++;
             w.getChunkAtAsync(x >> 4, z >> 4, true).whenComplete((chunk, error) -> plugin.runNextTick(() -> {
                 if (error != null) plugin.getLogger().log(Level.WARNING, "A chunk failed to load while looking for a boss spot", error);
-                Location spot = chunk == null ? null : check(chunk, x, z);
+                Location spot;
+                try {
+                    spot = chunk == null ? null : check(chunk, x, z);
+                } catch (RuntimeException e) {
+                    fail(e);
+                    return;
+                }
                 if (spot != null) done.accept(spot);
                 else search();
             }));

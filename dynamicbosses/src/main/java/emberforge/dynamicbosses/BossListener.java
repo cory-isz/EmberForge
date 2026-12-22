@@ -103,7 +103,8 @@ final class BossListener implements Listener {
         Boss b = bossOf(e.getEntity());
         if (b == null || e.getFinalDamage() <= 0) return;
         UUID by = e.getCause() == DamageCause.KILL ? null : attacker(b, e);
-        String name = by == null ? null : Bukkit.getOfflinePlayer(by).getName();
+        // Once per player: for an offline pet owner this reads a file
+        String name = by == null ? "?" : b.damage().containsKey(by) ? b.nameOf(by) : Bukkit.getOfflinePlayer(by).getName();
         b.hurt(by, name == null ? "?" : name, e.getFinalDamage());
     }
 

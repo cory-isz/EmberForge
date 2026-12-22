@@ -236,6 +236,7 @@ final class Boss {
         failedSpawns = 0;
         returning = false;
         applyMaxHealth();
+        applySpeed();
         plugin.view().attach(mob, def);
         return true;
     }
@@ -328,6 +329,10 @@ final class Boss {
 
     /** A short-lived decoration, removed by itself. */
     void addProp(Entity e, int ticks) {
+        if (mob == null) { // died a moment ago, nobody would clean it up
+            e.remove();
+            return;
+        }
         props.put(e, tick + ticks);
     }
 
@@ -415,17 +420,18 @@ final class Boss {
     }
 
     private void scaleToPlayers() {
-        double r = plugin.settings().extraPlayerRange();
-        int count = 0;
-        for (Player p : mob.getLocation().getNearbyPlayers(r)) {
-            if (fights(p)) count++;
-        }
+        int count = (int) within(plugin.settings().extraPlayerRange()).stream().filter(Boss::fights).count();
         if (count <= players) return; // never down
         players = count;
         double share = health / maxHealth;
         maxHealth = maxHealthFor(players);
         health = share * maxHealth;
         applyMaxHealth();
+    }
+
+    private List<Player> within(double range) {
+        Location at = mob.getLocation();
+        return at.getNearbyPlayers(range).stream().filter(p -> p.getLocation().distanceSquared(at) <= range * range).toList();
     }
 
     private void returnHome() {
@@ -460,7 +466,7 @@ final class Boss {
 
     /** Someone the boss may target and hurt. */
     boolean canHurt(Player p) {
-        return fights(p) && p.getWorld().equals(mob.getWorld())
+        return mob != null && fights(p) && p.getWorld().equals(mob.getWorld())
             && !(plugin.settings().safeInside() && plugin.protection().isProtected(p.getLocation()));
     }
 
@@ -596,7 +602,10 @@ final class Boss {
 
     // ------------------------------------------------------------------ damage
 
-    /** Hurts a player. @return whether it landed, meaning no other plugin stopped it */
+    /**
+     * Hurts a player. A plugin that reflects damage can kill the boss in here, and then {@link #mob()} is null.
+     * @return whether it landed (no other plugin stopped it) and the boss is still alive
+     */
     boolean hit(Player p, double amount) {
         if (!canHurt(p)) return false;
         landed = false;
@@ -608,7 +617,7 @@ final class Boss {
             pendingDamage = -1;
         }
         if (landed) idleTicks = 0;
-        return landed;
+        return landed && mob != null;
     }
 
     double pendingDamage() {
@@ -667,8 +676,7 @@ final class Boss {
         bar.progress((float) Math.max(0, Math.min(1, health / maxHealth)));
 
         Set<UUID> near = new HashSet<>();
-        Location at = hasBody() ? location() : null;
-        if (at != null) for (Player p : at.getNearbyPlayers(plugin.settings().bossbarRange())) near.add(p.getUniqueId());
+        if (hasBody()) within(plugin.settings().bossbarRange()).forEach(p -> near.add(p.getUniqueId()));
         barViewers.removeIf(id -> {
             if (near.contains(id)) return false;
             Player p = Bukkit.getPlayer(id);

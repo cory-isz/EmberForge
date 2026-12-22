@@ -128,6 +128,7 @@ final class MinotaurFight extends Fight {
                         if (Math.abs(p.getY() - at.getY()) > 3 || !hit.add(p.getUniqueId())) continue;
                         if (boss.hit(p, damage) && !p.isDead()) p.setVelocity(direction.clone().multiply(knockback).setY(0.45));
                     }
+                    if (boss.mob() == null) return; // killed by reflected damage
                     Keys.particle(at, 6, 0.5, 0.02, "campfire_cosy_smoke");
                     boss.mob().setVelocity(direction.clone().multiply(step).setY(boss.mob().getVelocity().getY()));
                 }

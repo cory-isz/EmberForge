@@ -61,6 +61,7 @@ class Strike extends Attack {
         Keys.sound(at, 1.5f, 0.6f, "entity.generic.explode");
         List<Player> hit = boss.targets(radius);
         for (Player p : hit) {
+            if (boss.mob() == null) return; // killed by reflected damage
             if (Math.abs(p.getY() - at.getY()) > 4) continue;
             if (arc < 360 && (!boss.inArc(p, arc) || !boss.mob().hasLineOfSight(p))) continue;
             boolean blocking = p.isBlocking();
