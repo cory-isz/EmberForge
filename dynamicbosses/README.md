@@ -98,7 +98,7 @@ lands (or sweeps across the front), found by replaying the bones. The attack dam
 
 ## Test results
 
-Same jar everywhere, on real local Paper servers with Java 25. BetterModel 3.8.0 was installed unless noted. Players were scripted 1.21.11 clients (through ViaVersion on 26.3).
+The final jar, on real local Paper servers with Java 25. BetterModel 3.8.0 was installed unless noted. Players were scripted 1.21.11 clients (through ViaVersion on 26.3).
 
 | Test | 1.21.11 | 26.1.2 | 26.2 | 26.3 |
 |---|---|---|---|---|
@@ -113,13 +113,14 @@ Same jar everywhere, on real local Paper servers with Java 25. BetterModel 3.8.0
 | Broken configs, at startup and mid-fight | pass | – | – | pass |
 | Boss or player dies in the middle of an attack | pass | – | – | pass |
 | Automatic spawn, direction-only announcement | pass | – | – | pass |
-| Special weaknesses, stun, enrage, healing, shields, dodging | pass | – | – | – |
-| Offline, full-inventory and crash-safe loot, CraftEngine items | pass | – | – | – |
-| WorldGuard and GriefPrevention refuse a spawn | pass | – | – | loads |
-| One merged CraftEngine pack, declining it | pass | – | – | pass |
+| Weaknesses, stun, enrage, healing | pass | – | – | – |
+| Chop disables shields, timed jump dodges every ring | pass* | – | – | – |
+| Offline, full-inventory and crash-safe loot, CraftEngine items | pass* | – | – | – |
+| WorldGuard and GriefPrevention refuse a spawn | pass* | – | – | loads |
+| One merged CraftEngine pack, declining it | pass* | – | – | pass |
 | No console exceptions from DynamicBosses | pass | pass | pass | pass |
 
-– means not tested on that version.
+– means not tested on that version. \* means tested on a build from just before the final review fixes, not repeated on the final jar.
 
 ### Not testable without a real player
 
