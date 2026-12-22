@@ -32,6 +32,7 @@ public final class DynamicBosses extends JavaPlugin {
     private ModelView view = ModelView.VANILLA;
     private Store store;
     private BossManager manager;
+    private Loot loot;
 
     /** Runs before BetterModel starts, so the models are in its first resource pack. */
     @Override
@@ -58,6 +59,7 @@ public final class DynamicBosses extends JavaPlugin {
         store = new Store(getDataFolder().toPath().resolve("data.yml"), getLogger());
         store.load();
         manager = new BossManager(this, store);
+        loot = new Loot(this, store);
         reload();
         view = findView();
         getLogger().info("Bosses: " + String.join(", ", bosses.keySet()) + ". Models: " + (view == ModelView.VANILLA ? "vanilla mobs" : "BetterModel")
@@ -156,6 +158,10 @@ public final class DynamicBosses extends JavaPlugin {
 
     Packs packs() {
         return packs;
+    }
+
+    Loot loot() {
+        return loot;
     }
 
     BossManager manager() {

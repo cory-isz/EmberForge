@@ -12,6 +12,8 @@ import org.bukkit.persistence.PersistentDataType;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import java.util.logging.Level;
@@ -167,7 +169,8 @@ final class BossManager {
             .sorted(Comparator.comparingDouble(e -> -e.getValue())).limit(5)
             .map(e -> b.nameOf(e.getKey()) + " " + Math.round(e.getValue())).toList();
         store.addLog(b.def().id() + " was defeated" + (top.isEmpty() ? "" : " (" + String.join(", ", top) + ")"));
-        store.save(null, true);
+        Set<UUID> earned = plugin.loot().award(b);
+        store.save(null, true); // dead and paid out in one write
         Component message = b.def().name().append(Component.text(" has been defeated!", NamedTextColor.GOLD));
         broadcast(top.isEmpty() ? message : message.append(Component.text(" Damage: " + String.join(", ", top), NamedTextColor.GRAY)));
         if (vanish) {
@@ -175,6 +178,10 @@ final class BossManager {
             plugin.view().detach(asMob(body));
             plugin.runNextTick(body::remove);
         } else b.cleanup(false); // the vanilla mob falls over by itself
+        for (UUID id : earned) {
+            Player p = Bukkit.getPlayer(id);
+            if (p != null) plugin.loot().deliver(p); // offline or dead: stays saved
+        }
     }
 
     private static org.bukkit.entity.Mob asMob(Entity e) {
@@ -203,6 +210,10 @@ final class BossManager {
         store.save(boss, true);
         if (boss != null) boss.cleanup(true);
         boss = null;
+    }
+
+    void save(boolean now) {
+        store.save(boss, now);
     }
 
     private static void broadcast(Component message) {

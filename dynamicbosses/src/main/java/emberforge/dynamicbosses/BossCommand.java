@@ -89,7 +89,13 @@ final class BossCommand implements TabExecutor {
     }
 
     private void claim(CommandSender s) {
-        bad(s, "Nothing to claim.");
+        if (!(s instanceof Player p)) {
+            bad(s, "Only players can claim loot.");
+            return;
+        }
+        if (plugin.loot().waiting(p.getUniqueId()) == 0) bad(s, "Nothing to claim.");
+        else if (p.isDead()) bad(s, "Respawn first.");
+        else plugin.loot().deliver(p);
     }
 
     private void kill(CommandSender s) {

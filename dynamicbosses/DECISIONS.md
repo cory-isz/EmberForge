@@ -22,3 +22,6 @@
 - **Minotaur's axe** has its shield-disabling component removed, so only the Chop disables shields.
 - **Body armour is set to 0**, so configured health is real health.
 - **Big mobs hop** towards their target when they make no progress for 2 s.
+- **Loot share** is damage divided by the boss's full health (or by all player damage, if that is higher).
+- **All loot goes through `data.yml` first** and is removed there, on disk, before it is handed over. A crash in that instant can lose an item but never duplicate one.
+- **Dead players' loot** is saved for `/bosses claim`, so it can't drop or vanish.

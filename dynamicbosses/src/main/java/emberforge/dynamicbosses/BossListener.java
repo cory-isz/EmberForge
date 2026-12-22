@@ -216,6 +216,9 @@ final class BossListener implements Listener {
     @EventHandler
     public void onJoin(PlayerJoinEvent e) {
         plugin.packs().update(e.getPlayer(), e.getPlayer().getResourcePackStatus());
+        if (plugin.loot().waiting(e.getPlayer().getUniqueId()) > 0) {
+            e.getPlayer().sendMessage(Component.text("You have boss loot waiting: /bosses claim", NamedTextColor.GOLD));
+        }
     }
 
     @EventHandler
