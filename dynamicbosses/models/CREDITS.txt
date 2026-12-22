@@ -1,0 +1,8 @@
+Models by yair (https://blockbenchworkshop.com), licensed under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+db_golem.bbmodel     Runestone Warden Golem   https://blockbenchworkshop.com/model/yair/runestone-warden-golem
+db_minotaur.bbmodel  Hornbreaker Minotaur     https://blockbenchworkshop.com/model/yair/hornbreaker-minotaur
+db_yeti.bbmodel      Frostmaw Yeti Alpha      https://blockbenchworkshop.com/model/yair/frostmaw-yeti-alpha
+
+Changes: the files were renamed. Their contents are unmodified.
