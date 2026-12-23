@@ -1,0 +1,274 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:netherite_sword": [
+      {
+        "type": "definition",
+        "model": "altar:bone_blade",
+        "bedrock_identifier": "conquest:bone_blade",
+        "display_name": "Bone Blade",
+        "bedrock_options": {
+          "icon": "conquest_altar_bone_blade",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:bloodlust",
+        "bedrock_identifier": "conquest:bloodlust",
+        "display_name": "Bloodlust",
+        "bedrock_options": {
+          "icon": "conquest_altar_bloodlust",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:nightpiercer",
+        "bedrock_identifier": "conquest:nightpiercer",
+        "display_name": "Nightpiercer",
+        "bedrock_options": {
+          "icon": "conquest_altar_nightpiercer",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:pure_blade",
+        "bedrock_identifier": "conquest:pure_blade",
+        "display_name": "Pure Blade",
+        "bedrock_options": {
+          "icon": "conquest_altar_pure_blade",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:shadow_blade",
+        "bedrock_identifier": "conquest:shadow_blade",
+        "display_name": "Shadow Blade",
+        "bedrock_options": {
+          "icon": "conquest_altar_shadow_blade",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:windweaver",
+        "bedrock_identifier": "conquest:windweaver",
+        "display_name": "Windweaver",
+        "bedrock_options": {
+          "icon": "conquest_altar_windweaver",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:hyperion",
+        "bedrock_identifier": "conquest:hyperion",
+        "display_name": "Hyperion",
+        "bedrock_options": {
+          "icon": "conquest_altar_hyperion",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:wither_blade",
+        "bedrock_identifier": "conquest:wither_blade",
+        "display_name": "Wither Blade",
+        "bedrock_options": {
+          "icon": "conquest_altar_wither_blade",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:earth_gauntlet",
+        "bedrock_identifier": "conquest:earth_gauntlet",
+        "display_name": "Earth Gauntlet",
+        "bedrock_options": {
+          "icon": "conquest_altar_earth_gauntlet",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:cutlass",
+        "bedrock_identifier": "conquest:cutlass",
+        "display_name": "Cutlass",
+        "bedrock_options": {
+          "icon": "conquest_altar_cutlass",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:echo",
+        "bedrock_identifier": "conquest:echo",
+        "display_name": "Echo",
+        "bedrock_options": {
+          "icon": "conquest_altar_echo",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:eclipse",
+        "bedrock_identifier": "conquest:eclipse",
+        "display_name": "Eclipse",
+        "bedrock_options": {
+          "icon": "conquest_altar_eclipse",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:crossbow": [
+      {
+        "type": "definition",
+        "model": "altar:vulcan_crossbow",
+        "bedrock_identifier": "conquest:vulcan_crossbow",
+        "display_name": "Vulcan's Crossbow",
+        "bedrock_options": {
+          "icon": "conquest_altar_vulcan_crossbow",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:pale_gun",
+        "bedrock_identifier": "conquest:pale_gun",
+        "display_name": "Pale Gun",
+        "bedrock_options": {
+          "icon": "conquest_altar_pale_gun",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:mace": [
+      {
+        "type": "definition",
+        "model": "minecraft:mace/lv1",
+        "bedrock_identifier": "conquest:knightfall_lv1",
+        "display_name": "Knightfall",
+        "bedrock_options": {
+          "icon": "conquest_altar_knightfall_lv1",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "minecraft:mace/lv2",
+        "bedrock_identifier": "conquest:knightfall_lv2",
+        "display_name": "Knightfall",
+        "bedrock_options": {
+          "icon": "conquest_altar_knightfall_lv2",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "minecraft:mace/lv3",
+        "bedrock_identifier": "conquest:knightfall_lv3",
+        "display_name": "Knightfall",
+        "bedrock_options": {
+          "icon": "conquest_altar_knightfall_lv3",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:trident": [
+      {
+        "type": "definition",
+        "model": "altar:frost_scythe",
+        "bedrock_identifier": "conquest:frost_scythe",
+        "display_name": "Frost Scythe",
+        "bedrock_options": {
+          "icon": "conquest_altar_frost_scythe",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      },
+      {
+        "type": "definition",
+        "model": "altar:wand_of_illusion",
+        "bedrock_identifier": "conquest:wand_of_illusion",
+        "display_name": "Wand of Illusion",
+        "bedrock_options": {
+          "icon": "conquest_altar_wand_of_illusion",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:netherite_axe": [
+      {
+        "type": "definition",
+        "model": "altar:paladins_battle_axe",
+        "bedrock_identifier": "conquest:paladins_battle_axe",
+        "display_name": "Paladin's Battle Axe",
+        "bedrock_options": {
+          "icon": "conquest_altar_paladins_battle_axe",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:clay_ball": [
+      {
+        "type": "definition",
+        "model": "altar:crazyslots",
+        "bedrock_identifier": "conquest:crazyslots",
+        "display_name": "Crazy Slots",
+        "bedrock_options": {
+          "icon": "conquest_altar_crazyslots",
+          "display_handheld": false,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:bow": [
+      {
+        "type": "definition",
+        "model": "altar:striker",
+        "bedrock_identifier": "conquest:striker",
+        "display_name": "Striker",
+        "bedrock_options": {
+          "icon": "conquest_altar_striker",
+          "display_handheld": true,
+          "allow_offhand": true
+        }
+      }
+    ],
+    "minecraft:paper": [
+      {
+        "type": "definition",
+        "model": "altar:nuke_remote",
+        "bedrock_identifier": "conquest:nuke_remote",
+        "display_name": "Nuke Remote",
+        "bedrock_options": {
+          "icon": "conquest_altar_nuke_remote",
+          "display_handheld": false,
+          "allow_offhand": true
+        }
+      }
+    ]
+  }
+}
