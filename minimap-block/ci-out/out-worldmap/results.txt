@@ -1,0 +1,17 @@
+mod xaeroworldmap 1.47.2
+mod xaerolib 1.8.5
+== Plugin off: how the mods behave by themselves
+ok: joined
+ok: World Map opens (3-map-plugin-off): xaero.map.gui.GuiMap
+== Plugin on (default config)
+ok: joined
+ok: World Map opens (5-map-plugin-on): xaero.map.gui.GuiMap
+ok: World Map opens (7-map-after-travel): xaero.map.gui.GuiMap
+[20:36:10 INFO]: XTest joined the game
+[20:36:10 INFO]: XTest[/127.0.0.1:60248] logged in with entity id 12 at ([world]-7.5, -60.0, 6.5)
+[20:36:26 INFO]: Hiding the minimap: on. When detected: log.
+[20:36:26 INFO]: XTest: World Map
+ok: /minimapblock status names the right mods
+== Kick mode
+ok: a World Map only player is not kicked
+ALL CHECKS PASSED

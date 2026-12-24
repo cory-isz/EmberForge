@@ -1,9 +1,9 @@
 Xaeros_Minimap_25.3.0_Fabric_1.21.11.jar: OK
 total 2084
--rw-r--r-- 1 runner runner 2130169 Dec 24 20:30 Xaeros_Minimap_25.3.0_Fabric_1.21.11.jar
+-rw-r--r-- 1 runner runner 2130169 Dec 24 20:33 Xaeros_Minimap_25.3.0_Fabric_1.21.11.jar
 Paper: https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
-[20:30:37 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
-[20:30:37 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 105ms.
+[20:33:43 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
+[20:33:43 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 70ms.
  - MinimapBlock (1.0.0)
-[20:30:45 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
-[20:30:47 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0
+[20:33:50 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
+[20:33:51 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0

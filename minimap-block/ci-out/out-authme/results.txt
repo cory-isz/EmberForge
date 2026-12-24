@@ -1,0 +1,5 @@
+mod xaerolib 1.8.5
+mod xaerominimap 26.6.2
+mod xaeroworldmap 1.47.2
+== Plugin off: how the mods behave by themselves
+FAILED: joined
