@@ -4,46 +4,42 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :ingame-panel:classes
 > Task :ingame-panel:jar
 > Task :ingame-panel:assemble
+> Task :ingame-panel:compileTestJava
+> Task :ingame-panel:processTestResources NO-SOURCE
+> Task :ingame-panel:testClasses
 
-> Task :ingame-panel:compileTestJava FAILED
-/home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:80: error: cannot access PluginMessageListener
-        assertEquals("GravesX-4.9.jar", IngamePanel.safeJarName("GravesX-4.9.jar"));
-                                                   ^
-  class file for org.bukkit.plugin.messaging.PluginMessageListener not found
-/home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:81: error: cannot access Listener
-        assertEquals("evil.jar", IngamePanel.safeJarName("../../evil.jar"));
-                                            ^
-  class file for org.bukkit.event.Listener not found
-/home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:82: error: cannot access JavaPlugin
-        assertEquals("a_b.jar", IngamePanel.safeJarName("a%20b"));
-                                           ^
-  class file for org.bukkit.plugin.java.JavaPlugin not found
-3 errors
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798078803003.json
+> Task :ingame-panel:test FAILED
+
+HelpersTest > masksAndRestoresSecrets() PASSED
+
+HelpersTest > jarNamesAreSafe() PASSED
+
+HelpersTest > protoRejectsBadLength() PASSED
+
+HelpersTest > protoRoundTrip() PASSED
+
+HelpersTest > pathsStayInside(Path) FAILED
+    org.opentest4j.AssertionFailedError: expected: <null> but was: </tmp/junit-1570320637793034691/server/tmp/junit-1570320637793034691/secret.txt>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+        at app//org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+        at app//org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:30)
+        at app//org.junit.jupiter.api.Assertions.assertNull(Assertions.java:279)
+        at app//emberforge.ingamepanel.HelpersTest.pathsStayInside(HelpersTest.java:69)
+
+5 tests completed, 1 failed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798078986577.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/EmberForge/EmberForge/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':ingame-panel:compileTestJava'.
-> Compilation failed; see the compiler output below.
-  /home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:80: error: cannot access PluginMessageListener
-          assertEquals("GravesX-4.9.jar", IngamePanel.safeJarName("GravesX-4.9.jar"));
-                                                     ^
-    class file for org.bukkit.plugin.messaging.PluginMessageListener not found
-  /home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:81: error: cannot access Listener
-          assertEquals("evil.jar", IngamePanel.safeJarName("../../evil.jar"));
-                                              ^
-    class file for org.bukkit.event.Listener not found
-  /home/runner/work/EmberForge/EmberForge/ingame-panel/src/test/java/emberforge/ingamepanel/HelpersTest.java:82: error: cannot access JavaPlugin
-          assertEquals("a_b.jar", IngamePanel.safeJarName("a%20b"));
-                                             ^
-    class file for org.bukkit.plugin.java.JavaPlugin not found
-  3 errors
+Execution failed for task ':ingame-panel:test'.
+> There were failing tests. See the report at: file:///home/runner/work/EmberForge/EmberForge/ingame-panel/build/reports/tests/test/index.html
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
@@ -52,5 +48,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 18s
-4 actionable tasks: 4 executed
+BUILD FAILED in 13s
+5 actionable tasks: 5 executed
