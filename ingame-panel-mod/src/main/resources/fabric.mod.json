@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ingamepanel",
+  "version": "${version}",
+  "name": "Ingame Panel",
+  "description": "A server control panel inside the game: console, files, plugins, players and server info. Needs the IngamePanel plugin on the server and staff permission.",
+  "authors": ["Emberforge"],
+  "license": "ARR",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["emberforge.ingamepanel.client.PanelClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

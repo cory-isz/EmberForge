@@ -1,0 +1,91 @@
+name: Ingame Panel
+
+on:
+  push:
+    branches: [ingame-panel]
+    paths: ['ingame-panel-mod/**', 'ingame-panel/**', '.github/workflows/ingame-panel.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ingame-panel
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+
+      - name: Pick Fabric versions for 1.21.11
+        working-directory: ingame-panel-mod
+        run: |
+          if grep -q '^# pinned' gradle.properties; then echo "pinned"; exit 0; fi
+          MC=1.21.11
+          LOADER=$(curl -fsSL https://meta.fabricmc.net/v2/versions/loader/$MC | jq -r '.[0].loader.version')
+          YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/$MC | jq -r '.[0].version')
+          FAPI=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE "<version>[^<]*\+$MC</version>" | sed -E 's#</?version>##g' | tail -1)
+          LOOM=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -oE '<release>[^<]*' | sed 's#<release>##')
+          echo "loader=$LOADER yarn=$YARN fapi=$FAPI loom=$LOOM"
+          sed -i "s#^yarn_mappings=.*#yarn_mappings=$YARN#; s#^loader_version=.*#loader_version=$LOADER#; s#^fabric_version=.*#fabric_version=$FAPI#; s#^loom_version=.*#loom_version=$LOOM#" gradle.properties
+          cat gradle.properties
+
+      - name: Build the mod
+        working-directory: ingame-panel-mod
+        run: |
+          mkdir -p ci-out
+          gradle build --stacktrace --console=plain > ci-out/mod-build.log 2>&1 && echo OK > ci-out/mod-status || echo FAILED > ci-out/mod-status
+          tail -60 ci-out/mod-build.log
+          cp gradle.properties ci-out/gradle.properties.used
+          rm -f ci-out/*.jar
+          cp build/libs/*.jar ci-out/ 2>/dev/null || true
+
+      - name: Dump Minecraft and Fabric API signatures
+        working-directory: ingame-panel-mod
+        run: |
+          JAR=""
+          for j in $(find .gradle ~/.gradle/caches -name '*.jar' -path '*minecraft*' 2>/dev/null); do
+            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/gui/screen/Screen.class'; then JAR="$j"; break; fi
+          done
+          echo "named jar: $JAR" > ci-out/api.txt
+          if [ -n "$JAR" ]; then
+            for c in net.minecraft.client.gui.screen.Screen net.minecraft.client.gui.DrawContext \
+              net.minecraft.client.gui.widget.ClickableWidget net.minecraft.client.gui.widget.PressableWidget \
+              net.minecraft.client.gui.widget.ButtonWidget net.minecraft.client.gui.widget.TextFieldWidget \
+              'net.minecraft.client.gui.widget.EditBoxWidget' 'net.minecraft.client.gui.widget.EditBoxWidget$Builder' \
+              net.minecraft.client.input.KeyInput net.minecraft.client.option.KeyBinding 'net.minecraft.client.option.KeyBinding$Category' \
+              net.minecraft.client.font.TextRenderer net.minecraft.network.codec.PacketCodec; do
+              echo "=== $c" >> ci-out/api.txt
+              javap -p -cp "$JAR" "$c" >> ci-out/api.txt 2>&1 || true
+            done
+          fi
+          for j in $(find ~/.gradle/caches -name 'fabric-networking-api-v1*.jar' -o -name 'fabric-key-binding-api-v1*.jar' -o -name 'fabric-command-api-v2*.jar' 2>/dev/null | grep -v sources | head -5); do
+            echo "=== jar $j" >> ci-out/api.txt
+            unzip -l "$j" | grep -E 'api/.*\.class' | awk '{print $4}' | sed 's#\.class##; s#/#.#g' | while read c; do javap -cp "$j" "$c" >> ci-out/api.txt 2>&1; done
+          done
+
+      - name: Build and test the plugin
+        run: |
+          chmod +x gradlew
+          ./gradlew :ingame-panel:build --console=plain > ingame-panel-mod/ci-out/plugin-build.log 2>&1 && echo OK > ingame-panel-mod/ci-out/plugin-status || echo FAILED > ingame-panel-mod/ci-out/plugin-status
+          tail -30 ingame-panel-mod/ci-out/plugin-build.log
+          cp ingame-panel/build/libs/*.jar ingame-panel-mod/ci-out/ 2>/dev/null || true
+
+      - name: Save results to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add -f ingame-panel-mod/ci-out
+          git commit -m "Ingame Panel CI results [skip ci]" || exit 0
+          for n in 1 2 3; do git pull --rebase origin ingame-panel && git push origin HEAD:ingame-panel && break; sleep 5; done

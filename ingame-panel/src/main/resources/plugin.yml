@@ -1,0 +1,44 @@
+name: IngamePanel
+version: '${version}'
+main: emberforge.ingamepanel.IngamePanel
+api-version: '1.21'
+description: Server side of the Ingame Panel mod - console, files, plugins and players from inside the game, for staff only.
+author: Emberforge
+softdepend: [AuthMe]
+permissions:
+  ingamepanel.use:
+    description: Open the panel at all
+    default: op
+  ingamepanel.console:
+    description: See the console and run commands as console
+    default: op
+  ingamepanel.files:
+    description: Browse and read server files
+    default: op
+  ingamepanel.files.edit:
+    description: Save changes to server files
+    default: op
+  ingamepanel.files.delete:
+    description: Delete server files
+    default: op
+  ingamepanel.plugins:
+    description: List, turn off, delete and download plugin jars
+    default: op
+  ingamepanel.players:
+    description: Op, deop, kick, ban, whitelist and gamemode
+    default: op
+  ingamepanel.server:
+    description: Server info, whitelist switch, save and stop
+    default: op
+  ingamepanel.*:
+    description: Everything in the panel
+    default: op
+    children:
+      ingamepanel.use: true
+      ingamepanel.console: true
+      ingamepanel.files: true
+      ingamepanel.files.edit: true
+      ingamepanel.files.delete: true
+      ingamepanel.plugins: true
+      ingamepanel.players: true
+      ingamepanel.server: true
