@@ -1,9 +1,9 @@
 xaeroworldmap-fabric-1.21.11-1.47.2.jar: OK
 total 1440
--rw-r--r-- 1 runner runner 1473335 Dec 24 20:39 xaeroworldmap-fabric-1.21.11-1.47.2.jar
+-rw-r--r-- 1 runner runner 1473335 Dec 24 20:44 xaeroworldmap-fabric-1.21.11-1.47.2.jar
 Paper: https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
-[20:39:28 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
-[20:39:28 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 73ms.
+[20:44:31 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
+[20:44:31 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 100ms.
  - MinimapBlock (1.0.0)
-[20:39:34 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
-[20:39:36 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0
+[20:44:39 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
+[20:44:41 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0

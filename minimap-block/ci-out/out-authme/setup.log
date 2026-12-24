@@ -1,27 +1,27 @@
 xaerominimap-fabric-1.21.11-26.6.2.jar: OK
 xaeroworldmap-fabric-1.21.11-1.47.2.jar: OK
 total 3596
--rw-r--r-- 1 runner runner 2204205 Dec 24 20:39 xaerominimap-fabric-1.21.11-26.6.2.jar
--rw-r--r-- 1 runner runner 1473335 Dec 24 20:39 xaeroworldmap-fabric-1.21.11-1.47.2.jar
+-rw-r--r-- 1 runner runner 2204205 Dec 24 20:44 xaerominimap-fabric-1.21.11-26.6.2.jar
+-rw-r--r-- 1 runner runner 1473335 Dec 24 20:44 xaeroworldmap-fabric-1.21.11-1.47.2.jar
 https://github.com/AuthMe/AuthMeReloaded/releases/download/6.1.0/AuthMe-6.1.0-Paper.jar
 Paper: https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
-[20:39:27 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
-[20:39:27 INFO]: [PluginRemapper] Remapping plugin 'plugins/AuthMe.jar'...
-[20:39:27 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 124ms.
-[20:39:27 INFO]: [PluginRemapper] Done remapping plugin 'plugins/AuthMe.jar' in 296ms.
+[20:44:33 INFO]: [PluginRemapper] Remapping plugin 'plugins/AuthMe.jar'...
+[20:44:33 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
+[20:44:33 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 157ms.
+[20:44:33 INFO]: [PluginRemapper] Done remapping plugin 'plugins/AuthMe.jar' in 269ms.
  - AuthMe (6.1.0-b2795), MinimapBlock (1.0.0)
-[20:39:33 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/ch/jalu/injector/1.0/injector-1.0.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javax/inject/javax.inject/1/javax.inject-1.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javax/annotation/javax.annotation-api/1.3.1/javax.annotation-api-1.3.1.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/net/ricecode/string-similarity/1.0.0/string-similarity-1.0.0.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/maxmind/geoip2/geoip2/5.2.0/geoip2-5.2.0.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/maxmind/db/maxmind-db/4.1.0/maxmind-db-4.1.0.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-databind/2.22.1/jackson-databind-2.22.1.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.1/jackson-datatype-jsr310-2.22.1.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-core/2.22.1/jackson-core-2.22.1.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javatar/javatar/2.5/javatar-2.5.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/org/apache/commons/commons-email/1.6.0/commons-email-1.6.0.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/sun/mail/jakarta.mail/1.6.7/jakarta.mail-1.6.7.jar
-[20:39:37 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/sun/activation/jakarta.activation/1.2.1/jakarta.activation-1.2.1.jar
+[20:44:39 INFO]: [SpigotLibraryLoader] [AuthMe] Loading 15 libraries... please wait
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/ch/jalu/injector/1.0/injector-1.0.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javax/inject/javax.inject/1/javax.inject-1.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javax/annotation/javax.annotation-api/1.3.1/javax.annotation-api-1.3.1.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/net/ricecode/string-similarity/1.0.0/string-similarity-1.0.0.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/maxmind/geoip2/geoip2/5.2.0/geoip2-5.2.0.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/maxmind/db/maxmind-db/4.1.0/maxmind-db-4.1.0.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-databind/2.22.1/jackson-databind-2.22.1.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.22.1/jackson-datatype-jsr310-2.22.1.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-core/2.22.1/jackson-core-2.22.1.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/javatar/javatar/2.5/javatar-2.5.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/org/apache/commons/commons-email/1.6.0/commons-email-1.6.0.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/sun/mail/jakarta.mail/1.6.7/jakarta.mail-1.6.7.jar
+[20:44:43 INFO]: [SpigotLibraryLoader] [AuthMe] Loaded library /tmp/paper/libraries/com/sun/activation/jakarta.activation/1.2.1/jakarta.activation-1.2.1.jar

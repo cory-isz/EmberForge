@@ -1,18 +1,18 @@
 xaerominimap-fabric-1.21.11-26.6.2.jar: OK
 xaeroworldmap-fabric-1.21.11-1.47.2.jar: OK
 total 3596
--rw-r--r-- 1 runner runner 2204205 Dec 24 20:39 xaerominimap-fabric-1.21.11-26.6.2.jar
--rw-r--r-- 1 runner runner 1473335 Dec 24 20:39 xaeroworldmap-fabric-1.21.11-1.47.2.jar
+-rw-r--r-- 1 runner runner 2204205 Dec 24 20:44 xaerominimap-fabric-1.21.11-26.6.2.jar
+-rw-r--r-- 1 runner runner 1473335 Dec 24 20:44 xaeroworldmap-fabric-1.21.11-1.47.2.jar
 https://github.com/turikhay/MapModCompanion/releases/download/v0.10.0/MapModCompanion.jar
 Paper: https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
-[20:39:27 INFO]: [PluginRemapper] Remapping plugin 'plugins/MapModCompanion.jar'...
-[20:39:27 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
-[20:39:27 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 114ms.
-[20:39:27 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MapModCompanion.jar' in 130ms.
+[20:44:19 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
+[20:44:19 INFO]: [PluginRemapper] Remapping plugin 'plugins/MapModCompanion.jar'...
+[20:44:19 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 122ms.
+[20:44:19 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MapModCompanion.jar' in 132ms.
  - MapModCompanion (0.10.0), MinimapBlock (1.0.0)
-[20:39:33 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
-[20:39:33 INFO]: [MapModCompanion] Loading server plugin MapModCompanion v0.10.0
-[20:39:35 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0
-[20:39:35 INFO]: [MapModCompanion] Enabling MapModCompanion v0.10.0
-[20:39:35 INFO]: [MapModCompanion] ProtocolLib handler will not be available (missing dependency)
-[20:39:35 INFO]: [MapModCompanion] world_id handler will not be available (couldn't register incoming plugin channel: world_id (can be safely ignored on 1.13+))
+[20:44:25 INFO]: [MapModCompanion] Loading server plugin MapModCompanion v0.10.0
+[20:44:25 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
+[20:44:26 INFO]: [MapModCompanion] Enabling MapModCompanion v0.10.0
+[20:44:26 INFO]: [MapModCompanion] ProtocolLib handler will not be available (missing dependency)
+[20:44:26 INFO]: [MapModCompanion] world_id handler will not be available (couldn't register incoming plugin channel: world_id (can be safely ignored on 1.13+))
+[20:44:26 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0

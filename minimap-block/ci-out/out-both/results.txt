@@ -1,5 +1,5 @@
-mod xaerominimap 26.6.2
 mod xaerolib 1.8.5
+mod xaerominimap 26.6.2
 mod xaeroworldmap 1.47.2
 == Plugin off: how the mods behave by themselves
 ok: joined
@@ -19,10 +19,10 @@ ok: still off in the Nether with the plugin
 ok: still off back in the Overworld with the plugin
 ok: still off after dying and respawning with the plugin
 ok: World Map opens (7-map-after-travel): xaero.map.gui.GuiMap
-[20:41:01 INFO]: XTest was killed
-[20:41:01 INFO]: Killed XTest
-[20:41:09 INFO]: Hiding the minimap: on. When detected: log.
-[20:41:09 INFO]: XTest: Minimap and World Map
+[20:46:55 INFO]: Teleported XTest to 0.500000, -60.000000, 0.500000
+[20:47:00 INFO]: Killed XTest
+[20:47:09 INFO]: Hiding the minimap: on. When detected: log.
+[20:47:09 INFO]: XTest: Minimap and World Map
 ok: /minimapblock status names the right mods
 ok: hide-minimap: false and a reload brings the minimap back at once
 ok: and hide-minimap: true turns it off again

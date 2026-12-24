@@ -15,10 +15,10 @@ ok: minimap is off after joining
 ok: still off in the Nether with the plugin
 ok: still off back in the Overworld with the plugin
 ok: still off after dying and respawning with the plugin
-[20:41:39 INFO]: XTest was killed
-[20:41:39 INFO]: Killed XTest
-[20:41:43 INFO]: Hiding the minimap: on. When detected: log.
-[20:41:43 INFO]: XTest: Minimap
+[20:46:55 INFO]: XTest was killed
+[20:46:55 INFO]: Killed XTest
+[20:46:59 INFO]: Hiding the minimap: on. When detected: log.
+[20:46:59 INFO]: XTest: Minimap
 ok: /minimapblock status names the right mods
 ok: hide-minimap: false and a reload brings the minimap back at once
 ok: and hide-minimap: true turns it off again

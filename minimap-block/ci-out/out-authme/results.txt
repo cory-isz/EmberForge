@@ -1,7 +1,35 @@
-mod xaeroworldmap 1.47.2
 mod xaerolib 1.8.5
 mod xaerominimap 26.6.2
+mod xaeroworldmap 1.47.2
 == Plugin off: how the mods behave by themselves
 ok: joined
 before the AuthMe login, minimap off: false
-FAILED: AuthMe login works
+ok: AuthMe login works
+ok: minimap works before anything is sent
+code in the action bar turns the minimap off: false
+ok: the reset code brings it back
+ok: code as a chat message turns the minimap off
+ok: still off in the Nether with one code only
+ok: still off back in the Overworld with one code only
+ok: still off after dying and respawning with one code only
+ok: World Map opens (3-map-plugin-off): xaero.map.gui.GuiMap
+== Plugin on (default config)
+ok: joined
+before the AuthMe login, minimap off: true
+ok: AuthMe login works
+ok: minimap is off after joining
+ok: World Map opens (5-map-plugin-on): xaero.map.gui.GuiMap
+ok: still off in the Nether with the plugin
+ok: still off back in the Overworld with the plugin
+ok: still off after dying and respawning with the plugin
+ok: World Map opens (7-map-after-travel): xaero.map.gui.GuiMap
+[20:47:39 INFO]: XTest was killed
+[20:47:39 INFO]: Killed XTest
+[20:47:48 INFO]: Hiding the minimap: on. When detected: log.
+[20:47:48 INFO]: XTest: Minimap and World Map
+ok: /minimapblock status names the right mods
+ok: hide-minimap: false and a reload brings the minimap back at once
+ok: and hide-minimap: true turns it off again
+== Kick mode
+ok: a minimap player is kicked
+ALL CHECKS PASSED

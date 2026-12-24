@@ -16,15 +16,15 @@
 		at knot//com.sun.jna.Native.extractFromResourcePath(Native.java:1141)
 		at knot//com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297)
 		... 12 more
-[20:40:40] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, xaerolib, xaerominimap
-[20:40:40] [Render thread/INFO] (XaeroMinimap) Loading Xaero's Minimap - Stage 2/2
-[20:40:40] [Render thread/WARN] (MinimapLogs) io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
-[20:40:40] [Render thread/INFO] (MinimapLogs) Registered player tracker system: minimap_synced
-[20:40:40] [Render thread/INFO] (XaeroLib) Loading XaeroLib common 2/2!
-[20:40:40] [Render thread/INFO] (XaeroLib) Loading XaeroLib client 2/2!
-[20:40:40] [Worker-Main-3/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
-[20:40:40] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
-[20:40:41] [Worker-Main-3/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[20:46:02] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, xaerolib, xaerominimap
+[20:46:02] [Render thread/INFO] (XaeroMinimap) Loading Xaero's Minimap - Stage 2/2
+[20:46:02] [Render thread/WARN] (MinimapLogs) io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[20:46:02] [Render thread/INFO] (MinimapLogs) Registered player tracker system: minimap_synced
+[20:46:02] [Render thread/INFO] (XaeroLib) Loading XaeroLib common 2/2!
+[20:46:02] [Render thread/INFO] (XaeroLib) Loading XaeroLib client 2/2!
+[20:46:02] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[20:46:02] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[20:46:03] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
 ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
@@ -41,7 +41,7 @@ ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
 ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
 ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
-[20:40:42] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+[20:46:04] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
 
 java.lang.IllegalStateException: Failed to open OpenAL device
 	at knot//net.minecraft.client.sound.SoundEngine.openDeviceOrFallback(SoundEngine.java:292)
@@ -61,34 +61,34 @@ java.lang.IllegalStateException: Failed to open OpenAL device
 	at knot//net.minecraft.client.MinecraftClient.render(MinecraftClient.java:1339)
 	at knot//net.minecraft.client.MinecraftClient.run$mixinextras$wrapped$288(MinecraftClient.java:966)
 	at knot//net.minecraft.client.MinecraftClient.mixinextras$bridge$run$mixinextras$wrapped$288$289(MinecraftClient.java)
-	at knot//net.minecraft.client.MinecraftClient.wrapMethod$zfm000$fabric-client-gametest-api-v1$onRun(MinecraftClient.java:5664)
+	at knot//net.minecraft.client.MinecraftClient.wrapMethod$bbe000$fabric-client-gametest-api-v1$onRun(MinecraftClient.java:8164)
 	at knot//net.minecraft.client.MinecraftClient.run(MinecraftClient.java)
 	at knot//net.minecraft.client.main.Main.main(Main.java:250)
 	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
 	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
 	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
 	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
-[20:40:42] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
-[20:40:43] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
-[20:40:44] [IO-Worker-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
-[20:40:46] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] mod xaerolib 1.8.5
-[20:40:46] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] mod xaerominimap 26.6.2
-[20:40:46] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Plugin off: how the mods behave by themselves
-[20:40:47] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
-[20:40:47] [Download-2/ERROR] (Minecraft) Failed to retrieve profile key pair
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 2048x1024x0 minecraft:textures/atlas/armor_trims.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/beds.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/signs.png-atlas
+[20:46:04] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[20:46:05] [IO-Worker-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[20:46:07] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] mod xaerolib 1.8.5
+[20:46:07] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] mod xaerominimap 26.6.2
+[20:46:07] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Plugin off: how the mods behave by themselves
+[20:46:08] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
+[20:46:08] [Download-1/ERROR] (Minecraft) Failed to retrieve profile key pair
 
 com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
@@ -100,57 +100,57 @@ com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[20:40:50] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
-[20:40:50] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
-[20:40:50] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
-[20:40:50] [Render thread/INFO] (Minecraft) Loaded 2 advancements
-[20:40:50] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:40:50] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:40:51] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
-[20:40:51] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
-[20:40:51] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
-[20:40:52] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
-[20:40:52] [Render thread/INFO] (MinimapLogs) Reloading radar icon resources...
-[20:40:52] [Render thread/INFO] (MinimapLogs) Reloaded radar icon resources!
-[20:40:52] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[20:40:52] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
-[20:40:53] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[20:40:53] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
-[20:40:54] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
-[20:40:55] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
-[20:40:55] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
-[20:40:59] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: joined
-[20:40:59] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: minimap works before anything is sent
-[20:40:59] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
-[20:40:59] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
-[20:41:00] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] code in the action bar turns the minimap off: false
-[20:41:00] [Render thread/INFO] (Minecraft) [System] [CHAT] §r§e§s§e§t§x§a§e§r§o
-[20:41:01] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: the reset code brings it back
-[20:41:01] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
-[20:41:02] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: code as a chat message turns the minimap off
-[20:41:02] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest has made the advancement [We Need to Go Deeper]
-[20:41:02] [Render thread/INFO] (Minecraft) Loaded 29 advancements
-[20:41:02] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:03] [Render thread/INFO] (Minecraft) Loaded 29 advancements
-[20:41:08] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off in the Nether with one code only
-[20:41:08] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:13] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off back in the Overworld with one code only
-[20:41:13] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest was killed
-[20:41:14] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:17] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off after dying and respawning with one code only
-[20:41:17] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
-[20:41:17] [Render thread/WARN] (Minecraft) Client disconnected with reason: done
-[20:41:17] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
-[20:41:17] [Render thread/ERROR] (Minecraft) @ Render
-[20:41:17] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
-[20:41:18] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Plugin on (default config)
-[20:41:19] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
-[20:41:19] [Download-2/ERROR] (Minecraft) Failed to retrieve profile key pair
+[20:46:11] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
+[20:46:11] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
+[20:46:11] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
+[20:46:11] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[20:46:11] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:11] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:11] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[20:46:11] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[20:46:12] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[20:46:12] [Render thread/INFO] (MinimapLogs) Reloading radar icon resources...
+[20:46:12] [Render thread/INFO] (MinimapLogs) Reloaded radar icon resources!
+[20:46:12] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[20:46:12] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[20:46:12] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[20:46:12] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[20:46:13] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
+[20:46:14] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
+[20:46:18] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: joined
+[20:46:18] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: minimap works before anything is sent
+[20:46:19] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[20:46:19] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[20:46:20] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] code in the action bar turns the minimap off: false
+[20:46:20] [Render thread/INFO] (Minecraft) [System] [CHAT] §r§e§s§e§t§x§a§e§r§o
+[20:46:21] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: the reset code brings it back
+[20:46:21] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
+[20:46:22] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: code as a chat message turns the minimap off
+[20:46:22] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest has made the advancement [We Need to Go Deeper]
+[20:46:22] [Render thread/INFO] (Minecraft) Loaded 29 advancements
+[20:46:22] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:22] [Render thread/INFO] (Minecraft) Loaded 29 advancements
+[20:46:27] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off in the Nether with one code only
+[20:46:27] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:32] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off back in the Overworld with one code only
+[20:46:32] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest was killed
+[20:46:33] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:36] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off after dying and respawning with one code only
+[20:46:36] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
+[20:46:36] [Render thread/WARN] (Minecraft) Client disconnected with reason: done
+[20:46:36] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[20:46:36] [Render thread/ERROR] (Minecraft) @ Render
+[20:46:36] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[20:46:37] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Plugin on (default config)
+[20:46:38] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
+[20:46:38] [Download-1/ERROR] (Minecraft) Failed to retrieve profile key pair
 
 com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
@@ -162,45 +162,45 @@ com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[20:41:19] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
-[20:41:19] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
-[20:41:19] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
-[20:41:19] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
-[20:41:19] [Render thread/INFO] (Minecraft) Loaded 29 advancements
-[20:41:19] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:19] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:25] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: joined
-[20:41:25] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: minimap is off after joining
-[20:41:26] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:32] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
-[20:41:34] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off in the Nether with the plugin
-[20:41:34] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:39] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off back in the Overworld with the plugin
-[20:41:39] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest was killed
-[20:41:40] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:43] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off after dying and respawning with the plugin
-[20:41:43] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] [20:41:39 INFO]: XTest was killed
-[20:41:39 INFO]: Killed XTest
-[20:41:43 INFO]: Hiding the minimap: on. When detected: log.
-[20:41:43 INFO]: XTest: Minimap
-[20:41:43] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: /minimapblock status names the right mods
-[20:41:44] [Render thread/INFO] (Minecraft) [System] [CHAT] §r§e§s§e§t§x§a§e§r§o
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
-[20:41:44] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
-[20:41:45] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: hide-minimap: false and a reload brings the minimap back at once
-[20:41:46] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
-[20:41:47] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: and hide-minimap: true turns it off again
-[20:41:47] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
-[20:41:47] [Render thread/WARN] (Minecraft) Client disconnected with reason: done
-[20:41:48] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Kick mode
-[20:41:49] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
-[20:41:49] [Download-2/ERROR] (Minecraft) Failed to retrieve profile key pair
+[20:46:39] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
+[20:46:39] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
+[20:46:39] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
+[20:46:39] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
+[20:46:39] [Render thread/INFO] (Minecraft) Loaded 29 advancements
+[20:46:39] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:39] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:45] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: joined
+[20:46:45] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: minimap is off after joining
+[20:46:45] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:49] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[20:46:50] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off in the Nether with the plugin
+[20:46:50] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:55] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off back in the Overworld with the plugin
+[20:46:55] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest was killed
+[20:46:56] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:46:59] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: still off after dying and respawning with the plugin
+[20:47:00] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] [20:46:55 INFO]: XTest was killed
+[20:46:55 INFO]: Killed XTest
+[20:46:59 INFO]: Hiding the minimap: on. When detected: log.
+[20:46:59 INFO]: XTest: Minimap
+[20:47:00] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: /minimapblock status names the right mods
+[20:47:01] [Render thread/INFO] (Minecraft) [System] [CHAT] §r§e§s§e§t§x§a§e§r§o
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 192!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 384!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 768!
+[20:47:01] [Render thread/INFO] (XaeroLib) Resized a dynamic immediate buffer to 1536!
+[20:47:02] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: hide-minimap: false and a reload brings the minimap back at once
+[20:47:03] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
+[20:47:04] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: and hide-minimap: true turns it off again
+[20:47:04] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
+[20:47:04] [Render thread/WARN] (Minecraft) Client disconnected with reason: done
+[20:47:05] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] == Kick mode
+[20:47:06] [Render thread/INFO] (Minecraft) Connecting to 127.0.0.1, 25565
+[20:47:06] [Download-1/ERROR] (Minecraft) Failed to retrieve profile key pair
 
 com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:103)
@@ -212,20 +212,20 @@ com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1474)
-[20:41:50] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
-[20:41:50] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
-[20:41:50] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
-[20:41:50] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
-[20:41:50] [Render thread/INFO] (Minecraft) Loaded 29 advancements
-[20:41:50] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:50] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
-[20:41:50] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
-[20:41:50] [Render thread/WARN] (Minecraft) Client disconnected with reason: Xaero's Minimap isn't allowed here. Remove it and rejoin. Xaero's World Map is fine.
-[20:41:56] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: a minimap player is kicked
-[20:41:58] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ALL CHECKS PASSED
-[20:41:58] [Render thread/INFO] (Minecraft) Stopping!
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798144766495.json
+[20:47:06] [Render thread/INFO] (MinimapLogs) Minimap required item set to nothing.
+[20:47:06] [Render thread/INFO] (MinimapLogs) New Xaero hud session initialized!
+[20:47:06] [Render thread/INFO] (Minecraft) [System] [CHAT] §n§o§m§i§n§i§m§a§p
+[20:47:06] [Render thread/INFO] (Minecraft) [System] [CHAT] XTest joined the game
+[20:47:06] [Render thread/INFO] (Minecraft) Loaded 29 advancements
+[20:47:06] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:47:06] [Render thread/WARN] (XaeroLib) Server side doesn't have XaeroLib installed! Resetting.
+[20:47:06] [Render thread/INFO] (MinimapLogs) Xaero hud session finalized.
+[20:47:06] [Render thread/WARN] (Minecraft) Client disconnected with reason: Xaero's Minimap isn't allowed here. Remove it and rejoin. Xaero's World Map is fine.
+[20:47:12] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ok: a minimap player is kicked
+[20:47:14] [Test thread/INFO] (Minecraft) [STDOUT]: [XaeroTest] ALL CHECKS PASSED
+[20:47:14] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798145091889.json
 
-BUILD SUCCESSFUL in 2m 41s
+BUILD SUCCESSFUL in 2m 33s
 9 actionable tasks: 8 executed, 1 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

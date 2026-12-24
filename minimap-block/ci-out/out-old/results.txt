@@ -6,3 +6,22 @@ ok: minimap works before anything is sent
 code in the action bar turns the minimap off: false
 ok: the reset code brings it back
 ok: code as a chat message turns the minimap off
+ok: still off in the Nether with one code only
+ok: still off back in the Overworld with one code only
+ok: still off after dying and respawning with one code only
+== Plugin on (default config)
+ok: joined
+ok: minimap is off after joining
+ok: still off in the Nether with the plugin
+ok: still off back in the Overworld with the plugin
+ok: still off after dying and respawning with the plugin
+[20:47:01 INFO]: XTest was killed
+[20:47:01 INFO]: Killed XTest
+[20:47:05 INFO]: Hiding the minimap: on. When detected: log.
+[20:47:05 INFO]: XTest: Minimap
+ok: /minimapblock status names the right mods
+ok: hide-minimap: false and a reload brings the minimap back at once
+ok: and hide-minimap: true turns it off again
+== Kick mode
+ok: a minimap player is kicked
+ALL CHECKS PASSED
