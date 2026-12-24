@@ -2,7 +2,7 @@ name: Ingame Panel
 
 on:
   push:
-    branches: [ingame-panel]
+    branches: [ingame-panel, ingame-panel-gray-orange]
     paths: ['ingame-panel-mod/**', 'ingame-panel/**', '.github/workflows/ingame-panel.yml']
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ingame-panel
+  group: ingame-panel-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -137,4 +137,4 @@ jobs:
           git add -f ingame-panel-mod/ci-out
           git commit -m "Ingame Panel CI results [skip ci]" || exit 0
           git stash -u || true
-          for n in 1 2 3; do git pull --rebase origin ingame-panel && git push origin HEAD:ingame-panel && break; sleep 5; done
+          for n in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

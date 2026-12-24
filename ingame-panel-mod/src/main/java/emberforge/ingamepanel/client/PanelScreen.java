@@ -279,7 +279,7 @@ public final class PanelScreen extends Screen {
         }
         if (consoleScroll > 0) {
             String more = "Scrolled up " + consoleScroll + " lines";
-            ctx.drawText(textRenderer, more, conX + conW - 6 - textRenderer.getWidth(more), conY + 4, Theme.VIOLET, false);
+            ctx.drawText(textRenderer, more, conX + conW - 6 - textRenderer.getWidth(more), conY + 4, Theme.HIGHLIGHT, false);
         }
     }
 
@@ -299,7 +299,7 @@ public final class PanelScreen extends Screen {
         }).enabled(!atRoot));
         addDrawableChild(new FlatButton(cx + cw - 60, cy, 60, 16, "Refresh", FlatButton.Style.NORMAL,
                 b -> PanelNet.listDir(PanelState.dirPath)));
-        label(x + 46, cy + 4, "/" + PanelState.dirPath, Theme.VIOLET);
+        label(x + 46, cy + 4, "/" + PanelState.dirPath, Theme.HIGHLIGHT);
 
         int top = cy + 22;
         int rows = Math.max(1, (cy + ch - top) / (ROW_H + 1));
@@ -318,7 +318,7 @@ public final class PanelScreen extends Screen {
                     FlatButton.Style.ROW, b -> {
                         if (e.dir()) PanelNet.listDir(path);
                         else PanelNet.readFile(path);
-                    }).right(right, Theme.MUTED).color(e.dir() ? Theme.VIOLET : Theme.TEXT));
+                    }).right(right, Theme.MUTED).color(e.dir() ? Theme.HIGHLIGHT : Theme.TEXT));
             if (canDelete && !e.dir()) {
                 String key = "del:" + path;
                 addDrawableChild(new FlatButton(cx + cw - delW, y, delW, ROW_H, confirming(key) ? "Sure?" : "Delete",
@@ -359,7 +359,7 @@ public final class PanelScreen extends Screen {
             }));
         }
         label(cx + 50, cy + 4, textRenderer.trimToWidth(path + (PanelState.fileEditable ? "" : "  (read only)"),
-                Math.max(0, rightX - cx - 56)), Theme.VIOLET);
+                Math.max(0, rightX - cx - 56)), Theme.HIGHLIGHT);
 
         editor = EditBoxWidget.builder()
                 .x(cx)
@@ -448,10 +448,10 @@ public final class PanelScreen extends Screen {
                 Math.max(PanelState.ops.size(), PanelState.bans.size()));
         listScroll = clampScroll(listScroll, longest, rows);
 
-        label(cx, top, "Online (" + PanelState.online.size() + ")", Theme.VIOLET);
-        label(cx + (colW + 4), top, "Whitelist (" + PanelState.whitelist.size() + (PanelState.whitelistOn ? ", on)" : ", off)"), Theme.VIOLET);
-        label(cx + (colW + 4) * 2, top, "Ops (" + PanelState.ops.size() + ")", Theme.VIOLET);
-        label(cx + (colW + 4) * 3, top, "Banned (" + PanelState.bans.size() + ")", Theme.VIOLET);
+        label(cx, top, "Online (" + PanelState.online.size() + ")", Theme.HIGHLIGHT);
+        label(cx + (colW + 4), top, "Whitelist (" + PanelState.whitelist.size() + (PanelState.whitelistOn ? ", on)" : ", off)"), Theme.HIGHLIGHT);
+        label(cx + (colW + 4) * 2, top, "Ops (" + PanelState.ops.size() + ")", Theme.HIGHLIGHT);
+        label(cx + (colW + 4) * 3, top, "Banned (" + PanelState.bans.size() + ")", Theme.HIGHLIGHT);
         int y0 = top + 12;
         for (int k = 0; k < rows; k++) {
             int i = listScroll + k;
@@ -631,7 +631,7 @@ public final class PanelScreen extends Screen {
     }
 
     private void drawOverlay(DrawContext ctx) {
-        ctx.drawText(textRenderer, "Ingame Panel", 8, 7, Theme.VIOLET, false);
+        ctx.drawText(textRenderer, "Ingame Panel", 8, 7, Theme.HIGHLIGHT, false);
         String state;
         int stateColor;
         if (!PanelNet.canTalk()) { state = "Plugin not found"; stateColor = Theme.BAD; }
