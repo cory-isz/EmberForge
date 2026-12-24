@@ -59,7 +59,7 @@ jobs:
           sudo apt-get install -y -qq xvfb > /dev/null
           xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --console=plain > ci-out/gametest.log 2>&1 && echo OK > ci-out/gametest-status || echo FAILED > ci-out/gametest-status
           grep -E "ERROR|Exception|FAILED|failed|passed" ci-out/gametest.log | head -40 || true
-          find . -path ./ci-out -prune -o -name 'panel-*.png' -print -exec cp {} ci-out/ \;
+          find . -path ./ci-out -prune -o -name '*.png' -path '*screenshots*' -print -exec cp {} ci-out/ \;
 
       - name: Dump Minecraft and Fabric API signatures
         working-directory: ingame-panel-mod
