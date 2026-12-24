@@ -1,0 +1,26 @@
+name: Check Enchant Limiter
+on: { push: { branches: [enchant-limiter-check] } }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - name: Read the jar
+        run: |
+          mkdir -p /tmp/el && cd /tmp/el
+          curl -fsSL -A "plugin-check" -o el.jar "https://cdn.modrinth.com/data/tqvW76I7/versions/NK6tZ2rl/EnchantLimiter-1.0.1.jar"
+          curl -fsSL -o cfr.jar https://repo.maven.apache.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar
+          echo "@@INFO"; stat -c %s el.jar; sha256sum el.jar; unzip -l el.jar
+          mkdir x && unzip -q el.jar -d x
+          for f in x/*.yml; do echo "@@$f"; cat "$f"; done
+          echo "@@SRC"; java -jar cfr.jar el.jar --silent true
+      - name: Boot Paper with both plugins
+        run: |
+          ingame-panel-mod/ci/start-paper.sh ingame-panel-mod/ci-out/IngamePanel-1.1.0.jar /tmp/el/el.jar > /dev/null
+          cd /tmp/paper; echo "enchantlimiter reload" > in; sleep 3; echo stop > in; sleep 12
+          echo "@@FILES"; find plugins/EnchantLimiter -type f | while read f; do echo "@@$f"; cat "$f"; done
+          echo "@@LOG"; cat paper.log
