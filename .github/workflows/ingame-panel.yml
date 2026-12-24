@@ -93,8 +93,7 @@ jobs:
           grep -q '"name": "Steve"' /tmp/paper/whitelist.json || OK=0
           grep -E "ERROR.*IngamePanel|IngamePanel.*(Error|Exception)" /tmp/paper/paper.log && OK=0
           grep -q "All file tool checks passed" ingame-panel-mod/ci-out/gametest.log || OK=0
-          ls -A /tmp/paper/plugins/IngamePanel/uploads
-          [ -z "$(ls -A /tmp/paper/plugins/IngamePanel/uploads)" ] || OK=0
+          [ -z "$(ls -A /tmp/paper/plugins/IngamePanel/uploads 2>&1)" ] || OK=0
           [ $OK = 1 ] && echo OK > ingame-panel-mod/ci-out/paper-status || echo FAILED > ingame-panel-mod/ci-out/paper-status
           cat ingame-panel-mod/ci-out/paper-status
 
@@ -145,8 +144,8 @@ jobs:
         with:
           distribution: temurin
           java-version: |
-            25
             21
+            25
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
@@ -163,7 +162,7 @@ jobs:
           SERVER_JAVA="$JAVA_HOME_25_X64/bin/java" ingame-panel-mod/ci/start-paper.sh "$JAR"
       - name: Use the old mod
         if: matrix.old == 'mod'
-        run: git checkout $OLD -- ingame-panel-mod/src ingame-panel-mod/gradle.properties && git diff --cached --stat && rm -f ingame-panel-mod/src/main/java/emberforge/ingamepanel/client/Uploader.java
+        run: rm -rf ingame-panel-mod/src && git checkout $OLD -- ingame-panel-mod/src ingame-panel-mod/gradle.properties && git diff --cached --stat
       - name: Join and use the panel
         working-directory: ingame-panel-mod
         env:

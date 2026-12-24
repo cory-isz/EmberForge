@@ -107,7 +107,7 @@ final class FileToolsTest {
         expect(context, false, "itself", () -> PanelNet.delete("plugins/" + own));
         expect(context, false, "keep its name", () -> PanelNet.rename("plugins", "plugins2"));
         expect(context, false, "is loaded", () -> PanelNet.rename("world", "world2"));
-        expect(context, false, "is loaded", () -> PanelNet.rename("world/level.dat", "x.dat"));
+        expect(context, false, "is loaded", () -> PanelNet.rename("world/session.lock", "x.lock"));
 
         // Upload: a big binary file arrives byte for byte.
         open(context, "plugins/Test");
@@ -156,7 +156,7 @@ final class FileToolsTest {
         expect(context, false, "64 MB limit", () -> Uploader.add("plugins/Test", List.of(huge)));
         expect(context, false, "isn't there", () -> Uploader.add("plugins/Test/out", List.of(a)));
         expect(context, false, "isn't there", () -> Uploader.add("../..", List.of(a)));
-        Path level = io(() -> Files.writeString(pc.resolve("level.dat"), "x"));
+        Path level = io(() -> Files.writeString(pc.resolve("session.lock"), "x"));
         expect(context, false, "is loaded", () -> Uploader.add("world", List.of(level)));
         Path self = io(() -> Files.writeString(pc.resolve(own), "x"));
         expect(context, false, "itself", () -> Uploader.add("plugins", List.of(self)));
