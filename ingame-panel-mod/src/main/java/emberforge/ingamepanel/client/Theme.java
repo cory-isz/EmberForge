@@ -17,8 +17,8 @@ public final class Theme {
     public static final int NAV_PICKED = 0xFF3A2A1C;
     public static final int BUTTON = 0xFF2B2B2B;
     public static final int BUTTON_HOT = 0xFF3D3D3D;
-    public static final int ACCENT = 0xFFC2570C;
-    public static final int ACCENT_HOT = 0xFFD9640F;
+    public static final int ACCENT = 0xFFB04C08;
+    public static final int ACCENT_HOT = 0xFFC2570C;
     public static final int DANGER_BG = 0xFF3A1818;
     public static final int DANGER_HOT = 0xFF5C2222;
     public static final int TEXT = 0xFFEDEDED;
