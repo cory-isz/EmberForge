@@ -47,4 +47,6 @@ fabricApi {
 // The live test joins a local offline-mode server under this name.
 loom.runs.matching { it.name == 'clientGameTest' }.configureEach {
     programArgs '--username', 'PanelTest'
+    // Joining a separate server process needs the test harness's packet syncing off.
+    vmArg '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
 }
