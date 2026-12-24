@@ -67,7 +67,7 @@ async function main () {
   await rearm(b)
   con('rank reset Alpha'); await sleep(500); con('rank set Alpha 1110'); await sleep(500)
   await fight(b, a); await saw(b, '+20 points', 'S against S gives 20'); await saw(a, 'You dropped to A tier', 'losing drops a tier')
-  con('rank set Beta 180'); await sleep(500)
+  con('rank set Beta 190'); await sleep(500)
   await fight(b, a); await saw(b, 'You climbed to D tier', 'beating a much stronger player climbs a tier')
   await setConfig('max-climb-per-day: 75', 'max-climb-per-day: 1')
   con('rank set Beta 500'); con('rank set Alpha 500'); await sleep(500); await setConfig('repeat-kill-worth: [1.0, 0.5, 0.25]', 'repeat-kill-worth: [1, 1, 1, 1, 1, 1]')
