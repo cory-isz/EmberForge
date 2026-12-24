@@ -1,1088 +1,715 @@
 named jar: .gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-630a80a23b/1.21.11-net.fabricmc.yarn.1_21_11.1.21.11+build.6-v2/minecraft-merged-630a80a23b-1.21.11-net.fabricmc.yarn.1_21_11.1.21.11+build.6-v2.jar
-=== net.minecraft.client.gui.screen.Screen
-Compiled from "Screen.java"
-public abstract class net.minecraft.client.gui.screen.Screen extends net.minecraft.client.gui.AbstractParentElement implements net.minecraft.client.gui.Drawable {
-  private static final org.slf4j.Logger LOGGER;
-  private static final net.minecraft.text.Text SCREEN_USAGE_TEXT;
-  public static final net.minecraft.util.Identifier MENU_BACKGROUND_TEXTURE;
-  public static final net.minecraft.util.Identifier HEADER_SEPARATOR_TEXTURE;
-  public static final net.minecraft.util.Identifier FOOTER_SEPARATOR_TEXTURE;
-  private static final net.minecraft.util.Identifier INWORLD_MENU_BACKGROUND_TEXTURE;
-  public static final net.minecraft.util.Identifier INWORLD_HEADER_SEPARATOR_TEXTURE;
-  public static final net.minecraft.util.Identifier INWORLD_FOOTER_SEPARATOR_TEXTURE;
-  protected static final float field_60460;
-  protected final net.minecraft.text.Text title;
-  private final java.util.List<net.minecraft.client.gui.Element> children;
-  private final java.util.List<net.minecraft.client.gui.Selectable> selectables;
-  protected final net.minecraft.client.MinecraftClient client;
-  private boolean screenInitialized;
-  public int width;
-  public int height;
-  private final java.util.List<net.minecraft.client.gui.Drawable> drawables;
-  protected final net.minecraft.client.font.TextRenderer textRenderer;
-  private static final long SCREEN_INIT_NARRATION_DELAY;
-  private static final long NARRATOR_MODE_CHANGE_DELAY;
-  private static final long MOUSE_MOVE_NARRATION_DELAY;
-  private static final long MOUSE_PRESS_SCROLL_NARRATION_DELAY;
-  private static final long KEY_PRESS_NARRATION_DELAY;
-  private final net.minecraft.client.gui.screen.narration.ScreenNarrator narrator;
-  private long elementNarrationStartTime;
-  private long screenNarrationStartTime;
-  protected net.minecraft.client.gui.widget.CyclingButtonWidget<net.minecraft.client.option.NarratorMode> narratorToggleButton;
-  private net.minecraft.client.gui.Selectable selected;
-  protected final java.util.concurrent.Executor executor;
-  protected net.minecraft.client.gui.screen.Screen(net.minecraft.text.Text);
-  protected net.minecraft.client.gui.screen.Screen(net.minecraft.client.MinecraftClient, net.minecraft.client.font.TextRenderer, net.minecraft.text.Text);
-  public net.minecraft.text.Text getTitle();
-  public net.minecraft.text.Text getNarratedTitle();
-  public final void renderWithTooltip(net.minecraft.client.gui.DrawContext, int, int, float);
-  public void render(net.minecraft.client.gui.DrawContext, int, int, float);
-  public boolean keyPressed(net.minecraft.client.input.KeyInput);
-  private net.minecraft.client.gui.navigation.GuiNavigation$Tab getTabNavigation(boolean);
-  private net.minecraft.client.gui.navigation.GuiNavigation$Arrow getArrowNavigation(net.minecraft.client.gui.navigation.NavigationDirection);
-  protected void setInitialFocus();
-  protected void setInitialFocus(net.minecraft.client.gui.Element);
-  public void blur();
-  protected void switchFocus(net.minecraft.client.gui.navigation.GuiNavigationPath);
-  public boolean shouldCloseOnEsc();
-  public void close();
-  protected <T extends net.minecraft.client.gui.Element & net.minecraft.client.gui.Drawable & net.minecraft.client.gui.Selectable> T addDrawableChild(T);
-  protected <T extends net.minecraft.client.gui.Drawable> T addDrawable(T);
-  protected <T extends net.minecraft.client.gui.Element & net.minecraft.client.gui.Selectable> T addSelectableChild(T);
-  protected void remove(net.minecraft.client.gui.Element);
-  protected void clearChildren();
-  public static java.util.List<net.minecraft.text.Text> getTooltipFromItem(net.minecraft.client.MinecraftClient, net.minecraft.item.ItemStack);
-  protected void insertText(java.lang.String, boolean);
-  protected static void handleClickEvent(net.minecraft.text.ClickEvent, net.minecraft.client.MinecraftClient, net.minecraft.client.gui.screen.Screen);
-  protected static void handleBasicClickEvent(net.minecraft.text.ClickEvent, net.minecraft.client.MinecraftClient, net.minecraft.client.gui.screen.Screen);
-  protected static boolean handleOpenUri(net.minecraft.client.MinecraftClient, net.minecraft.client.gui.screen.Screen, java.net.URI);
-  protected static void handleRunCommand(net.minecraft.client.network.ClientPlayerEntity, java.lang.String, net.minecraft.client.gui.screen.Screen);
-  public final void init(int, int);
-  protected void clearAndInit();
-  protected void setWidgetAlpha(float);
-  public java.util.List<? extends net.minecraft.client.gui.Element> children();
-  protected void init();
+=== net.minecraft.client.gui.screen.multiplayer.ConnectScreen
+Compiled from "ConnectScreen.java"
+public class net.minecraft.client.gui.screen.multiplayer.ConnectScreen extends net.minecraft.client.gui.screen.Screen {
+  private static final java.util.concurrent.atomic.AtomicInteger CONNECTOR_THREADS_COUNT;
+  static final org.slf4j.Logger LOGGER;
+  private static final long NARRATOR_INTERVAL;
+  public static final net.minecraft.text.Text ABORTED_TEXT;
+  public static final net.minecraft.text.Text UNKNOWN_HOST_TEXT;
+  volatile net.minecraft.network.ClientConnection connection;
+  io.netty.channel.ChannelFuture future;
+  volatile boolean connectingCancelled;
+  final net.minecraft.client.gui.screen.Screen parent;
+  private net.minecraft.text.Text status;
+  private long lastNarrationTime;
+  final net.minecraft.text.Text failureErrorMessage;
+  private net.minecraft.client.gui.screen.multiplayer.ConnectScreen(net.minecraft.client.gui.screen.Screen, net.minecraft.text.Text);
+  public static void connect(net.minecraft.client.gui.screen.Screen, net.minecraft.client.MinecraftClient, net.minecraft.client.network.ServerAddress, net.minecraft.client.network.ServerInfo, boolean, net.minecraft.client.network.CookieStorage);
+  private void connect(net.minecraft.client.MinecraftClient, net.minecraft.client.network.ServerAddress, net.minecraft.client.network.ServerInfo, net.minecraft.client.network.CookieStorage);
+  private void setStatus(net.minecraft.text.Text);
   public void tick();
-  public void removed();
-  public void onDisplayed();
-  public void renderBackground(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected void applyBlur(net.minecraft.client.gui.DrawContext);
-  protected void renderPanoramaBackground(net.minecraft.client.gui.DrawContext, float);
-  protected void renderDarkening(net.minecraft.client.gui.DrawContext);
-  protected void renderDarkening(net.minecraft.client.gui.DrawContext, int, int, int, int);
-  public static void renderBackgroundTexture(net.minecraft.client.gui.DrawContext, net.minecraft.util.Identifier, int, int, float, float, int, int);
-  public void renderInGameBackground(net.minecraft.client.gui.DrawContext);
-  public boolean shouldPause();
-  public boolean deferSubtitles();
-  protected boolean allowRotatingPanorama();
-  public boolean keepOpenThroughPortal();
-  protected void refreshWidgetPositions();
-  public void resize(int, int);
-  public void addCrashReportSection(net.minecraft.util.crash.CrashReport);
-  protected boolean isValidCharacterForName(java.lang.String, int, int);
-  public boolean isMouseOver(double, double);
-  public void onFilesDropped(java.util.List<java.nio.file.Path>);
-  private void setScreenNarrationDelay(long, boolean);
-  private void setElementNarrationDelay(long);
-  private void setElementNarrationStartTime(long);
-  public void applyMouseMoveNarratorDelay();
-  public void applyMousePressScrollNarratorDelay();
-  public void applyKeyPressNarratorDelay();
-  private boolean isNarratorActive();
-  public void updateNarrator();
-  public void narrateScreenIfNarrationEnabled(boolean);
-  private void narrateScreen(boolean);
-  protected boolean hasUsageText();
-  protected void addScreenNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  protected void addElementNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  protected net.minecraft.text.Text getUsageNarrationText();
-  public static net.minecraft.client.gui.screen.Screen$SelectedElementNarrationData findSelectedElementData(java.util.List<? extends net.minecraft.client.gui.Selectable>, net.minecraft.client.gui.Selectable);
-  public void refreshNarrator(boolean);
-  public net.minecraft.client.font.TextRenderer getTextRenderer();
-  public boolean showsStatusEffects();
-  public boolean canInterruptOtherScreen();
-  public net.minecraft.client.gui.ScreenRect getNavigationFocus();
-  public net.minecraft.sound.MusicSound getMusic();
-  private static java.util.stream.Stream method_65517(net.minecraft.client.gui.Selectable);
-  private java.lang.String method_65026() throws java.lang.Exception;
-  private static void method_71845(java.net.URI, net.minecraft.client.MinecraftClient, net.minecraft.client.gui.screen.Screen, boolean);
-  private void method_75366(net.minecraft.client.MinecraftClient, java.lang.Runnable);
-  private void method_75367(net.minecraft.client.MinecraftClient, java.lang.Runnable);
+  public boolean shouldCloseOnEsc();
+  protected void init();
+  public void render(net.minecraft.client.gui.DrawContext, int, int, float);
+  private void method_19800(net.minecraft.client.gui.widget.ButtonWidget);
   static {};
 }
-=== net.minecraft.client.gui.DrawContext
-Compiled from "DrawContext.java"
-public class net.minecraft.client.gui.DrawContext {
-  private static final int BACKGROUND_MARGIN;
-  final net.minecraft.client.MinecraftClient client;
-  private final org.joml.Matrix3x2fStack matrices;
-  public final net.minecraft.client.gui.DrawContext$ScissorStack scissorStack;
-  private final net.minecraft.client.texture.SpriteHolder spriteHolder;
-  private final net.minecraft.client.texture.SpriteAtlasTexture spriteAtlasTexture;
-  public final net.minecraft.client.gui.render.state.GuiRenderState state;
-  private net.minecraft.client.gui.cursor.Cursor cursor;
-  final int mouseX;
-  final int mouseY;
-  private java.lang.Runnable tooltipDrawer;
-  net.minecraft.text.Style hoverStyle;
-  net.minecraft.text.Style clickStyle;
-  private net.minecraft.client.gui.DrawContext(net.minecraft.client.MinecraftClient, org.joml.Matrix3x2fStack, net.minecraft.client.gui.render.state.GuiRenderState, int, int);
-  public net.minecraft.client.gui.DrawContext(net.minecraft.client.MinecraftClient, net.minecraft.client.gui.render.state.GuiRenderState, int, int);
-  public void setCursor(net.minecraft.client.gui.cursor.Cursor);
-  public void applyCursorTo(net.minecraft.client.util.Window);
-  public int getScaledWindowWidth();
-  public int getScaledWindowHeight();
-  public void createNewRootLayer();
-  public void applyBlur();
-  public org.joml.Matrix3x2fStack getMatrices();
-  public void drawHorizontalLine(int, int, int, int);
-  public void drawVerticalLine(int, int, int, int);
-  public void enableScissor(int, int, int, int);
-  public void disableScissor();
-  public boolean scissorContains(int, int);
-  public void fill(int, int, int, int, int);
-  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, int, int, int, int, int);
-  public void fillGradient(int, int, int, int, int, int);
-  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.TextureSetup, int, int, int, int);
-  private void fill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.TextureSetup, int, int, int, int, int, java.lang.Integer);
-  public void drawSelection(int, int, int, int, boolean);
-  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int);
-  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int);
-  public void drawCenteredTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int);
-  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int);
-  public void drawText(net.minecraft.client.font.TextRenderer, java.lang.String, int, int, int, boolean);
-  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int);
-  public void drawText(net.minecraft.client.font.TextRenderer, net.minecraft.text.OrderedText, int, int, int, boolean);
-  public void drawTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int);
-  public void drawText(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int, boolean);
-  public void drawWrappedTextWithShadow(net.minecraft.client.font.TextRenderer, net.minecraft.text.StringVisitable, int, int, int, int);
-  public void drawWrappedText(net.minecraft.client.font.TextRenderer, net.minecraft.text.StringVisitable, int, int, int, int, boolean);
-  public void drawTextWithBackground(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, int, int);
-  public void drawStrokedRectangle(int, int, int, int, int);
-  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int);
-  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, float);
-  private static net.minecraft.client.texture.Scaling getScaling(net.minecraft.client.texture.Sprite);
-  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int);
-  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int, int, int, int);
-  public void drawGuiTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, int, int, int, int, int);
-  public void drawSpriteStretched(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int);
-  public void drawSpriteStretched(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int);
-  private void drawSpriteRegion(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int);
-  private void drawSpriteNineSliced(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, net.minecraft.client.texture.Scaling$NineSlice, int, int, int, int, int);
-  private void drawInnerSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Scaling$NineSlice, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int, int, int);
-  private void drawSpriteTiled(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.texture.Sprite, int, int, int, int, int, int, int, int, int, int, int);
-  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int);
-  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int);
-  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int, int);
-  public void drawTexture(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, float, float, int, int, int, int, int, int, int);
-  public void drawTexturedQuad(net.minecraft.util.Identifier, int, int, int, int, float, float, float, float);
-  private void drawTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.util.Identifier, int, int, int, int, float, float, float, float, int);
-  private void drawTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, net.minecraft.client.gl.GpuSampler, int, int, int, int, float, float, float, float, int);
-  private void drawTiledTexturedQuad(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, net.minecraft.client.gl.GpuSampler, int, int, int, int, int, int, float, float, float, float, int);
-  public void drawItem(net.minecraft.item.ItemStack, int, int);
-  public void drawItem(net.minecraft.item.ItemStack, int, int, int);
-  public void drawItemWithoutEntity(net.minecraft.item.ItemStack, int, int);
-  public void drawItemWithoutEntity(net.minecraft.item.ItemStack, int, int, int);
-  public void drawItem(net.minecraft.entity.LivingEntity, net.minecraft.item.ItemStack, int, int, int);
-  private void drawItem(net.minecraft.entity.LivingEntity, net.minecraft.world.World, net.minecraft.item.ItemStack, int, int, int);
-  public void drawStackOverlay(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int);
-  public void drawStackOverlay(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int, java.lang.String);
-  public void drawTooltip(net.minecraft.text.Text, int, int);
-  public void drawTooltip(java.util.List<net.minecraft.text.OrderedText>, int, int);
-  public void drawItemTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, java.util.Optional<net.minecraft.item.tooltip.TooltipData>, int, int);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, java.util.Optional<net.minecraft.item.tooltip.TooltipData>, int, int, net.minecraft.util.Identifier);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, net.minecraft.text.Text, int, int, net.minecraft.util.Identifier);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, int, int);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.Text>, int, int, net.minecraft.util.Identifier);
-  public void drawOrderedTooltip(net.minecraft.client.font.TextRenderer, java.util.List<? extends net.minecraft.text.OrderedText>, int, int);
-  public void drawOrderedTooltip(net.minecraft.client.font.TextRenderer, java.util.List<? extends net.minecraft.text.OrderedText>, int, int, net.minecraft.util.Identifier);
-  public void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.text.OrderedText>, net.minecraft.client.gui.tooltip.TooltipPositioner, int, int, boolean);
-  private void drawTooltip(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.client.gui.tooltip.TooltipComponent>, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier, boolean);
-  public void drawTooltipImmediately(net.minecraft.client.font.TextRenderer, java.util.List<net.minecraft.client.gui.tooltip.TooltipComponent>, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier);
-  public void drawDeferredElements();
-  private void drawItemBar(net.minecraft.item.ItemStack, int, int);
-  private void drawStackCount(net.minecraft.client.font.TextRenderer, net.minecraft.item.ItemStack, int, int, java.lang.String);
-  private void drawCooldownProgress(net.minecraft.item.ItemStack, int, int);
-  public void drawHoverEvent(net.minecraft.client.font.TextRenderer, net.minecraft.text.Style, int, int);
-  public void drawMap(net.minecraft.client.render.MapRenderState);
-  public void addEntity(net.minecraft.client.render.entity.state.EntityRenderState, float, org.joml.Vector3f, org.joml.Quaternionf, org.joml.Quaternionf, int, int, int, int);
-  public void addPlayerSkin(net.minecraft.client.render.entity.model.PlayerEntityModel, net.minecraft.util.Identifier, float, float, float, float, int, int, int, int);
-  public void addBookModel(net.minecraft.client.render.entity.model.BookModel, net.minecraft.util.Identifier, float, float, float, int, int, int, int);
-  public void addBannerResult(net.minecraft.client.render.block.entity.model.BannerFlagBlockModel, net.minecraft.util.DyeColor, net.minecraft.component.type.BannerPatternsComponent, int, int, int, int);
-  public void addSign(net.minecraft.client.model.Model$SinglePartModel, float, net.minecraft.block.WoodType, int, int, int, int);
-  public void addProfilerChart(java.util.List<net.minecraft.util.profiler.ProfilerTiming>, int, int, int, int);
-  public net.minecraft.client.texture.Sprite getSprite(net.minecraft.client.util.SpriteIdentifier);
-  public net.minecraft.client.font.DrawnTextConsumer getHoverListener(net.minecraft.client.gui.widget.ClickableWidget, net.minecraft.client.gui.DrawContext$HoverType);
-  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer();
-  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer(net.minecraft.client.gui.DrawContext$HoverType);
-  public net.minecraft.client.font.DrawnTextConsumer getTextConsumer(net.minecraft.client.gui.DrawContext$HoverType, java.util.function.Consumer<net.minecraft.text.Style>);
-  private net.minecraft.client.font.DrawnTextConsumer$Transformation getTransformationForCurrentState(float);
-  private void method_71277(net.minecraft.client.font.TextRenderer, java.util.List, int, int, net.minecraft.client.gui.tooltip.TooltipPositioner, net.minecraft.util.Identifier);
-  private static void method_71275(java.util.List, net.minecraft.item.tooltip.TooltipData);
-  private static java.lang.String method_57708(net.minecraft.item.ItemStack) throws java.lang.Exception;
-  private static java.lang.String method_51449(net.minecraft.item.ItemStack) throws java.lang.Exception;
-  private static java.lang.String method_51451(net.minecraft.item.ItemStack) throws java.lang.Exception;
-}
-=== net.minecraft.client.gui.widget.ClickableWidget
-Compiled from "ClickableWidget.java"
-public abstract class net.minecraft.client.gui.widget.ClickableWidget implements net.minecraft.client.gui.Drawable,net.minecraft.client.gui.Element,net.minecraft.client.gui.widget.Widget,net.minecraft.client.gui.Selectable {
-  protected int width;
-  protected int height;
-  private int x;
-  private int y;
-  protected net.minecraft.text.Text message;
-  protected boolean hovered;
-  public boolean active;
-  public boolean visible;
-  protected float alpha;
-  private int navigationOrder;
-  private boolean focused;
-  private final net.minecraft.client.gui.tooltip.TooltipState tooltip;
-  public net.minecraft.client.gui.widget.ClickableWidget(int, int, int, int, net.minecraft.text.Text);
-  public int getHeight();
-  public final void render(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected void setCursor(net.minecraft.client.gui.DrawContext);
-  public void setTooltip(net.minecraft.client.gui.tooltip.Tooltip);
-  public void setTooltipDelay(java.time.Duration);
-  protected net.minecraft.text.MutableText getNarrationMessage();
-  public static net.minecraft.text.MutableText getNarrationMessage(net.minecraft.text.Text);
-  protected abstract void renderWidget(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected void drawTextWithMargin(net.minecraft.client.font.DrawnTextConsumer, net.minecraft.text.Text, int);
-  public void onClick(net.minecraft.client.gui.Click, boolean);
-  public void onRelease(net.minecraft.client.gui.Click);
-  protected void onDrag(net.minecraft.client.gui.Click, double, double);
-  public boolean mouseClicked(net.minecraft.client.gui.Click, boolean);
-  public boolean mouseReleased(net.minecraft.client.gui.Click);
-  protected boolean isValidClickButton(net.minecraft.client.input.MouseInput);
-  public boolean mouseDragged(net.minecraft.client.gui.Click, double, double);
-  public net.minecraft.client.gui.navigation.GuiNavigationPath getNavigationPath(net.minecraft.client.gui.navigation.GuiNavigation);
-  public boolean isMouseOver(double, double);
-  public void playDownSound(net.minecraft.client.sound.SoundManager);
-  public static void playClickSound(net.minecraft.client.sound.SoundManager);
-  public int getWidth();
-  public void setWidth(int);
-  public void setHeight(int);
-  public void setAlpha(float);
-  public float getAlpha();
-  public void setMessage(net.minecraft.text.Text);
-  public net.minecraft.text.Text getMessage();
-  public boolean isFocused();
-  public boolean isHovered();
-  public boolean isSelected();
-  public boolean isInteractable();
-  public void setFocused(boolean);
-  public net.minecraft.client.gui.Selectable$SelectionType getType();
-  public final void appendNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  protected abstract void appendClickableNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  protected void appendDefaultNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  public int getX();
-  public void setX(int);
-  public int getY();
-  public void setY(int);
-  public int getRight();
-  public int getBottom();
-  public void forEachChild(java.util.function.Consumer<net.minecraft.client.gui.widget.ClickableWidget>);
-  public void setDimensions(int, int);
-  public net.minecraft.client.gui.ScreenRect getNavigationFocus();
-  private boolean isInBounds(double, double);
-  public void setDimensionsAndPosition(int, int, int, int);
-  public int getNavigationOrder();
-  public void setNavigationOrder(int);
-}
-=== net.minecraft.client.gui.widget.PressableWidget
-Compiled from "PressableWidget.java"
-public abstract class net.minecraft.client.gui.widget.PressableWidget extends net.minecraft.client.gui.widget.ClickableWidget$InactivityIndicatingWidget {
-  protected static final int field_43050;
-  private static final net.minecraft.client.gui.screen.ButtonTextures TEXTURES;
-  private java.util.function.Supplier<java.lang.Boolean> focusOverride;
-  public net.minecraft.client.gui.widget.PressableWidget(int, int, int, int, net.minecraft.text.Text);
-  public abstract void onPress(net.minecraft.client.input.AbstractInput);
-  protected final void renderWidget(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected abstract void drawIcon(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected void drawLabel(net.minecraft.client.font.DrawnTextConsumer);
-  protected final void drawButton(net.minecraft.client.gui.DrawContext);
-  public void onClick(net.minecraft.client.gui.Click, boolean);
-  public boolean keyPressed(net.minecraft.client.input.KeyInput);
-  public void setFocusOverride(java.util.function.Supplier<java.lang.Boolean>);
+=== net.minecraft.client.network.ServerInfo
+Compiled from "ServerInfo.java"
+public class net.minecraft.client.network.ServerInfo {
+  private static final org.slf4j.Logger LOGGER;
+  private static final int MAX_FAVICON_SIZE;
+  public java.lang.String name;
+  public java.lang.String address;
+  public net.minecraft.text.Text playerCountLabel;
+  public net.minecraft.text.Text label;
+  public net.minecraft.server.ServerMetadata$Players players;
+  public long ping;
+  public int protocolVersion;
+  public net.minecraft.text.Text version;
+  public java.util.List<net.minecraft.text.Text> playerListSummary;
+  private net.minecraft.client.network.ServerInfo$ResourcePackPolicy resourcePackPolicy;
+  private byte[] favicon;
+  private net.minecraft.client.network.ServerInfo$ServerType serverType;
+  private int acceptedCodeOfConduct;
+  private net.minecraft.client.network.ServerInfo$Status status;
+  public net.minecraft.client.network.ServerInfo(java.lang.String, java.lang.String, net.minecraft.client.network.ServerInfo$ServerType);
+  public net.minecraft.nbt.NbtCompound toNbt();
+  public net.minecraft.client.network.ServerInfo$ResourcePackPolicy getResourcePackPolicy();
+  public void setResourcePackPolicy(net.minecraft.client.network.ServerInfo$ResourcePackPolicy);
+  public static net.minecraft.client.network.ServerInfo fromNbt(net.minecraft.nbt.NbtCompound);
+  public byte[] getFavicon();
+  public void setFavicon(byte[]);
+  public boolean isLocal();
+  public boolean isRealm();
+  public net.minecraft.client.network.ServerInfo$ServerType getServerType();
+  public boolean hasAcceptedCodeOfConduct(java.lang.String);
+  public void setAcceptedCodeOfConduct(java.lang.String);
+  public void resetAcceptedCodeOfConduct();
+  public void copyFrom(net.minecraft.client.network.ServerInfo);
+  public void copyWithSettingsFrom(net.minecraft.client.network.ServerInfo);
+  public net.minecraft.client.network.ServerInfo$Status getStatus();
+  public void setStatus(net.minecraft.client.network.ServerInfo$Status);
+  public static byte[] validateFavicon(byte[]);
   static {};
 }
-=== net.minecraft.client.gui.widget.ButtonWidget
-Compiled from "ButtonWidget.java"
-public abstract class net.minecraft.client.gui.widget.ButtonWidget extends net.minecraft.client.gui.widget.PressableWidget {
-  public static final int DEFAULT_WIDTH_SMALL;
-  public static final int DEFAULT_WIDTH;
-  public static final int field_49479;
-  public static final int DEFAULT_HEIGHT;
-  public static final int field_46856;
-  protected static final net.minecraft.client.gui.widget.ButtonWidget$NarrationSupplier DEFAULT_NARRATION_SUPPLIER;
-  protected final net.minecraft.client.gui.widget.ButtonWidget$PressAction onPress;
-  protected final net.minecraft.client.gui.widget.ButtonWidget$NarrationSupplier narrationSupplier;
-  public static net.minecraft.client.gui.widget.ButtonWidget$Builder builder(net.minecraft.text.Text, net.minecraft.client.gui.widget.ButtonWidget$PressAction);
-  protected net.minecraft.client.gui.widget.ButtonWidget(int, int, int, int, net.minecraft.text.Text, net.minecraft.client.gui.widget.ButtonWidget$PressAction, net.minecraft.client.gui.widget.ButtonWidget$NarrationSupplier);
-  public void onPress(net.minecraft.client.input.AbstractInput);
-  protected net.minecraft.text.MutableText getNarrationMessage();
-  public void appendClickableNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  private net.minecraft.text.MutableText method_46428();
-  private static net.minecraft.text.MutableText method_46429(java.util.function.Supplier);
+=== net.minecraft.client.network.ServerAddress
+Compiled from "ServerAddress.java"
+public final class net.minecraft.client.network.ServerAddress {
+  private static final org.slf4j.Logger LOGGER;
+  private final com.google.common.net.HostAndPort hostAndPort;
+  private static final net.minecraft.client.network.ServerAddress INVALID;
+  public net.minecraft.client.network.ServerAddress(java.lang.String, int);
+  private net.minecraft.client.network.ServerAddress(com.google.common.net.HostAndPort);
+  public java.lang.String getAddress();
+  public int getPort();
+  public static net.minecraft.client.network.ServerAddress parse(java.lang.String);
+  public static boolean isValid(java.lang.String);
+  static int portOrDefault(java.lang.String);
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
   static {};
 }
-=== net.minecraft.client.gui.widget.TextFieldWidget
-Compiled from "TextFieldWidget.java"
-public class net.minecraft.client.gui.widget.TextFieldWidget extends net.minecraft.client.gui.widget.ClickableWidget {
-  private static final net.minecraft.client.gui.screen.ButtonTextures TEXTURES;
-  public static final int field_32194;
-  public static final int field_32195;
-  private static final int field_32197;
-  private static final java.lang.String HORIZONTAL_CURSOR;
-  public static final int DEFAULT_EDITABLE_COLOR;
-  public static final net.minecraft.text.Style PLACEHOLDER_STYLE;
-  public static final net.minecraft.text.Style SEARCH_STYLE;
-  private static final int field_45354;
-  private final net.minecraft.client.font.TextRenderer textRenderer;
-  private java.lang.String text;
-  private int maxLength;
-  private boolean drawsBackground;
-  private boolean focusUnlocked;
-  private boolean editable;
-  private boolean centered;
-  private boolean textShadow;
-  private boolean invertSelectionBackground;
-  private int firstCharacterIndex;
-  private int selectionStart;
-  private int selectionEnd;
-  private int editableColor;
-  private int uneditableColor;
-  private java.lang.String suggestion;
-  private java.util.function.Consumer<java.lang.String> changedListener;
-  private java.util.function.Predicate<java.lang.String> textPredicate;
-  private final java.util.List<net.minecraft.client.gui.widget.TextFieldWidget$Formatter> formatters;
-  private net.minecraft.text.Text placeholder;
-  private long lastSwitchFocusTime;
-  private int textX;
-  private int textY;
-  public net.minecraft.client.gui.widget.TextFieldWidget(net.minecraft.client.font.TextRenderer, int, int, net.minecraft.text.Text);
-  public net.minecraft.client.gui.widget.TextFieldWidget(net.minecraft.client.font.TextRenderer, int, int, int, int, net.minecraft.text.Text);
-  public net.minecraft.client.gui.widget.TextFieldWidget(net.minecraft.client.font.TextRenderer, int, int, int, int, net.minecraft.client.gui.widget.TextFieldWidget, net.minecraft.text.Text);
-  public void setChangedListener(java.util.function.Consumer<java.lang.String>);
-  public void addFormatter(net.minecraft.client.gui.widget.TextFieldWidget$Formatter);
-  protected net.minecraft.text.MutableText getNarrationMessage();
-  public void setText(java.lang.String);
-  public java.lang.String getText();
-  public java.lang.String getSelectedText();
-  public void setX(int);
-  public void setY(int);
-  public void setTextPredicate(java.util.function.Predicate<java.lang.String>);
-  public void write(java.lang.String);
-  private void onChanged(java.lang.String);
-  private void erase(int, boolean);
-  public void eraseWords(int);
-  public void eraseCharacters(int);
-  public void eraseCharactersTo(int);
-  public int getWordSkipPosition(int);
-  private int getWordSkipPosition(int, int);
-  private int getWordSkipPosition(int, int, boolean);
-  public void moveCursor(int, boolean);
-  private int getCursorPosWithOffset(int);
-  public void setCursor(int, boolean);
-  public void setSelectionStart(int);
-  public void setCursorToStart(boolean);
-  public void setCursorToEnd(boolean);
-  public boolean keyPressed(net.minecraft.client.input.KeyInput);
-  public boolean isActive();
-  public boolean charTyped(net.minecraft.client.input.CharInput);
-  private int calculateCursorPos(net.minecraft.client.gui.Click);
-  private void selectWord(net.minecraft.client.gui.Click);
-  public void onClick(net.minecraft.client.gui.Click, boolean);
-  protected void onDrag(net.minecraft.client.gui.Click, double, double);
-  public void playDownSound(net.minecraft.client.sound.SoundManager);
-  public void renderWidget(net.minecraft.client.gui.DrawContext, int, int, float);
-  private net.minecraft.text.OrderedText format(java.lang.String, int);
-  private void updateTextPosition();
-  public void setMaxLength(int);
-  private int getMaxLength();
-  public int getCursor();
-  public boolean drawsBackground();
-  public void setDrawsBackground(boolean);
-  public void setEditableColor(int);
-  public void setUneditableColor(int);
-  public void setFocused(boolean);
-  private boolean isEditable();
-  public void setEditable(boolean);
-  private boolean isCentered();
-  public void setCentered(boolean);
-  public void setTextShadow(boolean);
-  public void setInvertSelectionBackground(boolean);
-  public int getInnerWidth();
-  public void setSelectionEnd(int);
-  private void updateFirstCharacterIndex(int);
-  public void setFocusUnlocked(boolean);
-  public boolean isVisible();
-  public void setVisible(boolean);
-  public void setSuggestion(java.lang.String);
-  public int getCharacterX(int);
-  public void appendClickableNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  public void setPlaceholder(net.minecraft.text.Text);
+=== net.minecraft.network.ClientConnection
+Compiled from "ClientConnection.java"
+public class net.minecraft.network.ClientConnection extends io.netty.channel.SimpleChannelInboundHandler<net.minecraft.network.packet.Packet<?>> {
+  private static final float CURRENT_PACKET_COUNTER_WEIGHT;
+  private static final org.slf4j.Logger LOGGER;
+  public static final org.slf4j.Marker NETWORK_MARKER;
+  public static final org.slf4j.Marker NETWORK_PACKETS_MARKER;
+  public static final org.slf4j.Marker PACKET_RECEIVED_MARKER;
+  public static final org.slf4j.Marker PACKET_SENT_MARKER;
+  private static final net.minecraft.network.state.NetworkState<net.minecraft.network.listener.ServerHandshakePacketListener> C2S_HANDSHAKE_STATE;
+  private final net.minecraft.network.NetworkSide side;
+  private volatile boolean duringLogin;
+  private final java.util.Queue<java.util.function.Consumer<net.minecraft.network.ClientConnection>> queuedTasks;
+  private io.netty.channel.Channel channel;
+  private java.net.SocketAddress address;
+  private volatile net.minecraft.network.listener.PacketListener prePlayStateListener;
+  private volatile net.minecraft.network.listener.PacketListener packetListener;
+  private net.minecraft.network.DisconnectionInfo disconnectionInfo;
+  private boolean encrypted;
+  private boolean disconnected;
+  private int packetsReceivedCounter;
+  private int packetsSentCounter;
+  private float averagePacketsReceived;
+  private float averagePacketsSent;
+  private int ticks;
+  private boolean errored;
+  private volatile net.minecraft.network.DisconnectionInfo pendingDisconnectionInfo;
+  net.minecraft.network.handler.PacketSizeLogger packetSizeLogger;
+  public net.minecraft.network.ClientConnection(net.minecraft.network.NetworkSide);
+  public void channelActive(io.netty.channel.ChannelHandlerContext) throws java.lang.Exception;
+  public void channelInactive(io.netty.channel.ChannelHandlerContext);
+  public void exceptionCaught(io.netty.channel.ChannelHandlerContext, java.lang.Throwable);
+  protected void channelRead0(io.netty.channel.ChannelHandlerContext, net.minecraft.network.packet.Packet<?>);
+  private static <T extends net.minecraft.network.listener.PacketListener> void handlePacket(net.minecraft.network.packet.Packet<T>, net.minecraft.network.listener.PacketListener);
+  private void setPacketListener(net.minecraft.network.state.NetworkState<?>, net.minecraft.network.listener.PacketListener);
+  private static void syncUninterruptibly(io.netty.channel.ChannelFuture);
+  public <T extends net.minecraft.network.listener.PacketListener> void transitionInbound(net.minecraft.network.state.NetworkState<T>, T);
+  public void transitionOutbound(net.minecraft.network.state.NetworkState<?>);
+  public void setInitialPacketListener(net.minecraft.network.listener.PacketListener);
+  public void connect(java.lang.String, int, net.minecraft.network.listener.ClientQueryPacketListener);
+  public void connect(java.lang.String, int, net.minecraft.network.listener.ClientLoginPacketListener);
+  public <S extends net.minecraft.network.listener.ServerPacketListener, C extends net.minecraft.network.listener.ClientPacketListener> void connect(java.lang.String, int, net.minecraft.network.state.NetworkState<S>, net.minecraft.network.state.NetworkState<C>, C, boolean);
+  private <S extends net.minecraft.network.listener.ServerPacketListener, C extends net.minecraft.network.listener.ClientPacketListener> void connect(java.lang.String, int, net.minecraft.network.state.NetworkState<S>, net.minecraft.network.state.NetworkState<C>, C, net.minecraft.network.packet.c2s.handshake.ConnectionIntent);
+  public void send(net.minecraft.network.packet.Packet<?>);
+  public void send(net.minecraft.network.packet.Packet<?>, io.netty.channel.ChannelFutureListener);
+  public void send(net.minecraft.network.packet.Packet<?>, io.netty.channel.ChannelFutureListener, boolean);
+  public void submit(java.util.function.Consumer<net.minecraft.network.ClientConnection>);
+  private void sendImmediately(net.minecraft.network.packet.Packet<?>, io.netty.channel.ChannelFutureListener, boolean);
+  private void sendInternal(net.minecraft.network.packet.Packet<?>, io.netty.channel.ChannelFutureListener, boolean);
+  public void flush();
+  private void flushInternal();
+  private void handleQueuedTasks();
+  public void tick();
+  protected void updateStats();
+  public java.net.SocketAddress getAddress();
+  public java.lang.String getAddressAsString(boolean);
+  public void disconnect(net.minecraft.text.Text);
+  public void disconnect(net.minecraft.network.DisconnectionInfo);
+  public boolean isLocal();
+  public net.minecraft.network.NetworkSide getSide();
+  public net.minecraft.network.NetworkSide getOppositeSide();
+  public static net.minecraft.network.ClientConnection connect(java.net.InetSocketAddress, net.minecraft.network.NetworkingBackend, net.minecraft.util.profiler.MultiValueDebugSampleLogImpl);
+  public static io.netty.channel.ChannelFuture connect(java.net.InetSocketAddress, net.minecraft.network.NetworkingBackend, net.minecraft.network.ClientConnection);
+  private static java.lang.String getOutboundHandlerName(boolean);
+  private static java.lang.String getInboundHandlerName(boolean);
+  public void addFlowControlHandler(io.netty.channel.ChannelPipeline);
+  public static void addHandlers(io.netty.channel.ChannelPipeline, net.minecraft.network.NetworkSide, boolean, net.minecraft.network.handler.PacketSizeLogger);
+  private static io.netty.channel.ChannelOutboundHandler getPrepender(boolean);
+  private static io.netty.channel.ChannelInboundHandler getSplitter(net.minecraft.network.handler.PacketSizeLogger, boolean);
+  public static void addLocalValidator(io.netty.channel.ChannelPipeline, net.minecraft.network.NetworkSide);
+  public static net.minecraft.network.ClientConnection connectLocal(java.net.SocketAddress);
+  public void setupEncryption(javax.crypto.Cipher, javax.crypto.Cipher);
+  public boolean isEncrypted();
+  public boolean isOpen();
+  public boolean isChannelAbsent();
+  public net.minecraft.network.listener.PacketListener getPacketListener();
+  public net.minecraft.network.DisconnectionInfo getDisconnectionInfo();
+  public void tryDisableAutoRead();
+  public void setCompressionThreshold(int, boolean);
+  public void handleDisconnection();
+  public float getAveragePacketsReceived();
+  public float getAveragePacketsSent();
+  public void resetPacketSizeLog(net.minecraft.util.profiler.MultiValueDebugSampleLogImpl);
+  protected void channelRead0(io.netty.channel.ChannelHandlerContext, java.lang.Object) throws java.lang.Exception;
+  private static net.minecraft.network.DisconnectionInfo method_52919();
+  private void method_52920();
+  private void method_52917(net.minecraft.network.packet.Packet, io.netty.channel.ChannelFutureListener, boolean);
+  private static void method_52907(net.minecraft.network.packet.Packet, io.netty.channel.ChannelFutureListener, boolean, net.minecraft.network.ClientConnection);
+  private void method_52900(net.minecraft.network.state.NetworkState, net.minecraft.network.listener.ClientPacketListener, java.lang.String, int, net.minecraft.network.packet.c2s.handshake.ConnectionIntent, net.minecraft.network.state.NetworkState, net.minecraft.network.ClientConnection);
+  private void method_56331(boolean, io.netty.channel.ChannelHandlerContext);
+  private static void method_56328(net.minecraft.network.handler.PacketUnbundler, io.netty.channel.ChannelHandlerContext);
+  private static void method_56327(net.minecraft.network.handler.PacketBundler, io.netty.channel.ChannelHandlerContext);
+  private void method_60925(net.minecraft.network.DisconnectionInfo);
+  private static void method_40062(org.slf4j.Marker);
+  private static void method_40063(org.slf4j.Marker);
+  private static void method_40064(org.slf4j.Marker);
   static {};
 }
-=== net.minecraft.client.gui.widget.EditBoxWidget
-Compiled from "EditBoxWidget.java"
-public class net.minecraft.client.gui.widget.EditBoxWidget extends net.minecraft.client.gui.widget.ScrollableTextFieldWidget {
-  private static final int CURSOR_PADDING;
-  private static final int CURSOR_COLOR;
-  private static final java.lang.String UNDERSCORE;
-  private static final int UNFOCUSED_BOX_TEXT_COLOR;
-  private static final int CURSOR_BLINK_INTERVAL;
-  private final net.minecraft.client.font.TextRenderer textRenderer;
-  private final net.minecraft.text.Text placeholder;
-  private final net.minecraft.client.gui.EditBox editBox;
-  private final int textColor;
-  private final boolean textShadow;
-  private final int cursorColor;
-  private long lastSwitchFocusTime;
-  net.minecraft.client.gui.widget.EditBoxWidget(net.minecraft.client.font.TextRenderer, int, int, int, int, net.minecraft.text.Text, net.minecraft.text.Text, int, boolean, int, boolean, boolean);
-  public void setMaxLength(int);
-  public void setMaxLines(int);
-  public void setChangeListener(java.util.function.Consumer<java.lang.String>);
-  public void setText(java.lang.String);
-  public void setText(java.lang.String, boolean);
-  public java.lang.String getText();
-  public void appendClickableNarrations(net.minecraft.client.gui.screen.narration.NarrationMessageBuilder);
-  public void onClick(net.minecraft.client.gui.Click, boolean);
-  protected void onDrag(net.minecraft.client.gui.Click, double, double);
-  public boolean keyPressed(net.minecraft.client.input.KeyInput);
-  public boolean charTyped(net.minecraft.client.input.CharInput);
-  protected void renderContents(net.minecraft.client.gui.DrawContext, int, int, float);
-  protected void renderOverlay(net.minecraft.client.gui.DrawContext);
-  public int getContentsHeight();
-  protected double getDeltaYPerScroll();
-  private void onCursorChange();
-  private void moveCursor(double, double);
-  public void setFocused(boolean);
-  public static net.minecraft.client.gui.widget.EditBoxWidget$Builder builder();
+=== net.minecraft.client.MinecraftClient
+Compiled from "MinecraftClient.java"
+public class net.minecraft.client.MinecraftClient extends net.minecraft.util.thread.ReentrantThreadExecutor<java.lang.Runnable> implements net.minecraft.client.WindowEventHandler {
+  static net.minecraft.client.MinecraftClient instance;
+  private static final org.slf4j.Logger LOGGER;
+  private static final int field_32145;
+  public static final net.minecraft.util.Identifier DEFAULT_FONT_ID;
+  public static final net.minecraft.util.Identifier UNICODE_FONT_ID;
+  public static final net.minecraft.util.Identifier ALT_TEXT_RENDERER_ID;
+  private static final net.minecraft.util.Identifier REGIONAL_COMPLIANCIES_ID;
+  private static final java.util.concurrent.CompletableFuture<net.minecraft.util.Unit> COMPLETED_UNIT_FUTURE;
+  private static final net.minecraft.text.Text SOCIAL_INTERACTIONS_NOT_AVAILABLE;
+  private static final net.minecraft.text.Text SAVING_LEVEL_TEXT;
+  public static final java.lang.String GL_ERROR_DIALOGUE;
+  private final long UNIVERSE;
+  private final java.nio.file.Path resourcePackDir;
+  private final java.util.concurrent.CompletableFuture<com.mojang.authlib.yggdrasil.ProfileResult> gameProfileFuture;
+  private final net.minecraft.client.texture.TextureManager textureManager;
+  private final net.minecraft.client.gl.ShaderLoader shaderLoader;
+  private final com.mojang.datafixers.DataFixer dataFixer;
+  private final net.minecraft.client.util.WindowProvider windowProvider;
+  private final net.minecraft.client.util.Window window;
+  private final net.minecraft.client.render.RenderTickCounter$Dynamic renderTickCounter;
+  private final net.minecraft.client.render.BufferBuilderStorage bufferBuilders;
+  public final net.minecraft.client.render.WorldRenderer worldRenderer;
+  private final net.minecraft.client.render.entity.EntityRenderManager entityRenderManager;
+  private final net.minecraft.client.item.ItemModelManager itemModelManager;
+  private final net.minecraft.client.render.item.ItemRenderer itemRenderer;
+  private final net.minecraft.client.render.MapRenderer mapRenderer;
+  public final net.minecraft.client.particle.ParticleManager particleManager;
+  private final net.minecraft.client.particle.ParticleSpriteManager particleSpriteManager;
+  private final net.minecraft.client.session.Session session;
+  public final net.minecraft.client.font.TextRenderer textRenderer;
+  public final net.minecraft.client.font.TextRenderer advanceValidatingTextRenderer;
+  public final net.minecraft.client.render.GameRenderer gameRenderer;
+  public final net.minecraft.client.gui.hud.InGameHud inGameHud;
+  public final net.minecraft.client.option.GameOptions options;
+  public final net.minecraft.client.gui.hud.debug.DebugHudProfile debugHudEntryList;
+  private final net.minecraft.client.option.HotbarStorage creativeHotbarStorage;
+  public final net.minecraft.client.Mouse mouse;
+  public final net.minecraft.client.Keyboard keyboard;
+  private net.minecraft.client.gui.navigation.GuiNavigationType navigationType;
+  public final java.io.File runDirectory;
+  private final java.lang.String gameVersion;
+  private final java.lang.String versionType;
+  private final java.net.Proxy networkProxy;
+  private final boolean offlineDeveloperMode;
+  private final net.minecraft.world.level.storage.LevelStorage levelStorage;
+  private final boolean isDemo;
+  private final boolean multiplayerEnabled;
+  private final boolean onlineChatEnabled;
+  private final net.minecraft.resource.ReloadableResourceManagerImpl resourceManager;
+  private final net.minecraft.resource.DefaultResourcePack defaultResourcePack;
+  private final net.minecraft.client.resource.server.ServerResourcePackLoader serverResourcePackLoader;
+  private final net.minecraft.resource.ResourcePackManager resourcePackManager;
+  private final net.minecraft.client.resource.language.LanguageManager languageManager;
+  private final net.minecraft.client.color.block.BlockColors blockColors;
+  private final net.minecraft.client.gl.Framebuffer framebuffer;
+  private final net.minecraft.client.util.tracy.TracyFrameCapturer tracyFrameCapturer;
+  private final net.minecraft.client.sound.SoundManager soundManager;
+  private final net.minecraft.client.sound.MusicTracker musicTracker;
+  private final net.minecraft.client.font.FontManager fontManager;
+  private final net.minecraft.client.resource.SplashTextResourceSupplier splashTextLoader;
+  private final net.minecraft.client.resource.VideoWarningManager videoWarningManager;
+  private final net.minecraft.client.resource.PeriodicNotificationManager regionalComplianciesManager;
+  private final com.mojang.authlib.minecraft.UserApiService userApiService;
+  private final java.util.concurrent.CompletableFuture<com.mojang.authlib.minecraft.UserApiService$UserProperties> userPropertiesFuture;
+  private final net.minecraft.client.texture.PlayerSkinProvider skinProvider;
+  private final net.minecraft.client.texture.AtlasManager atlasManager;
+  private final net.minecraft.client.render.model.BakedModelManager bakedModelManager;
+  private final net.minecraft.client.render.block.BlockRenderManager blockRenderManager;
+  private final net.minecraft.client.texture.MapTextureManager mapTextureManager;
+  private final net.minecraft.client.resource.waypoint.WaypointStyleAssetManager waypointStyleAssetManager;
+  private final net.minecraft.client.toast.ToastManager toastManager;
+  private final net.minecraft.client.tutorial.TutorialManager tutorialManager;
+  private final net.minecraft.client.network.SocialInteractionsManager socialInteractionsManager;
+  private final net.minecraft.client.render.block.entity.BlockEntityRenderManager blockEntityRenderManager;
+  private final net.minecraft.client.session.telemetry.TelemetryManager telemetryManager;
+  private final net.minecraft.client.session.ProfileKeys profileKeys;
+  private final net.minecraft.client.realms.RealmsPeriodicCheckers realmsPeriodicCheckers;
+  private final net.minecraft.client.QuickPlayLogger quickPlayLogger;
+  private final net.minecraft.util.ApiServices apiServices;
+  private final net.minecraft.client.texture.PlayerSkinCache playerSkinCache;
+  public net.minecraft.client.network.ClientPlayerInteractionManager interactionManager;
+  public net.minecraft.client.world.ClientWorld world;
+  public net.minecraft.client.network.ClientPlayerEntity player;
+  private net.minecraft.server.integrated.IntegratedServer server;
+  private net.minecraft.network.ClientConnection integratedServerConnection;
+  private boolean integratedServerRunning;
+  private net.minecraft.entity.Entity cameraEntity;
+  public net.minecraft.entity.Entity targetedEntity;
+  public net.minecraft.util.hit.HitResult crosshairTarget;
+  private int itemUseCooldown;
+  public int attackCooldown;
+  private volatile boolean paused;
+  private long lastMetricsSampleTime;
+  private long nextDebugInfoUpdateTime;
+  private int fpsCounter;
+  public boolean skipGameRender;
+  public net.minecraft.client.gui.screen.Screen currentScreen;
+  private net.minecraft.client.gui.screen.Overlay overlay;
+  private boolean disconnecting;
+  java.lang.Thread thread;
+  private volatile boolean running;
+  private java.util.function.Supplier<net.minecraft.util.crash.CrashReport> crashReportSupplier;
+  private static int currentFps;
+  private long renderTime;
+  private final net.minecraft.client.option.InactivityFpsLimiter inactivityFpsLimiter;
+  public boolean wireFrame;
+  public boolean chunkCullingEnabled;
+  private boolean windowFocused;
+  private java.util.concurrent.CompletableFuture<java.lang.Void> resourceReloadFuture;
+  private net.minecraft.client.toast.TutorialToast socialInteractionsToast;
+  private int trackingTick;
+  private final net.minecraft.util.profiler.TickTimeTracker tickTimeTracker;
+  private net.minecraft.util.profiler.Recorder recorder;
+  private final net.minecraft.client.resource.ResourceReloadLogger resourceReloadLogger;
+  private long metricsSampleDuration;
+  private double gpuUtilizationPercentage;
+  private net.minecraft.client.gl.GlTimer$Query currentGlTimerQuery;
+  private final net.minecraft.client.util.NarratorManager narratorManager;
+  private final net.minecraft.client.network.message.MessageHandler messageHandler;
+  private net.minecraft.client.session.report.AbuseReportContext abuseReportContext;
+  private final net.minecraft.client.util.CommandHistoryManager commandHistoryManager;
+  private final net.minecraft.util.path.SymlinkFinder symlinkFinder;
+  private boolean finishedLoading;
+  private final long startTime;
+  private long uptimeInTicks;
+  private final net.minecraft.network.PacketApplyBatcher packetApplyBatcher;
+  private final net.minecraft.world.debug.gizmo.GizmoCollectorImpl gizmoCollector;
+  private java.util.List<net.minecraft.world.debug.gizmo.GizmoCollectorImpl$Entry> gizmos;
+  public net.minecraft.client.MinecraftClient(net.minecraft.client.RunArgs);
+  public boolean isShiftPressed();
+  public boolean isCtrlPressed();
+  public boolean isAltPressed();
+  private void onFinishedLoading(net.minecraft.client.MinecraftClient$LoadingContext);
+  private void collectLoadTimes(net.minecraft.client.MinecraftClient$LoadingContext);
+  public boolean isFinishedLoading();
+  private java.lang.Runnable onInitFinished(net.minecraft.client.MinecraftClient$LoadingContext);
+  private boolean createInitScreens(java.util.List<java.util.function.Function<java.lang.Runnable, net.minecraft.client.gui.screen.Screen>>);
+  private static boolean isCountrySetTo(java.lang.Object);
+  public void updateWindowTitle();
+  private java.lang.String getWindowTitle();
+  private com.mojang.authlib.minecraft.UserApiService createUserApiService(com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService, net.minecraft.client.RunArgs);
+  public boolean isOfflineDeveloperMode();
+  public static net.minecraft.util.ModStatus getModStatus();
+  private void handleResourceReloadException(java.lang.Throwable, net.minecraft.client.MinecraftClient$LoadingContext);
+  public void onResourceReloadFailure(java.lang.Throwable, net.minecraft.text.Text, net.minecraft.client.MinecraftClient$LoadingContext);
+  private void onForcedResourceReloadFailure();
+  private void showResourceReloadFailureToast(net.minecraft.text.Text);
+  public void onShaderResourceReloadFailure(java.lang.Exception);
+  public void run();
+  void onFontOptionsChanged();
+  private void handleGlErrorByDisableVsync(int, long);
+  public net.minecraft.client.gl.Framebuffer getFramebuffer();
+  public java.lang.String getGameVersion();
+  public java.lang.String getVersionType();
+  public void setCrashReportSupplierAndAddDetails(net.minecraft.util.crash.CrashReport);
+  public void setCrashReportSupplier(net.minecraft.util.crash.CrashReport);
+  private void printCrashReport();
+  public void printCrashReport(net.minecraft.util.crash.CrashReport);
+  public static int saveCrashReport(java.io.File, net.minecraft.util.crash.CrashReport);
+  public static void printCrashReport(net.minecraft.client.MinecraftClient, java.io.File, net.minecraft.util.crash.CrashReport);
+  public boolean forcesUnicodeFont();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResources();
+  private java.util.concurrent.CompletableFuture<java.lang.Void> reloadResources(boolean, net.minecraft.client.MinecraftClient$LoadingContext);
+  private void checkGameData();
+  public net.minecraft.world.level.storage.LevelStorage getLevelStorage();
+  public void openChatScreen(net.minecraft.client.gui.hud.ChatHud$ChatMethod);
+  public void setScreen(net.minecraft.client.gui.screen.Screen);
+  public void setOverlay(net.minecraft.client.gui.screen.Overlay);
+  public void stop();
+  public void close();
+  private void render(boolean);
+  private net.minecraft.util.profiler.Profiler startMonitor(boolean, net.minecraft.util.TickDurationMonitor);
+  private void endMonitor(boolean, net.minecraft.util.TickDurationMonitor);
+  public void onResolutionChanged();
+  public void onCursorEnterChanged();
+  public int getCurrentFps();
+  public long getRenderTime();
+  private void cleanUpAfterCrash();
+  public boolean toggleDebugProfiler(java.util.function.Consumer<net.minecraft.text.Text>);
+  private void stopRecorder();
+  private void forceStopRecorder();
+  private java.nio.file.Path saveProfilingResult(net.minecraft.util.SystemDetails, java.util.List<java.nio.file.Path>);
+  public void scheduleStop();
+  public boolean isRunning();
+  public void openGameMenu(boolean);
+  private void handleBlockBreaking(boolean);
+  private boolean doAttack();
+  private void doItemUse();
+  public net.minecraft.client.sound.MusicTracker getMusicTracker();
+  public void tick();
+  private boolean shouldTick();
+  private boolean isConnectedToServer();
+  private void handleInputEvents();
+  private java.util.Optional<net.minecraft.registry.entry.RegistryEntry<net.minecraft.dialog.type.Dialog>> getQuickActionsDialog();
+  public net.minecraft.client.session.telemetry.TelemetryManager getTelemetryManager();
+  public double getGpuUtilizationPercentage();
+  public net.minecraft.client.session.ProfileKeys getProfileKeys();
+  public net.minecraft.server.integrated.IntegratedServerLoader createIntegratedServerLoader();
+  public void startIntegratedServer(net.minecraft.world.level.storage.LevelStorage$Session, net.minecraft.resource.ResourcePackManager, net.minecraft.server.SaveLoader, boolean);
+  public void joinWorld(net.minecraft.client.world.ClientWorld);
+  public void disconnect(net.minecraft.text.Text);
+  public void disconnectWithSavingScreen();
+  public void disconnectWithProgressScreen();
+  public void disconnectWithProgressScreen(boolean);
+  public void disconnect(net.minecraft.client.gui.screen.Screen, boolean);
+  public void disconnect(net.minecraft.client.gui.screen.Screen, boolean, boolean);
+  public void onDisconnected();
+  public void enterReconfiguration(net.minecraft.client.gui.screen.Screen);
+  public void setScreenAndRender(net.minecraft.client.gui.screen.Screen);
+  private void setWorld(net.minecraft.client.world.ClientWorld);
+  private void setWorld(net.minecraft.client.world.ClientWorld, boolean);
+  private com.mojang.authlib.minecraft.UserApiService$UserProperties getUserProperties();
+  public boolean isOptionalTelemetryEnabled();
+  public boolean isOptionalTelemetryEnabledByApi();
+  public boolean isTelemetryEnabledByApi();
+  public boolean isMultiplayerEnabled();
+  public boolean isRealmsEnabled();
+  public com.mojang.authlib.minecraft.BanDetails getMultiplayerBanDetails();
+  public boolean isUsernameBanned();
+  public boolean shouldBlockMessages(java.util.UUID);
+  public net.minecraft.client.MinecraftClient$ChatRestriction getChatRestriction();
+  public final boolean isDemo();
+  public final boolean canSwitchGameMode();
+  public net.minecraft.client.network.ClientPlayNetworkHandler getNetworkHandler();
+  public static boolean isHudEnabled();
+  public static boolean usesImprovedTransparency();
+  public static boolean isAmbientOcclusionEnabled();
+  private void doItemPick();
+  public net.minecraft.util.crash.CrashReport addDetailsToCrashReport(net.minecraft.util.crash.CrashReport);
+  public static void addSystemDetailsToCrashReport(net.minecraft.client.MinecraftClient, net.minecraft.client.resource.language.LanguageManager, java.lang.String, net.minecraft.client.option.GameOptions, net.minecraft.util.crash.CrashReport);
+  private static java.lang.String formatSeconds(double);
+  private void addUptimesToCrashReport(net.minecraft.util.crash.CrashReportSection);
+  private static net.minecraft.util.SystemDetails addSystemDetailsToCrashReport(net.minecraft.util.SystemDetails, net.minecraft.client.MinecraftClient, net.minecraft.client.resource.language.LanguageManager, java.lang.String, net.minecraft.client.option.GameOptions);
+  public static net.minecraft.client.MinecraftClient getInstance();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reloadResourcesConcurrently();
+  public void ensureAbuseReportContext(net.minecraft.client.session.report.ReporterEnvironment);
+  public net.minecraft.client.network.ServerInfo getCurrentServerEntry();
+  public boolean isInSingleplayer();
+  public boolean isIntegratedServerRunning();
+  public net.minecraft.server.integrated.IntegratedServer getServer();
+  public boolean isConnectedToLocalServer();
+  public boolean uuidEquals(java.util.UUID);
+  public net.minecraft.client.session.Session getSession();
+  public com.mojang.authlib.GameProfile getGameProfile();
+  public java.net.Proxy getNetworkProxy();
+  public net.minecraft.client.texture.TextureManager getTextureManager();
+  public net.minecraft.client.gl.ShaderLoader getShaderLoader();
+  public net.minecraft.resource.ResourceManager getResourceManager();
+  public net.minecraft.resource.ResourcePackManager getResourcePackManager();
+  public net.minecraft.resource.DefaultResourcePack getDefaultResourcePack();
+  public net.minecraft.client.resource.server.ServerResourcePackLoader getServerResourcePackProvider();
+  public java.nio.file.Path getResourcePackDir();
+  public net.minecraft.client.resource.language.LanguageManager getLanguageManager();
+  public boolean isPaused();
+  public net.minecraft.client.resource.VideoWarningManager getVideoWarningManager();
+  public net.minecraft.client.sound.SoundManager getSoundManager();
+  public net.minecraft.sound.MusicSound getMusicInstance();
+  public float getMusicVolume();
+  public net.minecraft.util.ApiServices getApiServices();
+  public net.minecraft.client.texture.PlayerSkinProvider getSkinProvider();
+  public net.minecraft.entity.Entity getCameraEntity();
+  public void setCameraEntity(net.minecraft.entity.Entity);
+  public boolean hasOutline(net.minecraft.entity.Entity);
+  protected java.lang.Thread getThread();
+  public java.lang.Runnable createTask(java.lang.Runnable);
+  protected boolean canExecute(java.lang.Runnable);
+  public net.minecraft.client.render.block.BlockRenderManager getBlockRenderManager();
+  public net.minecraft.client.render.entity.EntityRenderManager getEntityRenderDispatcher();
+  public net.minecraft.client.render.block.entity.BlockEntityRenderManager getBlockEntityRenderDispatcher();
+  public net.minecraft.client.render.item.ItemRenderer getItemRenderer();
+  public net.minecraft.client.render.MapRenderer getMapRenderer();
+  public com.mojang.datafixers.DataFixer getDataFixer();
+  public net.minecraft.client.render.RenderTickCounter getRenderTickCounter();
+  public net.minecraft.client.color.block.BlockColors getBlockColors();
+  public boolean hasReducedDebugInfo();
+  public net.minecraft.client.toast.ToastManager getToastManager();
+  public net.minecraft.client.tutorial.TutorialManager getTutorialManager();
+  public boolean isWindowFocused();
+  public net.minecraft.client.option.HotbarStorage getCreativeHotbarStorage();
+  public net.minecraft.client.render.model.BakedModelManager getBakedModelManager();
+  public net.minecraft.client.texture.AtlasManager getAtlasManager();
+  public net.minecraft.client.texture.MapTextureManager getMapTextureManager();
+  public net.minecraft.client.resource.waypoint.WaypointStyleAssetManager getWaypointStyleAssetManager();
+  public void onWindowFocusChanged(boolean);
+  public net.minecraft.text.Text takePanorama(java.io.File);
+  public net.minecraft.client.resource.SplashTextResourceSupplier getSplashTextLoader();
+  public net.minecraft.client.gui.screen.Overlay getOverlay();
+  public net.minecraft.client.network.SocialInteractionsManager getSocialInteractionsManager();
+  public net.minecraft.client.util.Window getWindow();
+  public net.minecraft.client.option.InactivityFpsLimiter getInactivityFpsLimiter();
+  public net.minecraft.client.gui.hud.DebugHud getDebugHud();
+  public net.minecraft.client.render.BufferBuilderStorage getBufferBuilders();
+  public void setMipmapLevels(int);
+  public net.minecraft.client.render.entity.model.LoadedEntityModels getLoadedEntityModels();
+  public boolean shouldFilterText();
+  public void loadBlockList();
+  public net.minecraft.client.gui.navigation.GuiNavigationType getNavigationType();
+  public void setNavigationType(net.minecraft.client.gui.navigation.GuiNavigationType);
+  public net.minecraft.client.util.NarratorManager getNarratorManager();
+  public net.minecraft.client.network.message.MessageHandler getMessageHandler();
+  public net.minecraft.client.session.report.AbuseReportContext getAbuseReportContext();
+  public net.minecraft.client.realms.RealmsPeriodicCheckers getRealmsPeriodicCheckers();
+  public net.minecraft.client.QuickPlayLogger getQuickPlayLogger();
+  public net.minecraft.client.util.CommandHistoryManager getCommandHistoryManager();
+  public net.minecraft.util.path.SymlinkFinder getSymlinkFinder();
+  public net.minecraft.client.texture.PlayerSkinCache getPlayerSkinCache();
+  private float getTargetMillisPerTick(float);
+  public net.minecraft.client.item.ItemModelManager getItemModelManager();
+  public boolean canCurrentScreenInterruptOtherScreen();
+  public static java.lang.String getLauncherBrand();
+  public net.minecraft.network.PacketApplyBatcher getPacketApplyBatcher();
+  public net.minecraft.world.debug.gizmo.GizmoDrawing$CollectorScope newGizmoScope();
+  public java.util.Collection<net.minecraft.world.debug.gizmo.GizmoCollectorImpl$Entry> getGizmos();
+  private static net.minecraft.text.Style method_35704(java.io.File, net.minecraft.text.Style);
+  private static void method_35701(net.minecraft.text.Text);
+  private static java.util.concurrent.CompletionStage method_18507(java.util.concurrent.CompletableFuture);
+  private static java.lang.String method_60864();
+  private static java.lang.String method_37288();
+  private static java.lang.String method_37280(net.minecraft.client.resource.language.LanguageManager);
+  private static java.lang.String method_37279(net.minecraft.client.MinecraftClient);
+  private static java.lang.String method_53905(net.minecraft.client.MinecraftClient);
+  private static java.lang.String method_37287();
+  private static java.lang.String method_37289();
+  private static java.lang.String method_68671();
+  private static java.lang.String method_37278(net.minecraft.client.MinecraftClient);
+  private static java.lang.String method_37292(java.lang.String);
+  private java.lang.String method_54118() throws java.lang.Exception;
+  private static java.lang.String method_54119() throws java.lang.Exception;
+  private java.lang.String method_54120() throws java.lang.Exception;
+  private static java.lang.String method_54121() throws java.lang.Exception;
+  private static void method_1510(net.minecraft.text.Text);
+  private static boolean method_72702(long);
+  private static java.lang.String method_41732(net.minecraft.server.SaveLoader) throws java.lang.Exception;
+  private net.minecraft.server.integrated.IntegratedServer method_29603(net.minecraft.world.level.storage.LevelStorage$Session, net.minecraft.resource.ResourcePackManager, net.minecraft.server.SaveLoader, net.minecraft.world.chunk.ChunkLoadProgress, java.lang.Thread);
+  private static java.util.Optional method_72097(net.minecraft.registry.Registry, net.minecraft.registry.entry.RegistryEntryList$Named);
+  private void method_72096(net.minecraft.registry.entry.RegistryEntry);
+  private static boolean method_1491();
+  private void method_34746(java.util.function.Consumer, net.minecraft.util.profiler.ProfileResult);
+  private static void method_37277(net.minecraft.util.profiler.ProfileResult);
+  private static void method_37284(java.util.function.Consumer, java.util.concurrent.CompletableFuture, java.util.concurrent.CompletableFuture);
+  private static void method_37283(java.util.function.Consumer, java.nio.file.Path);
+  private void method_37276(net.minecraft.util.SystemDetails, java.util.function.Consumer, java.util.List);
+  private void method_37291(java.util.function.Consumer, java.nio.file.Path);
+  private static void method_37285(java.util.function.Consumer, net.minecraft.text.Text);
+  private static net.minecraft.text.Style method_37281(java.nio.file.Path, net.minecraft.text.Style);
+  private void method_37290(java.util.function.Consumer, net.minecraft.util.profiler.ProfileResult);
+  private static void method_37282(java.util.function.Consumer, double, int);
+  private static void method_18508(java.util.concurrent.CompletableFuture);
+  private void method_44352(boolean);
+  private static void method_64035(net.minecraft.registry.entry.RegistryEntry$Reference);
+  private void method_24228(boolean, net.minecraft.client.MinecraftClient$LoadingContext, java.util.concurrent.CompletableFuture, java.util.Optional);
+  private void method_29339(java.util.concurrent.CompletableFuture, net.minecraft.client.MinecraftClient$LoadingContext);
+  private void method_49293(boolean, net.minecraft.client.MinecraftClient$LoadingContext, java.lang.Throwable);
+  private static net.minecraft.util.crash.CrashReport method_43588(net.minecraft.util.crash.CrashReport);
+  private net.minecraft.util.crash.CrashReport method_43589(net.minecraft.util.crash.CrashReport);
+  private void method_24229(net.minecraft.text.Text);
+  private static net.minecraft.client.gui.screen.Screen method_53519(com.mojang.authlib.GameProfile, java.lang.Runnable);
+  private static net.minecraft.client.gui.screen.Screen method_53520(com.mojang.authlib.minecraft.BanDetails, java.lang.Runnable);
+  private static void method_53524(java.lang.Runnable, boolean);
+  private net.minecraft.client.gui.screen.Screen method_53523(java.lang.Runnable);
+  private void method_53529(net.minecraft.client.gui.screen.Screen);
+  private void method_53528(net.minecraft.client.MinecraftClient$LoadingContext, boolean);
+  private int method_16010();
+  private void method_53522(net.minecraft.client.MinecraftClient$LoadingContext, java.util.Optional);
+  private void method_29338(net.minecraft.client.MinecraftClient$LoadingContext);
+  private void method_53521(net.minecraft.client.MinecraftClient$LoadingContext, java.lang.Throwable);
+  private void method_60320(net.minecraft.client.resource.language.TranslationStorage);
+  private java.lang.String method_68467(net.minecraft.util.Identifier, com.mojang.blaze3d.shaders.ShaderType);
+  private com.mojang.authlib.minecraft.UserApiService$UserProperties method_55608();
+  private com.mojang.authlib.yggdrasil.ProfileResult method_53464();
   static {};
 }
-=== net.minecraft.client.gui.widget.EditBoxWidget$Builder
-Compiled from "EditBoxWidget.java"
-public class net.minecraft.client.gui.widget.EditBoxWidget$Builder {
-  private int x;
-  private int y;
-  private net.minecraft.text.Text placeholder;
-  private int textColor;
-  private boolean textShadow;
-  private int cursorColor;
-  private boolean hasBackground;
-  private boolean hasOverlay;
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder();
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder x(int);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder y(int);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder placeholder(net.minecraft.text.Text);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder textColor(int);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder textShadow(boolean);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder cursorColor(int);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder hasBackground(boolean);
-  public net.minecraft.client.gui.widget.EditBoxWidget$Builder hasOverlay(boolean);
-  public net.minecraft.client.gui.widget.EditBoxWidget build(net.minecraft.client.font.TextRenderer, int, int, net.minecraft.text.Text);
+=== jar /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-client-gametest-api-v1/4.3.5+bfe9fcf43e/1a2daadc60556388761cece585872367c8bf7409/fabric-client-gametest-api-v1-4.3.5+bfe9fcf43e.jar
+Compiled from "FabricClientGameTest.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest {
+  public abstract void runTest(net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext);
 }
-=== net.minecraft.client.input.KeyInput
-Compiled from "KeyInput.java"
-public final class net.minecraft.client.input.KeyInput extends java.lang.Record implements net.minecraft.client.input.AbstractInput {
-  private final int key;
-  private final int scancode;
-  private final int modifiers;
-  public net.minecraft.client.input.KeyInput(int, int, int);
-  public int getKeycode();
-  public final java.lang.String toString();
-  public final int hashCode();
-  public final boolean equals(java.lang.Object);
-  public int key();
-  public int scancode();
-  public int modifiers();
+Compiled from "TestInput.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.TestInput {
+  public abstract void holdKey(net.minecraft.class_304);
+  public abstract void holdKey(java.util.function.Function<net.minecraft.class_315, net.minecraft.class_304>);
+  public abstract void holdKey(net.minecraft.class_3675$class_306);
+  public abstract void holdKey(int);
+  public abstract void holdMouse(int);
+  public abstract void holdControl();
+  public abstract void holdShift();
+  public abstract void holdAlt();
+  public abstract void releaseKey(net.minecraft.class_304);
+  public abstract void releaseKey(java.util.function.Function<net.minecraft.class_315, net.minecraft.class_304>);
+  public abstract void releaseKey(net.minecraft.class_3675$class_306);
+  public abstract void releaseKey(int);
+  public abstract void releaseMouse(int);
+  public abstract void releaseControl();
+  public abstract void releaseShift();
+  public abstract void releaseAlt();
+  public abstract void pressKey(net.minecraft.class_304);
+  public abstract void pressKey(java.util.function.Function<net.minecraft.class_315, net.minecraft.class_304>);
+  public abstract void pressKey(net.minecraft.class_3675$class_306);
+  public abstract void pressKey(int);
+  public abstract void pressMouse(int);
+  public abstract void holdKeyFor(net.minecraft.class_304, int);
+  public abstract void holdKeyFor(java.util.function.Function<net.minecraft.class_315, net.minecraft.class_304>, int);
+  public abstract void holdKeyFor(net.minecraft.class_3675$class_306, int);
+  public abstract void holdKeyFor(int, int);
+  public abstract void holdMouseFor(int, int);
+  public abstract void typeChar(int);
+  public abstract void typeChars(java.lang.String);
+  public abstract void scroll(double);
+  public abstract void scroll(double, double);
+  public abstract void setCursorPos(double, double);
+  public abstract void moveCursor(double, double);
+  public abstract void resizeWindow(int, int);
 }
-=== net.minecraft.client.option.KeyBinding
-Compiled from "KeyBinding.java"
-public class net.minecraft.client.option.KeyBinding implements java.lang.Comparable<net.minecraft.client.option.KeyBinding> {
-  private static final java.util.Map<java.lang.String, net.minecraft.client.option.KeyBinding> KEYS_BY_ID;
-  private static final java.util.Map<net.minecraft.client.util.InputUtil$Key, java.util.List<net.minecraft.client.option.KeyBinding>> KEY_TO_BINDINGS;
-  private final java.lang.String id;
-  private final net.minecraft.client.util.InputUtil$Key defaultKey;
-  private final net.minecraft.client.option.KeyBinding$Category category;
-  protected net.minecraft.client.util.InputUtil$Key boundKey;
-  private boolean pressed;
-  private int timesPressed;
-  private final int field_63464;
-  public static void onKeyPressed(net.minecraft.client.util.InputUtil$Key);
-  public static void setKeyPressed(net.minecraft.client.util.InputUtil$Key, boolean);
-  private static void forAllKeyBinds(net.minecraft.client.util.InputUtil$Key, java.util.function.Consumer<net.minecraft.client.option.KeyBinding>);
-  public static void updatePressedStates();
-  public static void unpressAll();
-  public static void restoreToggleStates();
-  public static void untoggleStickyKeys();
-  public static void updateKeysByCode();
-  public net.minecraft.client.option.KeyBinding(java.lang.String, int, net.minecraft.client.option.KeyBinding$Category);
-  public net.minecraft.client.option.KeyBinding(java.lang.String, net.minecraft.client.util.InputUtil$Type, int, net.minecraft.client.option.KeyBinding$Category);
-  public net.minecraft.client.option.KeyBinding(java.lang.String, net.minecraft.client.util.InputUtil$Type, int, net.minecraft.client.option.KeyBinding$Category, int);
-  public boolean isPressed();
-  public net.minecraft.client.option.KeyBinding$Category getCategory();
-  public boolean wasPressed();
-  protected void reset();
-  protected boolean shouldSetOnGameFocus();
-  public java.lang.String getId();
-  public net.minecraft.client.util.InputUtil$Key getDefaultKey();
-  public void setBoundKey(net.minecraft.client.util.InputUtil$Key);
-  public int compareTo(net.minecraft.client.option.KeyBinding);
-  public static java.util.function.Supplier<net.minecraft.text.Text> getLocalizedName(java.lang.String);
-  public boolean equals(net.minecraft.client.option.KeyBinding);
-  public boolean isUnbound();
-  public boolean matchesKey(net.minecraft.client.input.KeyInput);
-  public boolean matchesMouse(net.minecraft.client.gui.Click);
-  public net.minecraft.text.Text getBoundKeyLocalizedText();
-  public boolean isDefault();
-  public java.lang.String getBoundKeyTranslationKey();
-  public void setPressed(boolean);
-  private void registerBinding(net.minecraft.client.util.InputUtil$Key);
-  public static net.minecraft.client.option.KeyBinding byId(java.lang.String);
-  public int compareTo(java.lang.Object);
-  private static java.util.List method_74183(net.minecraft.client.util.InputUtil$Key);
-  private static net.minecraft.text.Text method_27465(java.lang.String);
-  private static void method_74180(boolean, net.minecraft.client.option.KeyBinding);
-  private static void method_74182(net.minecraft.client.option.KeyBinding);
-  static {};
+Compiled from "ClientGameTestContext.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext {
+  public static final int NO_TIMEOUT;
+  public static final int DEFAULT_TIMEOUT;
+  public abstract void waitTick();
+  public abstract void waitTicks(int);
+  public abstract int waitFor(java.util.function.Predicate<net.minecraft.class_310>);
+  public abstract int waitFor(java.util.function.Predicate<net.minecraft.class_310>, int);
+  public abstract int waitForScreen(java.lang.Class<? extends net.minecraft.class_437>);
+  public abstract void setScreen(java.util.function.Supplier<net.minecraft.class_437>);
+  public abstract void clickScreenButton(java.lang.String);
+  public abstract boolean tryClickScreenButton(java.lang.String);
+  public default java.nio.file.Path takeScreenshot(java.lang.String);
+  public abstract java.nio.file.Path takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions);
+  public default void assertScreenshotEquals(java.lang.String);
+  public abstract void assertScreenshotEquals(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions);
+  public default org.joml.Vector2i assertScreenshotContains(java.lang.String);
+  public abstract org.joml.Vector2i assertScreenshotContains(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.TestInput getInput();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder worldBuilder();
+  public abstract void restoreDefaultGameOptions();
+  public abstract <E extends java.lang.Throwable> void runOnClient(org.apache.commons.lang3.function.FailableConsumer<net.minecraft.class_310, E>) throws E;
+  public abstract <T, E extends java.lang.Throwable> T computeOnClient(org.apache.commons.lang3.function.FailableFunction<net.minecraft.class_310, T, E>) throws E;
 }
-=== net.minecraft.client.option.KeyBinding$Category
-Compiled from "KeyBinding.java"
-public final class net.minecraft.client.option.KeyBinding$Category extends java.lang.Record {
-  private final net.minecraft.util.Identifier id;
-  static final java.util.List<net.minecraft.client.option.KeyBinding$Category> CATEGORIES;
-  public static final net.minecraft.client.option.KeyBinding$Category MOVEMENT;
-  public static final net.minecraft.client.option.KeyBinding$Category MISC;
-  public static final net.minecraft.client.option.KeyBinding$Category MULTIPLAYER;
-  public static final net.minecraft.client.option.KeyBinding$Category GAMEPLAY;
-  public static final net.minecraft.client.option.KeyBinding$Category INVENTORY;
-  public static final net.minecraft.client.option.KeyBinding$Category CREATIVE;
-  public static final net.minecraft.client.option.KeyBinding$Category SPECTATOR;
-  public static final net.minecraft.client.option.KeyBinding$Category DEBUG;
-  public net.minecraft.client.option.KeyBinding$Category(net.minecraft.util.Identifier);
-  private static net.minecraft.client.option.KeyBinding$Category create(java.lang.String);
-  public static net.minecraft.client.option.KeyBinding$Category create(net.minecraft.util.Identifier);
-  public net.minecraft.text.Text getLabel();
-  public final java.lang.String toString();
-  public final int hashCode();
-  public final boolean equals(java.lang.Object);
-  public net.minecraft.util.Identifier id();
-  static {};
+Compiled from "TestClientWorldContext.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext {
+  public static final int DEFAULT_CHUNK_LOAD_TIMEOUT;
+  public default int waitForChunksDownload();
+  public abstract int waitForChunksDownload(int);
+  public default int waitForChunksRender();
+  public default int waitForChunksRender(int);
+  public default int waitForChunksRender(boolean);
+  public abstract int waitForChunksRender(boolean, int);
 }
-=== net.minecraft.client.font.TextRenderer
-Compiled from "TextRenderer.java"
-public class net.minecraft.client.font.TextRenderer {
-  private static final float Z_INDEX;
-  private static final float field_60693;
-  private static final float field_60694;
-  public static final float FORWARD_SHIFT;
-  public final int fontHeight;
-  private final net.minecraft.util.math.random.Random random;
-  final net.minecraft.client.font.TextRenderer$GlyphsProvider fonts;
-  private final net.minecraft.client.font.TextHandler handler;
-  public net.minecraft.client.font.TextRenderer(net.minecraft.client.font.TextRenderer$GlyphsProvider);
-  private net.minecraft.client.font.GlyphProvider getGlyphs(net.minecraft.text.StyleSpriteSource);
-  public java.lang.String mirror(java.lang.String);
-  public void draw(java.lang.String, float, float, int, boolean, org.joml.Matrix4f, net.minecraft.client.render.VertexConsumerProvider, net.minecraft.client.font.TextRenderer$TextLayerType, int, int);
-  public void draw(net.minecraft.text.Text, float, float, int, boolean, org.joml.Matrix4f, net.minecraft.client.render.VertexConsumerProvider, net.minecraft.client.font.TextRenderer$TextLayerType, int, int);
-  public void draw(net.minecraft.text.OrderedText, float, float, int, boolean, org.joml.Matrix4f, net.minecraft.client.render.VertexConsumerProvider, net.minecraft.client.font.TextRenderer$TextLayerType, int, int);
-  public void drawWithOutline(net.minecraft.text.OrderedText, float, float, int, int, org.joml.Matrix4f, net.minecraft.client.render.VertexConsumerProvider, int);
-  net.minecraft.client.font.BakedGlyph getGlyph(int, net.minecraft.text.Style);
-  public net.minecraft.client.font.TextRenderer$GlyphDrawable prepare(java.lang.String, float, float, int, boolean, int);
-  public net.minecraft.client.font.TextRenderer$GlyphDrawable prepare(net.minecraft.text.OrderedText, float, float, int, boolean, boolean, int);
-  public int getWidth(java.lang.String);
-  public int getWidth(net.minecraft.text.StringVisitable);
-  public int getWidth(net.minecraft.text.OrderedText);
-  public java.lang.String trimToWidth(java.lang.String, int, boolean);
-  public java.lang.String trimToWidth(java.lang.String, int);
-  public net.minecraft.text.StringVisitable trimToWidth(net.minecraft.text.StringVisitable, int);
-  public int getWrappedLinesHeight(net.minecraft.text.StringVisitable, int);
-  public java.util.List<net.minecraft.text.OrderedText> wrapLines(net.minecraft.text.StringVisitable, int);
-  public java.util.List<net.minecraft.text.StringVisitable> wrapLinesWithoutLanguage(net.minecraft.text.StringVisitable, int);
-  public boolean isRightToLeft();
-  public net.minecraft.client.font.TextHandler getTextHandler();
-  private boolean method_37297(net.minecraft.client.font.TextRenderer$Drawer, float[], int, float, int, int, int, net.minecraft.text.Style, int);
-  private float method_27516(int, net.minecraft.text.Style);
+Compiled from "TestDedicatedServerContext.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext extends net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext,java.lang.AutoCloseable {
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection connect();
+  public abstract void close();
 }
-=== net.minecraft.network.codec.PacketCodec
-Compiled from "PacketCodec.java"
-public interface net.minecraft.network.codec.PacketCodec<B, V> extends net.minecraft.network.codec.PacketDecoder<B, V>, net.minecraft.network.codec.PacketEncoder<B, V> {
-  public static <B, V> net.minecraft.network.codec.PacketCodec<B, V> ofStatic(net.minecraft.network.codec.PacketEncoder<B, V>, net.minecraft.network.codec.PacketDecoder<B, V>);
-  public static <B, V> net.minecraft.network.codec.PacketCodec<B, V> of(net.minecraft.network.codec.ValueFirstEncoder<B, V>, net.minecraft.network.codec.PacketDecoder<B, V>);
-  public static <B, V> net.minecraft.network.codec.PacketCodec<B, V> unit(V);
-  public default <O> net.minecraft.network.codec.PacketCodec<B, O> collect(net.minecraft.network.codec.PacketCodec$ResultFunction<B, V, O>);
-  public default <O> net.minecraft.network.codec.PacketCodec<B, O> xmap(java.util.function.Function<? super V, ? extends O>, java.util.function.Function<? super O, ? extends V>);
-  public default <O extends io.netty.buffer.ByteBuf> net.minecraft.network.codec.PacketCodec<O, V> mapBuf(java.util.function.Function<O, ? extends B>);
-  public default <U> net.minecraft.network.codec.PacketCodec<B, U> dispatch(java.util.function.Function<? super U, ? extends V>, java.util.function.Function<? super V, ? extends net.minecraft.network.codec.PacketCodec<? super B, ? extends U>>);
-  public static <B, C, T1> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, java.util.function.Function<T1, C>);
-  public static <B, C, T1, T2> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, java.util.function.BiFunction<T1, T2, C>);
-  public static <B, C, T1, T2, T3> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, com.mojang.datafixers.util.Function3<T1, T2, T3, C>);
-  public static <B, C, T1, T2, T3, T4> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, com.mojang.datafixers.util.Function4<T1, T2, T3, T4, C>);
-  public static <B, C, T1, T2, T3, T4, T5> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, com.mojang.datafixers.util.Function5<T1, T2, T3, T4, T5, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, com.mojang.datafixers.util.Function6<T1, T2, T3, T4, T5, T6, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, com.mojang.datafixers.util.Function7<T1, T2, T3, T4, T5, T6, T7, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7, T8> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, net.minecraft.network.codec.PacketCodec<? super B, T8>, java.util.function.Function<C, T8>, com.mojang.datafixers.util.Function8<T1, T2, T3, T4, T5, T6, T7, T8, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7, T8, T9> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, net.minecraft.network.codec.PacketCodec<? super B, T8>, java.util.function.Function<C, T8>, net.minecraft.network.codec.PacketCodec<? super B, T9>, java.util.function.Function<C, T9>, com.mojang.datafixers.util.Function9<T1, T2, T3, T4, T5, T6, T7, T8, T9, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, net.minecraft.network.codec.PacketCodec<? super B, T8>, java.util.function.Function<C, T8>, net.minecraft.network.codec.PacketCodec<? super B, T9>, java.util.function.Function<C, T9>, net.minecraft.network.codec.PacketCodec<? super B, T10>, java.util.function.Function<C, T10>, com.mojang.datafixers.util.Function10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, net.minecraft.network.codec.PacketCodec<? super B, T8>, java.util.function.Function<C, T8>, net.minecraft.network.codec.PacketCodec<? super B, T9>, java.util.function.Function<C, T9>, net.minecraft.network.codec.PacketCodec<? super B, T10>, java.util.function.Function<C, T10>, net.minecraft.network.codec.PacketCodec<? super B, T11>, java.util.function.Function<C, T11>, com.mojang.datafixers.util.Function11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, C>);
-  public static <B, C, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> net.minecraft.network.codec.PacketCodec<B, C> tuple(net.minecraft.network.codec.PacketCodec<? super B, T1>, java.util.function.Function<C, T1>, net.minecraft.network.codec.PacketCodec<? super B, T2>, java.util.function.Function<C, T2>, net.minecraft.network.codec.PacketCodec<? super B, T3>, java.util.function.Function<C, T3>, net.minecraft.network.codec.PacketCodec<? super B, T4>, java.util.function.Function<C, T4>, net.minecraft.network.codec.PacketCodec<? super B, T5>, java.util.function.Function<C, T5>, net.minecraft.network.codec.PacketCodec<? super B, T6>, java.util.function.Function<C, T6>, net.minecraft.network.codec.PacketCodec<? super B, T7>, java.util.function.Function<C, T7>, net.minecraft.network.codec.PacketCodec<? super B, T8>, java.util.function.Function<C, T8>, net.minecraft.network.codec.PacketCodec<? super B, T9>, java.util.function.Function<C, T9>, net.minecraft.network.codec.PacketCodec<? super B, T10>, java.util.function.Function<C, T10>, net.minecraft.network.codec.PacketCodec<? super B, T11>, java.util.function.Function<C, T11>, net.minecraft.network.codec.PacketCodec<? super B, T12>, java.util.function.Function<C, T12>, com.mojang.datafixers.util.Function12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, C>);
-  public static <B, T> net.minecraft.network.codec.PacketCodec<B, T> recursive(java.util.function.UnaryOperator<net.minecraft.network.codec.PacketCodec<B, T>>);
-  public default <S extends B> net.minecraft.network.codec.PacketCodec<S, V> cast();
+Compiled from "TestServerConnection.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection extends java.lang.AutoCloseable {
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext getClientWorld();
+  public abstract void close();
 }
-=== jar /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-command-api-v2/2.4.7+6b42a6003e/b9405f5a65406acb883d0811c8c3fff325cd8f98/fabric-command-api-v2-2.4.7+6b42a6003e.jar
-Compiled from "ClientCommandManager.java"
-public final class net.fabricmc.fabric.api.client.command.v2.ClientCommandManager {
-  public static com.mojang.brigadier.CommandDispatcher<net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource> getActiveDispatcher();
-  public static void refreshCommandCompletions();
-  public static com.mojang.brigadier.builder.LiteralArgumentBuilder<net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource> literal(java.lang.String);
-  public static <T> com.mojang.brigadier.builder.RequiredArgumentBuilder<net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource, T> argument(java.lang.String, com.mojang.brigadier.arguments.ArgumentType<T>);
+Compiled from "TestServerContext.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext {
+  public abstract void runCommand(java.lang.String);
+  public abstract <E extends java.lang.Throwable> void runOnServer(org.apache.commons.lang3.function.FailableConsumer<net.minecraft.server.MinecraftServer, E>) throws E;
+  public abstract <T, E extends java.lang.Throwable> T computeOnServer(org.apache.commons.lang3.function.FailableFunction<net.minecraft.server.MinecraftServer, T, E>) throws E;
 }
-Compiled from "ClientCommandRegistrationCallback.java"
-public interface net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback> EVENT;
-  public abstract void register(com.mojang.brigadier.CommandDispatcher<net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource>, net.minecraft.class_7157);
-  static {};
-}
-Compiled from "FabricClientCommandSource.java"
-public interface net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource extends net.minecraft.class_2172 {
-  public abstract void sendFeedback(net.minecraft.class_2561);
-  public abstract void sendError(net.minecraft.class_2561);
-  public abstract net.minecraft.class_310 getClient();
-  public abstract net.minecraft.class_746 getPlayer();
-  public default net.minecraft.class_1297 getEntity();
-  public default net.minecraft.class_243 getPosition();
-  public default net.minecraft.class_241 getRotation();
-  public abstract net.minecraft.class_638 getWorld();
-  public default java.lang.Object getMeta(java.lang.String);
+Compiled from "TestSingleplayerContext.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext extends java.lang.AutoCloseable {
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave getWorldSave();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext getClientWorld();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext getServer();
+  public abstract void close();
 }
 Compiled from "package-info.java"
-interface net.fabricmc.fabric.api.client.command.v2.package-info {
-}
-Compiled from "ArgumentTypeRegistry.java"
-public final class net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry {
-  public static <A extends com.mojang.brigadier.arguments.ArgumentType<?>, T extends net.minecraft.class_2314$class_7217<A>> void registerArgumentType(net.minecraft.class_2960, java.lang.Class<? extends A>, net.minecraft.class_2314<A, T>);
-}
-Compiled from "CommandRegistrationCallback.java"
-public interface net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback> EVENT;
-  public abstract void register(com.mojang.brigadier.CommandDispatcher<net.minecraft.class_2168>, net.minecraft.class_7157, net.minecraft.class_2170$class_5364);
-  static {};
-}
-Compiled from "EntitySelectorOptionRegistry.java"
-public final class net.fabricmc.fabric.api.command.v2.EntitySelectorOptionRegistry {
-  public static void register(net.minecraft.class_2960, net.minecraft.class_2561, net.minecraft.class_2306$class_2307, java.util.function.Predicate<net.minecraft.class_2303>);
-  public static void registerNonRepeatable(net.minecraft.class_2960, net.minecraft.class_2561, net.minecraft.class_2306$class_2307);
-}
-Compiled from "FabricEntitySelectorReader.java"
-public interface net.fabricmc.fabric.api.command.v2.FabricEntitySelectorReader {
-  public default void setCustomFlag(net.minecraft.class_2960, boolean);
-  public default boolean getCustomFlag(net.minecraft.class_2960);
+interface net.fabricmc.fabric.api.client.gametest.v1.context.package-info {
 }
 Compiled from "package-info.java"
-interface net.fabricmc.fabric.api.command.v2.package-info {
+interface net.fabricmc.fabric.api.client.gametest.v1.package-info {
 }
-=== jar /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-networking-api-v1/5.1.6+6b6d71a53e/f978639c6f757a3b7f0bcc74ad42c49a06442a88/fabric-networking-api-v1-5.1.6+6b6d71a53e.jar
-Compiled from "C2SConfigurationChannelEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Register {
-  public abstract void onChannelRegister(net.minecraft.class_8674, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+Compiled from "TestScreenshotCommonOptions.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions<SELF extends net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions<SELF>> {
+  public abstract SELF disableCounterPrefix();
+  public abstract SELF withTickDelta(float);
+  public abstract SELF withSize(int, int);
+  public abstract SELF withDestinationDir(java.nio.file.Path);
 }
-Compiled from "C2SConfigurationChannelEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Unregister {
-  public abstract void onChannelUnregister(net.minecraft.class_8674, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+Compiled from "TestScreenshotComparisonAlgorithm.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm$RawImage<DATA> {
+  public abstract int width();
+  public abstract int height();
+  public abstract DATA data();
 }
-Compiled from "C2SConfigurationChannelEvents.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Register> REGISTER;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SConfigurationChannelEvents$Unregister> UNREGISTER;
-  static {};
+Compiled from "TestScreenshotComparisonAlgorithm.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm {
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm defaultAlgorithm();
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm meanSquaredDifference(float);
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm exact();
+  public abstract org.joml.Vector2i findColor(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm$RawImage<int[]>, net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm$RawImage<int[]>);
+  public default org.joml.Vector2i findGrayscale(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm$RawImage<byte[]>, net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm$RawImage<byte[]>);
 }
-Compiled from "C2SPlayChannelEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register {
-  public abstract void onChannelRegister(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
+Compiled from "TestScreenshotComparisonOptions.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions extends net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions<net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions> {
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions of(java.lang.String);
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions of(net.minecraft.class_1011);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions save();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions saveWithFileName(java.lang.String);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions withAlgorithm(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonAlgorithm);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions withGrayscale();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotComparisonOptions withRegion(int, int, int, int);
 }
-Compiled from "C2SPlayChannelEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister {
-  public abstract void onChannelUnregister(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310, java.util.List<net.minecraft.class_2960>);
-}
-Compiled from "C2SPlayChannelEvents.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register> REGISTER;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister> UNREGISTER;
-  static {};
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Complete {
-  public abstract void onConfigurationComplete(net.minecraft.class_8674, net.minecraft.class_310);
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Disconnect {
-  public abstract void onConfigurationDisconnect(net.minecraft.class_8674, net.minecraft.class_310);
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Init {
-  public abstract void onConfigurationInit(net.minecraft.class_8674, net.minecraft.class_310);
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Ready {
-  public abstract void onConfigurationReady(net.minecraft.class_8674, net.minecraft.class_310);
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Start {
-  public abstract void onConfigurationStart(net.minecraft.class_8674, net.minecraft.class_310);
-}
-Compiled from "ClientConfigurationConnectionEvents.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Init> INIT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Start> START;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Complete> COMPLETE;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Disconnect> DISCONNECT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents$Ready> READY;
-  static {};
-}
-Compiled from "ClientConfigurationNetworking.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T extends net.minecraft.class_8710> {
-  public abstract void receive(T, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$Context);
-}
-Compiled from "ClientConfigurationNetworking.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$Context {
-  public abstract net.minecraft.class_310 client();
-  public abstract net.minecraft.class_8674 networkHandler();
-  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
-}
-Compiled from "ClientConfigurationNetworking.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking {
-  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_8710$class_9154<?>);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking$ConfigurationPayloadHandler<?> unregisterReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getReceived() throws java.lang.IllegalStateException;
-  public static java.util.Set<net.minecraft.class_2960> getSendable() throws java.lang.IllegalStateException;
-  public static boolean canSend(net.minecraft.class_2960) throws java.lang.IllegalArgumentException;
-  public static boolean canSend(net.minecraft.class_8710$class_9154<?>);
-  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender() throws java.lang.IllegalStateException;
-  public static void send(net.minecraft.class_8710);
-}
-Compiled from "ClientLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Disconnect {
-  public abstract void onLoginDisconnect(net.minecraft.class_635, net.minecraft.class_310);
-}
-Compiled from "ClientLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Init {
-  public abstract void onLoginStart(net.minecraft.class_635, net.minecraft.class_310);
-}
-Compiled from "ClientLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$QueryStart {
-  public abstract void onLoginQueryStart(net.minecraft.class_635, net.minecraft.class_310);
-}
-Compiled from "ClientLoginConnectionEvents.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Init> INIT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$QueryStart> QUERY_START;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents$Disconnect> DISCONNECT;
-  static {};
-}
-Compiled from "ClientLoginNetworking.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler {
-  public abstract java.util.concurrent.CompletableFuture<net.minecraft.class_2540> receive(net.minecraft.class_310, net.minecraft.class_635, net.minecraft.class_2540, java.util.function.Consumer<io.netty.channel.ChannelFutureListener>);
-}
-Compiled from "ClientLoginNetworking.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking {
-  public static boolean registerGlobalReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler);
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler unregisterGlobalReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static boolean registerReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler) throws java.lang.IllegalStateException;
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientLoginNetworking$LoginQueryRequestHandler unregisterReceiver(net.minecraft.class_2960) throws java.lang.IllegalStateException;
-}
-Compiled from "ClientPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Disconnect {
-  public abstract void onPlayDisconnect(net.minecraft.class_634, net.minecraft.class_310);
-}
-Compiled from "ClientPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Init {
-  public abstract void onPlayInit(net.minecraft.class_634, net.minecraft.class_310);
-}
-Compiled from "ClientPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Join {
-  public abstract void onPlayReady(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310);
-}
-Compiled from "ClientPlayConnectionEvents.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Init> INIT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Join> JOIN;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents$Disconnect> DISCONNECT;
-  static {};
-}
-Compiled from "ClientPlayNetworking.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$Context {
-  public abstract net.minecraft.class_310 client();
-  public abstract net.minecraft.class_746 player();
-  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
-}
-Compiled from "ClientPlayNetworking.java"
-public interface net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T extends net.minecraft.class_8710> {
-  public abstract void receive(T, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$Context);
-}
-Compiled from "ClientPlayNetworking.java"
-public final class net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking {
-  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$PlayPayloadHandler<?> unregisterReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getReceived() throws java.lang.IllegalStateException;
-  public static java.util.Set<net.minecraft.class_2960> getSendable() throws java.lang.IllegalStateException;
-  public static boolean canSend(net.minecraft.class_2960) throws java.lang.IllegalArgumentException;
-  public static boolean canSend(net.minecraft.class_8710$class_9154<?>);
-  public static <T extends net.minecraft.class_8710> net.minecraft.class_2596<net.minecraft.class_8706> createC2SPacket(T);
-  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender() throws java.lang.IllegalStateException;
-  public static void send(net.minecraft.class_8710);
+Compiled from "TestScreenshotOptions.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions extends net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotCommonOptions<net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions> {
+  public static net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions of(java.lang.String);
 }
 Compiled from "package-info.java"
-interface net.fabricmc.fabric.api.client.networking.v1.package-info {
+interface net.fabricmc.fabric.api.client.gametest.v1.screenshot.package-info {
 }
-Compiled from "EntityTrackingEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StartTracking {
-  public abstract void onStartTracking(net.minecraft.class_1297, net.minecraft.class_3222);
+Compiled from "TestWorldBuilder.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder {
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder setUseConsistentSettings(boolean);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder adjustSettings(java.util.function.Consumer<net.minecraft.class_8100>);
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext create();
+  public default net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext createServer();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext createServer(java.util.Properties);
 }
-Compiled from "EntityTrackingEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StopTracking {
-  public abstract void onStopTracking(net.minecraft.class_1297, net.minecraft.class_3222);
-}
-Compiled from "EntityTrackingEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StartTracking> START_TRACKING;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents$StopTracking> STOP_TRACKING;
-  static {};
-}
-Compiled from "FabricServerConfigurationNetworkHandler.java"
-public interface net.fabricmc.fabric.api.networking.v1.FabricServerConfigurationNetworkHandler {
-  public default void addTask(net.minecraft.class_8605);
-  public default void completeTask(net.minecraft.class_8605$class_8606);
-}
-Compiled from "LoginPacketSender.java"
-public interface net.fabricmc.fabric.api.networking.v1.LoginPacketSender extends net.fabricmc.fabric.api.networking.v1.PacketSender {
-  public abstract net.minecraft.class_2596<?> createPacket(net.minecraft.class_2960, net.minecraft.class_2540);
-  public default void sendPacket(net.minecraft.class_2960, net.minecraft.class_2540);
-  public default void sendPacket(net.minecraft.class_2960, net.minecraft.class_2540, io.netty.channel.ChannelFutureListener);
-}
-Compiled from "PacketByteBufs.java"
-public final class net.fabricmc.fabric.api.networking.v1.PacketByteBufs {
-  public static net.minecraft.class_2540 empty();
-  public static net.minecraft.class_2540 create();
-  public static net.minecraft.class_2540 readBytes(io.netty.buffer.ByteBuf, int);
-  public static net.minecraft.class_2540 readSlice(io.netty.buffer.ByteBuf, int);
-  public static net.minecraft.class_2540 readRetainedSlice(io.netty.buffer.ByteBuf, int);
-  public static net.minecraft.class_2540 copy(io.netty.buffer.ByteBuf);
-  public static net.minecraft.class_2540 copy(io.netty.buffer.ByteBuf, int, int);
-  public static net.minecraft.class_2540 slice(io.netty.buffer.ByteBuf);
-  public static net.minecraft.class_2540 retainedSlice(io.netty.buffer.ByteBuf);
-  public static net.minecraft.class_2540 slice(io.netty.buffer.ByteBuf, int, int);
-  public static net.minecraft.class_2540 retainedSlice(io.netty.buffer.ByteBuf, int, int);
-  public static net.minecraft.class_2540 duplicate(io.netty.buffer.ByteBuf);
-  public static net.minecraft.class_2540 retainedDuplicate(io.netty.buffer.ByteBuf);
-  static {};
-}
-Compiled from "PacketSender.java"
-public interface net.fabricmc.fabric.api.networking.v1.PacketSender {
-  public abstract net.minecraft.class_2596<?> createPacket(net.minecraft.class_8710);
-  public default void sendPacket(net.minecraft.class_2596<?>);
-  public default void sendPacket(net.minecraft.class_8710);
-  public abstract void sendPacket(net.minecraft.class_2596<?>, io.netty.channel.ChannelFutureListener);
-  public default void sendPacket(net.minecraft.class_8710, io.netty.channel.ChannelFutureListener);
-  public abstract void disconnect(net.minecraft.class_2561);
-}
-Compiled from "PayloadTypeRegistry.java"
-public interface net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<B extends net.minecraft.class_2540> {
-  public abstract <T extends net.minecraft.class_8710> net.minecraft.class_8710$class_9155<? super B, T> register(net.minecraft.class_8710$class_9154<T>, net.minecraft.class_9139<? super B, T>);
-  public abstract <T extends net.minecraft.class_8710> net.minecraft.class_8710$class_9155<? super B, T> registerLarge(net.minecraft.class_8710$class_9154<T>, net.minecraft.class_9139<? super B, T>, int);
-  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_2540> configurationC2S();
-  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_2540> configurationS2C();
-  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_9129> playC2S();
-  public static net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry<net.minecraft.class_9129> playS2C();
-}
-Compiled from "PlayerLookup.java"
-public final class net.fabricmc.fabric.api.networking.v1.PlayerLookup {
-  public static java.util.Collection<net.minecraft.class_3222> all(net.minecraft.server.MinecraftServer);
-  public static java.util.Collection<net.minecraft.class_3222> world(net.minecraft.class_3218);
-  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_3218, net.minecraft.class_1923);
-  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_1297);
-  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_2586);
-  public static java.util.Collection<net.minecraft.class_3222> tracking(net.minecraft.class_3218, net.minecraft.class_2338);
-  public static java.util.Collection<net.minecraft.class_3222> around(net.minecraft.class_3218, net.minecraft.class_243, double);
-  public static java.util.Collection<net.minecraft.class_3222> around(net.minecraft.class_3218, net.minecraft.class_2382, double);
-}
-Compiled from "S2CConfigurationChannelEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Register {
-  public abstract void onChannelRegister(net.minecraft.class_8610, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
-}
-Compiled from "S2CConfigurationChannelEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Unregister {
-  public abstract void onChannelUnregister(net.minecraft.class_8610, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
-}
-Compiled from "S2CConfigurationChannelEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Register> REGISTER;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CConfigurationChannelEvents$Unregister> UNREGISTER;
-  static {};
-}
-Compiled from "S2CPlayChannelEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Register {
-  public abstract void onChannelRegister(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
-}
-Compiled from "S2CPlayChannelEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Unregister {
-  public abstract void onChannelUnregister(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer, java.util.List<net.minecraft.class_2960>);
-}
-Compiled from "S2CPlayChannelEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Register> REGISTER;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.S2CPlayChannelEvents$Unregister> UNREGISTER;
-  static {};
-}
-Compiled from "ServerConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure {
-  public abstract void onSendConfiguration(net.minecraft.class_8610, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerConfigurationConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Disconnect {
-  public abstract void onConfigureDisconnect(net.minecraft.class_8610, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerConfigurationConnectionEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure> BEFORE_CONFIGURE;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Configure> CONFIGURE;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents$Disconnect> DISCONNECT;
-  static {};
-}
-Compiled from "ServerConfigurationNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T extends net.minecraft.class_8710> {
-  public abstract void receive(T, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$Context);
-}
-Compiled from "ServerConfigurationNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$Context {
-  public abstract net.minecraft.server.MinecraftServer server();
-  public abstract net.minecraft.class_8610 networkHandler();
-  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
-}
-Compiled from "ServerConfigurationNetworking.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking {
-  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T>);
-  public static net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_8610, net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<T>);
-  public static net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking$ConfigurationPacketHandler<?> unregisterReceiver(net.minecraft.class_8610, net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_8610);
-  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_8610);
-  public static boolean canSend(net.minecraft.class_8610, net.minecraft.class_2960);
-  public static boolean canSend(net.minecraft.class_8610, net.minecraft.class_8710$class_9154<?>);
-  public static net.minecraft.class_2596<net.minecraft.class_8705> createS2CPacket(net.minecraft.class_8710);
-  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_8610);
-  public static void send(net.minecraft.class_8610, net.minecraft.class_8710);
-  public static net.minecraft.server.MinecraftServer getServer(net.minecraft.class_8610);
-  public static boolean isReconfiguring(net.minecraft.class_8610);
-}
-Compiled from "ServerLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Disconnect {
-  public abstract void onLoginDisconnect(net.minecraft.class_3248, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Init {
-  public abstract void onLoginInit(net.minecraft.class_3248, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerLoginConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$QueryStart {
-  public abstract void onLoginStart(net.minecraft.class_3248, net.minecraft.server.MinecraftServer, net.fabricmc.fabric.api.networking.v1.LoginPacketSender, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer);
-}
-Compiled from "ServerLoginConnectionEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Init> INIT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$QueryStart> QUERY_START;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents$Disconnect> DISCONNECT;
-  static {};
-}
-Compiled from "ServerLoginNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler {
-  public abstract void receive(net.minecraft.server.MinecraftServer, net.minecraft.class_3248, boolean, net.minecraft.class_2540, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer, net.fabricmc.fabric.api.networking.v1.PacketSender);
-}
-Compiled from "ServerLoginNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginSynchronizer {
-  public abstract void waitFor(java.util.concurrent.Future<?>);
-}
-Compiled from "ServerLoginNetworking.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking {
-  public static boolean registerGlobalReceiver(net.minecraft.class_2960, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler);
-  public static net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler unregisterGlobalReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static boolean registerReceiver(net.minecraft.class_3248, net.minecraft.class_2960, net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler);
-  public static net.fabricmc.fabric.api.networking.v1.ServerLoginNetworking$LoginQueryResponseHandler unregisterReceiver(net.minecraft.class_3248, net.minecraft.class_2960);
-  public static net.minecraft.server.MinecraftServer getServer(net.minecraft.class_3248);
-  public static net.fabricmc.fabric.api.networking.v1.LoginPacketSender getSender(net.minecraft.class_3248);
-}
-Compiled from "ServerPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Disconnect {
-  public abstract void onPlayDisconnect(net.minecraft.class_3244, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Init {
-  public abstract void onPlayInit(net.minecraft.class_3244, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerPlayConnectionEvents.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Join {
-  public abstract void onPlayReady(net.minecraft.class_3244, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.server.MinecraftServer);
-}
-Compiled from "ServerPlayConnectionEvents.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents {
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Init> INIT;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Join> JOIN;
-  public static final net.fabricmc.fabric.api.event.Event<net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents$Disconnect> DISCONNECT;
-  static {};
-}
-Compiled from "ServerPlayNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context {
-  public abstract net.minecraft.server.MinecraftServer server();
-  public abstract net.minecraft.class_3222 player();
-  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
-}
-Compiled from "ServerPlayNetworking.java"
-public interface net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T extends net.minecraft.class_8710> {
-  public abstract void receive(T, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context);
-}
-Compiled from "ServerPlayNetworking.java"
-public final class net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking {
-  public static <T extends net.minecraft.class_8710> boolean registerGlobalReceiver(net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<?> unregisterGlobalReceiver(net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getGlobalReceivers();
-  public static <T extends net.minecraft.class_8710> boolean registerReceiver(net.minecraft.class_3244, net.minecraft.class_8710$class_9154<T>, net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<T>);
-  public static net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$PlayPayloadHandler<?> unregisterReceiver(net.minecraft.class_3244, net.minecraft.class_2960);
-  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_3222);
-  public static java.util.Set<net.minecraft.class_2960> getReceived(net.minecraft.class_3244);
-  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_3222);
-  public static java.util.Set<net.minecraft.class_2960> getSendable(net.minecraft.class_3244);
-  public static boolean canSend(net.minecraft.class_3222, net.minecraft.class_2960);
-  public static boolean canSend(net.minecraft.class_3222, net.minecraft.class_8710$class_9154<?>);
-  public static boolean canSend(net.minecraft.class_3244, net.minecraft.class_2960);
-  public static boolean canSend(net.minecraft.class_3244, net.minecraft.class_8710$class_9154<?>);
-  public static <T extends net.minecraft.class_8710> net.minecraft.class_2596<net.minecraft.class_8705> createS2CPacket(T);
-  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_3222);
-  public static net.fabricmc.fabric.api.networking.v1.PacketSender getSender(net.minecraft.class_3244);
-  public static void send(net.minecraft.class_3222, net.minecraft.class_8710);
-  public static void reconfigure(net.minecraft.class_3222);
-  public static void reconfigure(net.minecraft.class_3244);
+Compiled from "TestWorldSave.java"
+public interface net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave {
+  public abstract java.nio.file.Path getSaveDirectory();
+  public abstract net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext open();
 }
 Compiled from "package-info.java"
-interface net.fabricmc.fabric.api.networking.v1.package-info {
-}
-=== jar /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-key-binding-api-v1/1.1.7+4fc5413f3e/e3085cba5258bcbee165350caadd1c9a400e5724/fabric-key-binding-api-v1-1.1.7+4fc5413f3e.jar
-Compiled from "KeyBindingHelper.java"
-public final class net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper {
-  public static net.minecraft.class_304 registerKeyBinding(net.minecraft.class_304);
-  public static net.minecraft.class_3675$class_306 getBoundKeyOf(net.minecraft.class_304);
-}
-Compiled from "package-info.java"
-interface net.fabricmc.fabric.api.client.keybinding.v1.package-info {
+interface net.fabricmc.fabric.api.client.gametest.v1.world.package-info {
 }
