@@ -1,0 +1,47 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'emberforge.minimapblock'
+
+base {
+    archivesName = 'minimap-block-client-test'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// A real client, run headless on CI, joins a Paper server with the plugin.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'minimapblock-test'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
+// The live test joins a local offline-mode server under this name.
+loom.runs.matching { it.name == 'clientGameTest' }.configureEach {
+    programArgs '--username', 'XTest'
+    // Joining a separate server process needs the test harness's packet syncing off.
+    vmArg '-Dfabric.client.gametest.disableNetworkSynchronizer=true'
+    vmArg '-Dfabric.addMods=/tmp/mods'
+}

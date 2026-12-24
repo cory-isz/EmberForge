@@ -1,0 +1,15 @@
+name: MinimapBlock
+version: '${project.version}'
+main: emberforge.minimapblock.MinimapBlockPlugin
+api-version: '1.21'
+description: Turns off Xaero's Minimap for every player and leaves Xaero's World Map alone.
+author: Cory
+commands:
+  minimapblock:
+    description: Show who has Xaero's mods, or reload the config
+    usage: /<command> status | reload
+    permission: minimapblock.admin
+permissions:
+  minimapblock.admin:
+    description: Use /minimapblock
+    default: op

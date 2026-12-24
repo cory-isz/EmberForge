@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "minimapblock-test",
+  "version": "1.0.0",
+  "name": "MinimapBlock client test",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["emberforge.minimapblock.test.XaeroTest"] }
+}
