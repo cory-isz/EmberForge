@@ -1,5 +1,7 @@
+mod xaeroworldmap 1.47.2
 mod xaerolib 1.8.5
 mod xaerominimap 26.6.2
-mod xaeroworldmap 1.47.2
 == Plugin off: how the mods behave by themselves
-FAILED: joined
+ok: joined
+before the AuthMe login, minimap off: false
+FAILED: AuthMe login works

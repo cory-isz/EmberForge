@@ -1,146 +1,123 @@
 Downloading mojang_1.21.11.jar
 Applying patches
 Starting org.bukkit.craftbukkit.Main
-2026-12-24T20:33:37.854939019Z ServerMain WARN Advanced terminal features are not available in this environment
-[20:33:38 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1021-aws (amd64)
-[20:33:38 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
-[20:33:38 INFO]: [PluginInitializerManager] Initializing plugins...
-[20:33:39 INFO]: [ReobfServer] Remapping server...
-[20:33:43 INFO]: [ReobfServer] Done remapping server in 4673ms.
-[20:33:43 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
-[20:33:43 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 70ms.
-[20:33:43 INFO]: [PluginInitializerManager] Initialized 1 plugin
-[20:33:43 INFO]: [PluginInitializerManager] Bukkit plugins (1):
+2026-12-24T20:38:59.361872046Z ServerMain WARN Advanced terminal features are not available in this environment
+[20:38:59 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+[20:38:59 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[20:39:00 INFO]: [PluginInitializerManager] Initializing plugins...
+[20:39:00 INFO]: [ReobfServer] Remapping server...
+[20:39:07 INFO]: [ReobfServer] Done remapping server in 6327ms.
+[20:39:07 INFO]: [PluginRemapper] Remapping plugin 'plugins/MinimapBlock-1.0.0.jar'...
+[20:39:07 INFO]: [PluginRemapper] Done remapping plugin 'plugins/MinimapBlock-1.0.0.jar' in 145ms.
+[20:39:07 INFO]: [PluginInitializerManager] Initialized 1 plugin
+[20:39:07 INFO]: [PluginInitializerManager] Bukkit plugins (1):
  - MinimapBlock (1.0.0)
 WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/tmp/paper/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
 WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-[20:33:47 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[20:33:47 INFO]: Found new data pack file/bukkit, loading it automatically
-[20:33:47 INFO]: Found new data pack paper, loading it automatically
-[20:33:47 INFO]: No existing world data, creating new world
-[20:33:47 ERROR]: No key layers in MapLike[{}]
-[20:33:48 INFO]: Loaded 1470 recipes
-[20:33:48 INFO]: Loaded 1584 advancements
-[20:33:48 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
-[20:33:48 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 332.3ms
-[20:33:48 INFO]: Starting minecraft server version 1.21.11
-[20:33:48 INFO]: Loading properties
-[20:33:48 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[20:33:48 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[20:33:49 INFO]: Server Ping Player Sample Count: 12
-[20:33:49 INFO]: Using 4 threads for Netty based IO
-[20:33:49 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[20:33:49 INFO]: Default game type: SURVIVAL
-[20:33:49 INFO]: Generating keypair
-[20:33:49 INFO]: Starting Minecraft server on *:25565
-[20:33:49 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[20:33:49 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[20:33:50 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
-[20:33:50 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[20:33:50 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[20:33:50 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[20:33:50 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[20:33:50 INFO]: Preparing level "world"
-[20:33:50 ERROR]: No key layers in MapLike[{}]
-[20:33:50 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
-[20:33:50 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
-[20:33:50 INFO]: Selecting spawn point for world 'minecraft:overworld'...
-[20:33:50 ERROR]: No key layers in MapLike[{}]
-[20:33:50 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
-[20:33:51 ERROR]: No key layers in MapLike[{}]
-[20:33:51 INFO]: Selecting spawn point for world 'minecraft:the_end'...
-[20:33:51 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
-[20:33:51 INFO]: Preparing spawn area: 100%
-[20:33:51 INFO]: Prepared spawn area in 1411 ms
-[20:33:51 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
-[20:33:51 INFO]: Preparing spawn area: 100%
-[20:33:51 INFO]: Prepared spawn area in 1030 ms
-[20:33:51 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
-[20:33:51 INFO]: Preparing spawn area: 100%
-[20:33:51 INFO]: Prepared spawn area in 210 ms
-[20:33:51 INFO]: Done preparing level "world" (1.642s)
-[20:33:51 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0
-[20:33:51 INFO]: [spark] Starting background profiler...
-[20:33:52 INFO]: Running delayed init tasks
-[20:33:52 INFO]: Done (15.687s)! For help, type "help"
-[20:33:52 INFO]: *************************************************************************************
-[20:33:52 INFO]: This is the first time you're starting this server.
-[20:33:52 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
-[20:33:52 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
-[20:33:52 INFO]: *************************************************************************************
-[20:33:52 WARN]: *************************************************************************************
-[20:33:52 WARN]: You are running the latest build for your Minecraft version (1.21.11)
-[20:33:52 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
-[20:33:52 WARN]: It is recommended that you update as soon as possible
-[20:33:52 WARN]: https://papermc.io/downloads/paper
-[20:33:52 WARN]: *************************************************************************************
-[20:35:18 INFO]: MinimapBlock config reloaded.
-[20:35:19 INFO]: UUID of player XTest is cd9ac590-2257-372c-903f-a67cb0d075e9
-[20:35:21 INFO]: XTest joined the game
-[20:35:21 INFO]: XTest[/127.0.0.1:33886] logged in with entity id 1 at ([world]9.5, -60.0, 0.5)
-[20:35:21 INFO]: [MinimapBlock] XTest has Xaero's Minimap.
-[20:35:29 INFO]: Showing new actionbar title for XTest
-[20:35:32 INFO]: XTest has made the advancement [We Need to Go Deeper]
-[20:35:32 INFO]: Teleported XTest to 0.500000, 80.000000, 0.500000
-[20:35:37 INFO]: Teleported XTest to 0.500000, -60.000000, 0.500000
-[20:35:42 INFO]: XTest was killed
-[20:35:42 INFO]: Killed XTest
-[20:35:46 INFO]: XTest lost connection: Disconnected
-[20:35:46 INFO]: XTest left the game
-[20:35:48 INFO]: MinimapBlock config reloaded.
-[20:35:49 INFO]: UUID of player XTest is cd9ac590-2257-372c-903f-a67cb0d075e9
-[20:35:49 INFO]: XTest joined the game
-[20:35:49 INFO]: XTest[/127.0.0.1:51682] logged in with entity id 16 at ([world]-0.5, -60.0, -0.5)
-[20:35:49 INFO]: [MinimapBlock] XTest has Xaero's Minimap.
-[20:35:55 INFO]: Teleported XTest to 0.500000, 80.000000, 0.500000
-[20:36:00 INFO]: Teleported XTest to 0.500000, -60.000000, 0.500000
-[20:36:05 INFO]: XTest was killed
-[20:36:05 INFO]: Killed XTest
-[20:36:09 INFO]: Hiding the minimap: on. When detected: log.
-[20:36:09 INFO]: XTest: Minimap
-[20:36:10 INFO]: XTest lost connection: Disconnected
-[20:36:10 INFO]: XTest left the game
-[20:36:11 INFO]: MinimapBlock config reloaded.
-[20:36:12 INFO]: UUID of player XTest is cd9ac590-2257-372c-903f-a67cb0d075e9
-[20:36:12 INFO]: XTest joined the game
-[20:36:12 INFO]: XTest[/127.0.0.1:46610] logged in with entity id 37 at ([world]5.5, -60.0, 5.5)
-[20:36:12 INFO]: [MinimapBlock] XTest has Xaero's Minimap, kicked.
-[20:36:12 INFO]: XTest lost connection: Xaero's Minimap isn't allowed here. Remove it and rejoin. Xaero's World Map is fine.
-[20:36:12 INFO]: XTest left the game
-[20:36:19 INFO]: MinimapBlock config reloaded.
-[20:36:21 INFO]: Stopping the server
-[20:36:21 INFO]: Stopping server
-[20:36:21 INFO]: [MinimapBlock] Disabling MinimapBlock v1.0.0
-[20:36:21 INFO]: Saving players
-[20:36:21 INFO]: Saving worlds
-[20:36:21 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[20:36:21 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
-[20:36:21 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
-[20:36:21 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
-[20:36:22 INFO]: [ChunkHolderManager] Saved 135 block chunks, 92 entity chunks, 0 poi chunks in world 'world' in 0.04s
-[20:36:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
-[20:36:22 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
-[20:36:22 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
-[20:36:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
-[20:36:22 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
-[20:36:22 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
-[20:36:22 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
-[20:36:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
-[20:36:22 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
-[20:36:22 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
-[20:36:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
-[20:36:22 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
-[20:36:22 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
-[20:36:22 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
-[20:36:22 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
-[20:36:22 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
-[20:36:22 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[20:36:22 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[20:36:22 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[20:36:22 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
-[20:36:22 INFO]: Waiting for all RegionFile I/O tasks to complete...
-[20:36:22 INFO]: All RegionFile I/O tasks to complete
-[20:36:22 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
-[20:36:22 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[20:39:11 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[20:39:12 INFO]: Found new data pack file/bukkit, loading it automatically
+[20:39:12 INFO]: Found new data pack paper, loading it automatically
+[20:39:12 INFO]: No existing world data, creating new world
+[20:39:12 ERROR]: No key layers in MapLike[{}]
+[20:39:13 INFO]: Loaded 1470 recipes
+[20:39:13 INFO]: Loaded 1584 advancements
+[20:39:13 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[20:39:13 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 343.8ms
+[20:39:14 INFO]: Starting minecraft server version 1.21.11
+[20:39:14 INFO]: Loading properties
+[20:39:14 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[20:39:14 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[20:39:14 INFO]: Server Ping Player Sample Count: 12
+[20:39:14 INFO]: Using 4 threads for Netty based IO
+[20:39:14 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[20:39:15 INFO]: Default game type: SURVIVAL
+[20:39:15 INFO]: Generating keypair
+[20:39:15 INFO]: Starting Minecraft server on *:25565
+[20:39:15 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[20:39:15 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[20:39:15 INFO]: [MinimapBlock] Loading server plugin MinimapBlock v1.0.0
+[20:39:15 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:39:15 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[20:39:15 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:39:15 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[20:39:15 INFO]: Preparing level "world"
+[20:39:15 ERROR]: No key layers in MapLike[{}]
+[20:39:15 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[20:39:15 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[20:39:15 INFO]: Selecting spawn point for world 'minecraft:overworld'...
+[20:39:16 ERROR]: No key layers in MapLike[{}]
+[20:39:16 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
+[20:39:17 ERROR]: No key layers in MapLike[{}]
+[20:39:17 INFO]: Selecting spawn point for world 'minecraft:the_end'...
+[20:39:17 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[20:39:17 INFO]: Preparing spawn area: 100%
+[20:39:17 INFO]: Prepared spawn area in 1828 ms
+[20:39:17 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[20:39:17 INFO]: Preparing spawn area: 100%
+[20:39:17 INFO]: Prepared spawn area in 1330 ms
+[20:39:17 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[20:39:17 INFO]: Preparing spawn area: 100%
+[20:39:17 INFO]: Prepared spawn area in 301 ms
+[20:39:17 INFO]: Done preparing level "world" (2.109s)
+[20:39:17 INFO]: [MinimapBlock] Enabling MinimapBlock v1.0.0
+[20:39:17 INFO]: [spark] Starting background profiler...
+[20:39:18 INFO]: Running delayed init tasks
+[20:39:18 INFO]: Done (20.491s)! For help, type "help"
+[20:39:18 INFO]: *************************************************************************************
+[20:39:18 INFO]: This is the first time you're starting this server.
+[20:39:18 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[20:39:18 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[20:39:18 INFO]: *************************************************************************************
+[20:39:18 WARN]: *************************************************************************************
+[20:39:18 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[20:39:18 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[20:39:18 WARN]: It is recommended that you update as soon as possible
+[20:39:18 WARN]: https://papermc.io/downloads/paper
+[20:39:18 WARN]: *************************************************************************************
+[20:40:53 INFO]: MinimapBlock config reloaded.
+[20:40:55 INFO]: UUID of player XTest is cd9ac590-2257-372c-903f-a67cb0d075e9
+[20:40:58 INFO]: XTest joined the game
+[20:40:58 INFO]: XTest[/127.0.0.1:55586] logged in with entity id 1 at ([world]2.5, -60.0, 3.5)
+[20:40:58 INFO]: [MinimapBlock] XTest has Xaero's Minimap.
+[20:41:07 INFO]: Showing new actionbar title for XTest
+[20:41:10 INFO]: XTest has made the advancement [We Need to Go Deeper]
+[20:41:10 INFO]: Teleported XTest to 0.500000, 80.000000, 0.500000
+[20:41:14 WARN]: XTest was kicked for floating too long!
+[20:41:14 INFO]: XTest lost connection: Flying is not enabled on this server
+[20:41:14 INFO]: XTest left the game
+[20:41:17 INFO]: Stopping the server
+[20:41:17 INFO]: Stopping server
+[20:41:17 INFO]: [MinimapBlock] Disabling MinimapBlock v1.0.0
+[20:41:17 INFO]: Saving players
+[20:41:17 INFO]: Saving worlds
+[20:41:17 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:41:17 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[20:41:17 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[20:41:17 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[20:41:18 INFO]: [ChunkHolderManager] Saved 2209 block chunks, 625 entity chunks, 0 poi chunks in world 'world' in 0.81s
+[20:41:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+[20:41:18 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+[20:41:18 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[20:41:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[20:41:18 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[20:41:18 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[20:41:19 INFO]: [ChunkHolderManager] Saved 1299 block chunks, 133 entity chunks, 0 poi chunks in world 'world_nether' in 0.60s
+[20:41:19 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+[20:41:19 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+[20:41:19 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[20:41:19 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[20:41:19 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[20:41:19 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[20:41:19 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
+[20:41:19 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+[20:41:19 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+[20:41:19 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:41:19 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:41:19 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:41:19 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:41:19 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[20:41:19 INFO]: All RegionFile I/O tasks to complete
+[20:41:19 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[20:41:19 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
