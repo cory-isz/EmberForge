@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p ci-out
           gradle build --stacktrace --console=plain > ci-out/mod-build.log 2>&1 && echo OK > ci-out/mod-status || echo FAILED > ci-out/mod-status
-          tail -60 ci-out/mod-build.log
+          grep -E "error:|warning: \\[|What went wrong|Caused by" -A6 ci-out/mod-build.log | head -200 || true
           cp gradle.properties ci-out/gradle.properties.used
           rm -f ci-out/*.jar
           cp build/libs/*.jar ci-out/ 2>/dev/null || true
@@ -76,6 +76,8 @@ jobs:
           done
 
       - name: Build and test the plugin
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_21_X64 }}
         run: |
           chmod +x gradlew
           ./gradlew :ingame-panel:build --console=plain > ingame-panel-mod/ci-out/plugin-build.log 2>&1 && echo OK > ingame-panel-mod/ci-out/plugin-status || echo FAILED > ingame-panel-mod/ci-out/plugin-status
@@ -88,4 +90,5 @@ jobs:
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add -f ingame-panel-mod/ci-out
           git commit -m "Ingame Panel CI results [skip ci]" || exit 0
+          git stash -u || true
           for n in 1 2 3; do git pull --rebase origin ingame-panel && git push origin HEAD:ingame-panel && break; sleep 5; done
