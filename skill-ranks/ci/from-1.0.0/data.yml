@@ -1,0 +1,12 @@
+players:
+  00000000-0000-3000-8000-000000000001:
+    name: Old_Timer
+    points: 100.5
+    kills: 9
+    deaths: 2
+    other-deaths: 1
+    day: 20446
+    day-start: 60.0
+    recent-kills:
+      00000000-0000-3000-8000-000000000002:
+      - 1766590000000

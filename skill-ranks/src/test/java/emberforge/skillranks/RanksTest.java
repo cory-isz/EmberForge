@@ -67,7 +67,8 @@ class RanksTest {
     void tierEdges() {
         Settings s = ranks.settings();
         assertEquals(Tier.F, s.tier(74.99));
-        assertEquals(Tier.E, s.tier(75));
+        assertEquals(Tier.F, s.tier(199.9));
+        assertEquals(Tier.D, s.tier(200));
         assertEquals(Tier.A, s.tier(1099.9));
         assertEquals(Tier.S, s.tier(1100));
         assertEquals(Tier.S, s.tier(9999));
@@ -144,7 +145,7 @@ class RanksTest {
             }
             assertTrue(ranks.get(A).points() - before <= 75 + 1e-9);
             if (days == 0) {
-                assertEquals(Tier.E, ranks.settings().tier(ranks.get(A).points()));
+                assertEquals(Tier.F, ranks.settings().tier(ranks.get(A).points()));
             }
             days++;
         }
@@ -220,9 +221,22 @@ class RanksTest {
         }
     }
 
+    /** The files a server that ran 1.0.0 has: a config with an E line, and a player who was in E. */
+    @Test
+    void filesFrom100StillWork() throws Exception {
+        List<String> warnings = new ArrayList<>();
+        Settings old = Settings.load(YamlConfiguration.loadConfiguration(new File("ci/from-1.0.0/config.yml")), warnings::add);
+        assertEquals(settings(""), old);
+        assertEquals(List.of(), warnings);
+        Storage.load(new File("ci/from-1.0.0/data.yml"), ranks);
+        PlayerStats s = ranks.get(ranks.find("Old_Timer"));
+        assertEquals(new PlayerStats("Old_Timer", 100.5, 9, 2, 1, 20446, 60), s);
+        assertEquals(Tier.F, old.tier(s.points()));
+    }
+
     @Test
     void badConfigFallsBackWithAWarning() {
-        for (String bad : List.of("tiers: {F: 5}", "tiers: {E: 300}", "tiers: {S: lots}", "points: {gap: 0}",
+        for (String bad : List.of("tiers: {F: 5}", "tiers: {D: 400}", "tiers: {S: lots}", "points: {gap: 0}",
                 "points: {max-climb-per-day: -1}", "points: {max-per-kill: abc}", "anti-farm: {repeat-kill-worth: [2]}",
                 "discord: {leaderboard: {channel-id: general}}", "discord: {roles: {name: Rank}}")) {
             List<String> warnings = new ArrayList<>();

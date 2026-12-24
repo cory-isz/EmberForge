@@ -2,9 +2,9 @@ package emberforge.skillranks;
 
 import java.util.Locale;
 
-/** The seven tiers, lowest first. */
+/** The six tiers, lowest first. */
 public enum Tier {
-    F(0x9E9E9E), E(0xA1887F), D(0x66BB6A), C(0x42A5F5), B(0xAB47BC), A(0xFFA726), S(0xFFD600);
+    F(0x9E9E9E), D(0x66BB6A), C(0x42A5F5), B(0xAB47BC), A(0xFFA726), S(0xFFD600);
 
     private final int color;
 

@@ -3,7 +3,6 @@
 # Points a player needs for each tier. Must go up from F to S, and F must be 0.
 tiers:
   F: 0
-  E: 75
   D: 200
   C: 350
   B: 550
@@ -42,13 +41,14 @@ discord:
   leaderboard:
     # Right-click a channel in Discord > Copy Channel ID. Leave "" for no leaderboard.
     channel-id: ""
-    # How many players to list (1 to 25).
-    size: 10
+    # The board lists every tier from S to F with its players and their kills.
+    # The most names to show in one tier (1 to 100). The rest become "+5 more".
+    players-per-tier: 25
     # Seconds between updates. The message is only edited when something changed.
     update-seconds: 60
   roles:
     # Gives linked players a role for their tier. The bot needs the Manage Roles permission.
     # Missing roles are created for you, with no permissions.
     enabled: false
-    # %tier% becomes F, E, D, C, B, A or S.
+    # %tier% becomes F, D, C, B, A or S.
     name: "%tier% Tier"

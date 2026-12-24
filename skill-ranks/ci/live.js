@@ -39,6 +39,11 @@ async function fight (killer, victim) {
   ok(dead, `${killer.username} killed ${victim.username}`); await sleep(1500)
 }
 async function main () {
+  if (process.argv[3]) {
+    await console_('rank Old_Timer', /Old_Timer: F tier, 100 points/, 'a 1.0.0 player with 100 points is now F')
+    await console_('rank Old_Timer', /9 kills, 2 deaths/, 'and kept kills and deaths')
+    con('rank reset Old_Timer')
+  }
   const a = await join('Alpha'), b = await join('Beta')
   await saw(a, 'You start in F tier', 'a new player is told they start in F'); await saw(b, 'You start in F tier', 'and so is the second')
   await say(a, '/rank', 'Alpha: F tier, 0 points', '/rank shows F right away')
@@ -62,8 +67,8 @@ async function main () {
   await rearm(b)
   con('rank reset Alpha'); await sleep(500); con('rank set Alpha 1110'); await sleep(500)
   await fight(b, a); await saw(b, '+20 points', 'S against S gives 20'); await saw(a, 'You dropped to A tier', 'losing drops a tier')
-  con('rank set Beta 60'); await sleep(500)
-  await fight(b, a); await saw(b, 'You climbed to E tier', 'beating a much stronger player climbs a tier')
+  con('rank set Beta 180'); await sleep(500)
+  await fight(b, a); await saw(b, 'You climbed to D tier', 'beating a much stronger player climbs a tier')
   await setConfig('max-climb-per-day: 75', 'max-climb-per-day: 1')
   con('rank set Beta 500'); con('rank set Alpha 500'); await sleep(500); await setConfig('repeat-kill-worth: [1.0, 0.5, 0.25]', 'repeat-kill-worth: [1, 1, 1, 1, 1, 1]')
   await fight(b, a); await saw(b, '+1 points', 'the daily limit cuts the gain'); await fight(b, a); await saw(b, "today's climb limit", 'and then stops it')
@@ -73,7 +78,7 @@ async function main () {
   await rearm(b); await fight(b, a)
   await console_('rank Beta', new RegExp(`${kills} kills, 6 deaths`), 'kills in creative do not count')
   await say(a, '/rank reset Beta', "don't have permission", 'players cannot use staff commands')
-  await say(a, '/rank top', '#1 Beta', '/rank top'); await say(a, '/rank help', 'How ranks work', '/rank help')
+  await say(a, '/rank top', '#1 Beta', '/rank top'); await say(a, '/rank help', 'How ranks work', '/rank help'); ok(!a.seen.some(s => / E tier|E tier/.test(s)), 'no E tier in the help')
   await say(a, '/rank nobodyhere', 'No rank found', 'unknown player'); await say(a, '/rank top 99', 'Pick a page', 'bad page')
   a.removeAllListeners('kicked'); b.removeAllListeners('kicked'); a.quit(); b.quit(); await sleep(1000)
   console.log(checks + ' live checks passed'); process.exit(0)

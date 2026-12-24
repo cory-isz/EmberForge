@@ -33,7 +33,7 @@ class DiscordSrvBridgeTest {
 
     @BeforeEach
     void setUp() {
-        ranks = new Ranks(RanksTest.settings("discord: {leaderboard: {channel-id: '" + CHANNEL + "', size: 2}, roles: {enabled: true}}"));
+        ranks = new Ranks(RanksTest.settings("discord: {leaderboard: {channel-id: '" + CHANNEL + "', players-per-tier: 2}, roles: {enabled: true}}"));
         ranks.join(RanksTest.A, "Some_Player", 0);
         ranks.join(RanksTest.B, "Beta", 0);
         ranks.setPoints(RanksTest.A, 1200, 0);
@@ -69,10 +69,10 @@ class DiscordSrvBridgeTest {
         b.updateBoard();
         verify(channel, times(1)).sendMessageEmbeds(any(MessageEmbed.class));
         verify(channel, never()).editMessageEmbedsById(anyString(), any(MessageEmbed.class));
-        ranks.otherDeath(RanksTest.B, "Beta", 0); // not shown on the board
+        ranks.setPoints(RanksTest.B, 50, 0); // still F, so the board stays the same
         b.updateBoard();
         verify(edit, never()).complete();
-        ranks.setPoints(RanksTest.B, 90, 0);
+        ranks.setPoints(RanksTest.B, 250, 0);
         b.updateBoard();
         verify(channel).editMessageEmbedsById(eq("42"), any(MessageEmbed.class));
 
@@ -89,12 +89,49 @@ class DiscordSrvBridgeTest {
 
     @Test
     void boardAndCardText() {
-        assertEquals("**#1** `Some_Player` **S** · 1200 points · 0 kills, 0 deaths\n**#2** `Beta` **F** · 0 points · 0 kills, 0 deaths\n",
-                bridge().boardText());
+        for (int i = 0; i < 4; i++) {
+            ranks.put(new UUID(9, i), new PlayerStats("__f_" + i, 0, i, 0, 0, 0, 0));
+        }
+        assertEquals("""
+                **S**
+                Some\\_Player · 0 kills
+
+                **A**
+                Nobody yet
+
+                **B**
+                Nobody yet
+
+                **C**
+                Nobody yet
+
+                **D**
+                Nobody yet
+
+                **F**
+                \\_\\_f\\_3 · 3 kills
+                \\_\\_f\\_2 · 2 kills
+                +3 more
+                """, bridge().boardText());
         MessageEmbed card = bridge().card(ranks.get(RanksTest.B));
-        assertTrue(card.getDescription().contains("**F tier**, 0 points, #2"), card.getDescription());
-        assertTrue(card.getDescription().endsWith("75 more points to E tier"));
+        assertTrue(card.getDescription().contains("**F tier**, 0 points, #6"), card.getDescription());
+        assertTrue(card.getDescription().endsWith("200 more points to D tier"));
         assertEquals("Some\\_Player", bridge().card(ranks.get(RanksTest.A)).getTitle());
+    }
+
+    @Test
+    void hugeServersStayUnderDiscordsLimit() {
+        ranks.settings(RanksTest.settings("discord: {leaderboard: {channel-id: '" + CHANNEL + "', players-per-tier: 100}}"));
+        for (int i = 0; i < 1200; i++) {
+            ranks.put(new UUID(9, i), new PlayerStats("________________", i, 100_000 + i, 0, 0, 0, 0));
+        }
+        String text = bridge().boardText();
+        assertTrue(text.length() <= 4096 && text.length() > 3500, "length " + text.length());
+        for (Tier t : Tier.values()) {
+            assertTrue(text.contains("**" + t + "**\n\\_"), "players listed in " + t);
+        }
+        assertTrue(text.contains(" more\n"));
+        new github.scarsz.discordsrv.dependencies.jda.api.EmbedBuilder().setTitle("Player ranks").setDescription(text).build(); // throws if too long
     }
 
     @Test
@@ -139,10 +176,10 @@ class DiscordSrvBridgeTest {
             when(action.setPermissions(0L)).thenReturn(action);
             return action;
         });
-        assertEquals(7, bridge().tierRoles(guild).size());
-        assertEquals(List.of("S Tier", "A Tier", "B Tier", "C Tier", "D Tier", "E Tier", "F Tier"), made);
-        assertEquals(7, bridge().tierRoles(guild).size());
-        assertEquals(7, made.size(), "a restart must not create them again");
+        assertEquals(6, bridge().tierRoles(guild).size());
+        assertEquals(List.of("S Tier", "A Tier", "B Tier", "C Tier", "D Tier", "F Tier"), made);
+        assertEquals(6, bridge().tierRoles(guild).size());
+        assertEquals(6, made.size(), "a restart must not create them again");
     }
 
     @Test
@@ -170,8 +207,8 @@ class DiscordSrvBridgeTest {
         when(find.complete()).thenReturn(member);
         when(guild.modifyMemberRoles(any(Member.class), anyCollection(), anyCollection())).thenReturn(change);
         when(member.getRoles()).thenReturn(List.of(vip, roles.get(Tier.F)));
-        bridge().apply(guild, "7", Tier.E, roles);
-        verify(guild).modifyMemberRoles(member, List.of(roles.get(Tier.E)), List.of(roles.get(Tier.F)));
+        bridge().apply(guild, "7", Tier.D, roles);
+        verify(guild).modifyMemberRoles(member, List.of(roles.get(Tier.D)), List.of(roles.get(Tier.F)));
         bridge().apply(guild, "7", Tier.F, roles); // already right: no request
         verify(change, times(1)).complete();
         bridge().apply(guild, "7", null, roles); // unlinked

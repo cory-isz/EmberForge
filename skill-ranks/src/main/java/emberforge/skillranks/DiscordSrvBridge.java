@@ -25,6 +25,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -169,21 +170,48 @@ public class DiscordSrvBridge implements DiscordBridge, SlashCommandProvider {
             text.append("\n").append((int) Math.ceil(cfg.thresholds().get(tier.next()) - s.points()))
                     .append(" more points to ").append(tier.next()).append(" tier");
         }
-        return new EmbedBuilder().setTitle(s.name().replace("_", "\\_")).setDescription(text).setColor(tier.color()).build();
+        return new EmbedBuilder().setTitle(plain(s.name())).setDescription(text).setColor(tier.color()).build();
     }
 
     // ---- leaderboard ----
 
+    /** Every tier from S to F with its players' names and kills, most kills first. */
     String boardText() {
-        StringBuilder text = new StringBuilder();
-        List<PlayerStats> top = ranks.top();
-        for (int i = 0; i < Math.min(cfg.leaderboardSize(), top.size()); i++) {
-            PlayerStats s = top.get(i);
-            text.append("**#").append(i + 1).append("** `").append(s.name()).append("` **").append(cfg.tier(s.points()))
-                    .append("** · ").append(s.shownPoints()).append(" points · ").append(s.kills()).append(" kills, ")
-                    .append(s.deaths()).append(" deaths\n");
+        Map<Tier, List<PlayerStats>> groups = new EnumMap<>(Tier.class);
+        for (PlayerStats s : ranks.top()) {
+            groups.computeIfAbsent(cfg.tier(s.points()), t -> new ArrayList<>()).add(s);
         }
-        return text.isEmpty() ? "Nobody is ranked yet." : text.toString();
+        groups.values().forEach(g -> g.sort(Comparator.comparingInt(PlayerStats::kills).reversed()));
+        int perTier = cfg.playersPerTier();
+        String text = boardText(groups, perTier);
+        while (text.length() > MessageEmbed.DESCRIPTION_MAX_LENGTH && perTier > 1) {
+            text = boardText(groups, --perTier); // Discord allows only so much text in one message
+        }
+        return text;
+    }
+
+    private static String boardText(Map<Tier, List<PlayerStats>> groups, int perTier) {
+        StringBuilder text = new StringBuilder();
+        Tier[] tiers = Tier.values();
+        for (int i = tiers.length - 1; i >= 0; i--) {
+            List<PlayerStats> group = groups.getOrDefault(tiers[i], List.of());
+            text.append(text.isEmpty() ? "" : "\n").append("**").append(tiers[i]).append("**\n");
+            if (group.isEmpty()) {
+                text.append("Nobody yet\n");
+            }
+            for (PlayerStats s : group.subList(0, Math.min(perTier, group.size()))) {
+                text.append(plain(s.name())).append(" · ").append(s.kills()).append(s.kills() == 1 ? " kill\n" : " kills\n");
+            }
+            if (group.size() > perTier) {
+                text.append("+").append(group.size() - perTier).append(" more\n");
+            }
+        }
+        return text.toString();
+    }
+
+    /** Stops Discord from turning characters in a name, like underscores, into formatting. */
+    private static String plain(String name) {
+        return name.replaceAll("([\\\\_*~`|>#])", "\\\\$1");
     }
 
     void updateBoard() {
@@ -196,7 +224,7 @@ public class DiscordSrvBridge implements DiscordBridge, SlashCommandProvider {
             warnOnce("The leaderboard channel wasn't found. Check discord.leaderboard.channel-id and that the bot can see the channel.");
             return;
         }
-        MessageEmbed embed = new EmbedBuilder().setTitle("Top players").setDescription(text).setColor(Tier.S.color()).build();
+        MessageEmbed embed = new EmbedBuilder().setTitle("Player ranks").setDescription(text).setColor(Tier.S.color()).build();
         String messageId = channel.getId().equals(state.getString("board.channel")) ? state.getString("board.message") : null;
         if (messageId != null) {
             try {
@@ -250,7 +278,7 @@ public class DiscordSrvBridge implements DiscordBridge, SlashCommandProvider {
         }
     }
 
-    /** Finds or creates the seven roles, or returns null if the bot isn't allowed to manage them. */
+    /** Finds or creates the six roles, or returns null if the bot isn't allowed to manage them. */
     Map<Tier, Role> tierRoles(Guild guild) {
         if (!guild.getSelfMember().hasPermission(Permission.MANAGE_ROLES)) {
             warnOnce("The bot needs the Manage Roles permission in Discord before it can give tier roles.");

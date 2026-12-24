@@ -11,10 +11,10 @@ import org.bukkit.configuration.ConfigurationSection;
 /** Everything from config.yml, checked. A bad value is reported and replaced by its default. */
 public record Settings(Map<Tier, Integer> thresholds, double maxPerKill, double gap, double lossMultiplier,
                        double maxClimbPerDay, List<Double> repeatWorth, int minPlaytimeMinutes, boolean blockSameIp,
-                       Set<String> ignoredWorlds, boolean showPoints, String leaderboardChannel, int leaderboardSize,
+                       Set<String> ignoredWorlds, boolean showPoints, String leaderboardChannel, int playersPerTier,
                        int leaderboardSeconds, boolean rolesEnabled, String roleName) {
 
-    private static final int[] DEFAULT_POINTS = {0, 75, 200, 350, 550, 800, 1100};
+    private static final int[] DEFAULT_POINTS = {0, 200, 350, 550, 800, 1100};
 
     public static Settings load(ConfigurationSection c, Consumer<String> warn) {
         String roleName = c.getString("discord.roles.name", "%tier% Tier");
@@ -38,7 +38,7 @@ public record Settings(Map<Tier, Integer> thresholds, double maxPerKill, double 
                 Set.copyOf(c.getStringList("ignored-worlds")),
                 c.getBoolean("show-points-after-kill", true),
                 channel,
-                (int) number(c, "discord.leaderboard.size", 10, 1, 25, warn),
+                (int) number(c, "discord.leaderboard.players-per-tier", 25, 1, 100, warn),
                 (int) number(c, "discord.leaderboard.update-seconds", 60, 15, 86_400, warn),
                 c.getBoolean("discord.roles.enabled", false),
                 roleName);
