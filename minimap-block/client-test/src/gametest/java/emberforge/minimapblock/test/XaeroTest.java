@@ -33,6 +33,7 @@ public class XaeroTest implements FabricClientGameTest {
         FabricLoader.getInstance().getAllMods().stream().map(m -> m.getMetadata())
                 .filter(m -> m.getId().contains("xaero")).forEach(m -> note("mod " + m.getId() + " " + m.getVersion()));
 
+        if ("authme".equals(System.getenv("CASE"))) { con("authme register XTest pass12345"); context.waitTicks(60); }
         note("== Plugin off: how the mods behave by themselves");
         config("hide-minimap: true", "hide-minimap: false");
         join(context, true);
@@ -136,9 +137,8 @@ public class XaeroTest implements FabricClientGameTest {
         if (mustStay) check(in, "joined");
         if (in && "authme".equals(System.getenv("CASE"))) {
             note("before the AuthMe login, minimap off: " + (minimap && off(context)));
-            con("authme register XTest pass12345"); context.waitTicks(20);
             con("authme forcelogin XTest"); context.waitTicks(40);
-            check(tail(12).contains("XTest logged in"), "AuthMe login works");
+            check(tail(12).contains("[AuthMe] XTest logged in"), "AuthMe login works");
         }
         return in;
     }
