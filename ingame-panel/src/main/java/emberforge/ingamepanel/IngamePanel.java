@@ -388,10 +388,8 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         if (!can(p, "ingamepanel.plugins")) { result(p, false, "No plugin access."); return; }
         Map<Path, Plugin> loaded = new HashMap<>();
         for (Plugin pl : getServer().getPluginManager().getPlugins()) {
-            try {
-                var src = pl.getClass().getProtectionDomain().getCodeSource();
-                if (src != null) loaded.put(Path.of(src.getLocation().toURI()).toRealPath(), pl);
-            } catch (Exception ignored) { }
+            Path jar = jarOf(pl);
+            if (jar != null) loaded.put(jar, pl);
         }
         List<Path> jars = new ArrayList<>();
         Path dir = pluginsDir();
@@ -418,6 +416,26 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
                     .s(pl == null ? "" : pl.getPluginMeta().getVersion());
         }
         send(p, out);
+    }
+
+    /**
+     * The jar a plugin was loaded from. Paper remaps plugins and loads a copy, so the class's own
+     * location isn't the jar in plugins/; JavaPlugin.getFile() is.
+     */
+    private static Path jarOf(Plugin pl) {
+        try {
+            if (pl instanceof JavaPlugin) {
+                Method m = JavaPlugin.class.getDeclaredMethod("getFile");
+                m.setAccessible(true);
+                Object f = m.invoke(pl);
+                if (f instanceof java.io.File file) return file.toPath().toRealPath();
+            }
+        } catch (Exception ignored) { }
+        try {
+            var src = pl.getClass().getProtectionDomain().getCodeSource();
+            if (src != null) return Path.of(src.getLocation().toURI()).toRealPath();
+        } catch (Exception ignored) { }
+        return null;
     }
 
     private Path pluginJar(Player p, String file) {
