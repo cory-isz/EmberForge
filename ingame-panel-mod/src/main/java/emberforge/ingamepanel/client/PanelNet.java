@@ -11,12 +11,16 @@ import java.util.Arrays;
 public final class PanelNet {
     private PanelNet() {}
 
+    /** Only for the screenshot test: pretend the plugin is there and send nothing. */
+    public static boolean offline;
+
     public static boolean canTalk() {
+        if (offline) return true;
         return MinecraftClient.getInstance().getNetworkHandler() != null && ClientPlayNetworking.canSend(PanelPayload.ID);
     }
 
     public static void send(Proto.Out out) {
-        if (!canTalk()) return;
+        if (offline || !canTalk()) return;
         ClientPlayNetworking.send(new PanelPayload(out.build()));
     }
 

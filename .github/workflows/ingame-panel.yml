@@ -51,9 +51,20 @@ jobs:
           rm -f ci-out/*.jar
           cp build/libs/*.jar ci-out/ 2>/dev/null || true
 
+      - name: Screenshot test (real client, headless)
+        working-directory: ingame-panel-mod
+        run: |
+          rm -f ci-out/*.png
+          if [ "$(cat ci-out/mod-status)" != OK ]; then exit 0; fi
+          sudo apt-get install -y -qq xvfb > /dev/null
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --console=plain > ci-out/gametest.log 2>&1 && echo OK > ci-out/gametest-status || echo FAILED > ci-out/gametest-status
+          grep -E "ERROR|Exception|FAILED|failed|passed" ci-out/gametest.log | head -40 || true
+          find . -path ./ci-out -prune -o -name 'panel-*.png' -print -exec cp {} ci-out/ \;
+
       - name: Dump Minecraft and Fabric API signatures
         working-directory: ingame-panel-mod
         run: |
+          if [ "$(cat ci-out/mod-status)" = OK ]; then exit 0; fi
           JAR=""
           for j in $(find .gradle ~/.gradle/caches -name '*.jar' -path '*minecraft*' 2>/dev/null); do
             if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/gui/screen/Screen.class'; then JAR="$j"; break; fi

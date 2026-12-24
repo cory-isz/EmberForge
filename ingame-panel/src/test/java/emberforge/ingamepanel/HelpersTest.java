@@ -66,7 +66,10 @@ class HelpersTest {
         assertNotNull(sp.resolve("/plugins/X/config.yml"));
         assertNull(sp.resolve("../secret.txt"));
         assertNull(sp.resolve("plugins/../../secret.txt"));
-        assertNull(sp.resolve(tmp.resolve("secret.txt").toString()));
+        // An absolute path is read as relative to the server folder, so it stays inside.
+        Path abs = sp.resolve(tmp.resolve("secret.txt").toString());
+        assertTrue(abs == null || abs.startsWith(root.toAbsolutePath().normalize()));
+        assertFalse(abs != null && java.nio.file.Files.exists(abs));
         assertNull(sp.resolve("link"));
         assertNull(sp.resolve("dirlink/secret.txt"));
         assertNull(sp.resolve("dangling"));

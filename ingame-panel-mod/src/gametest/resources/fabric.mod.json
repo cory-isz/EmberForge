@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ingamepanel-test",
+  "version": "1.0.0",
+  "name": "Ingame Panel screenshot test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["emberforge.ingamepanel.test.PanelScreenshots"]
+  },
+  "depends": { "ingamepanel": "*" }
+}

@@ -139,6 +139,11 @@ public final class PanelScreen extends Screen {
         clearAndInit();
     }
 
+    /** Used by the screenshot test. */
+    public void showTab(String name) {
+        switchTab(Tab.valueOf(name));
+    }
+
     private void requestTab() {
         switch (tab) {
             case CONSOLE -> { }
