@@ -1,153 +1,154 @@
 Downloading mojang_1.21.11.jar
 Applying patches
 Starting org.bukkit.craftbukkit.Main
-2026-12-24T13:52:19.726186078Z ServerMain WARN Advanced terminal features are not available in this environment
-[13:52:19 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
-[13:52:19 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
-[13:52:20 INFO]: [PluginInitializerManager] Initializing plugins...
-[13:52:20 INFO]: [ReobfServer] Remapping server...
-[13:52:26 INFO]: [ReobfServer] Done remapping server in 5210ms.
-[13:52:26 INFO]: [PluginRemapper] Remapping plugin 'plugins/IngamePanel-1.1.0.jar'...
-[13:52:26 INFO]: [PluginRemapper] Remapping plugin 'plugins/PanelTestHelper.jar'...
-[13:52:26 INFO]: [PluginRemapper] Done remapping plugin 'plugins/PanelTestHelper.jar' in 113ms.
-[13:52:26 INFO]: [PluginRemapper] Done remapping plugin 'plugins/IngamePanel-1.1.0.jar' in 119ms.
-[13:52:26 INFO]: [PluginInitializerManager] Initialized 2 plugins
-[13:52:26 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+2026-12-24T13:55:38.963741862Z ServerMain WARN Advanced terminal features are not available in this environment
+[13:55:39 INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+[13:55:39 INFO]: [bootstrap] Loading Paper 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) for Minecraft 1.21.11
+[13:55:39 INFO]: [PluginInitializerManager] Initializing plugins...
+[13:55:40 INFO]: [ReobfServer] Remapping server...
+[13:55:45 INFO]: [ReobfServer] Done remapping server in 4903ms.
+[13:55:45 INFO]: [PluginRemapper] Remapping plugin 'plugins/IngamePanel-1.1.0.jar'...
+[13:55:45 INFO]: [PluginRemapper] Remapping plugin 'plugins/PanelTestHelper.jar'...
+[13:55:45 INFO]: [PluginRemapper] Done remapping plugin 'plugins/IngamePanel-1.1.0.jar' in 118ms.
+[13:55:45 INFO]: [PluginRemapper] Done remapping plugin 'plugins/PanelTestHelper.jar' in 119ms.
+[13:55:45 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[13:55:45 INFO]: [PluginInitializerManager] Bukkit plugins (2):
  - IngamePanel (1.1.0), PanelTestHelper (1)
 WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/tmp/paper/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
 WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-[13:52:29 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
-[13:52:29 INFO]: Found new data pack file/bukkit, loading it automatically
-[13:52:29 INFO]: Found new data pack paper, loading it automatically
-[13:52:30 INFO]: No existing world data, creating new world
-[13:52:30 ERROR]: No key layers in MapLike[{}]
-[13:52:31 INFO]: Loaded 1470 recipes
-[13:52:31 INFO]: Loaded 1584 advancements
-[13:52:31 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
-[13:52:31 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 332.5ms
-[13:52:31 INFO]: Starting minecraft server version 1.21.11
-[13:52:31 INFO]: Loading properties
-[13:52:31 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
-[13:52:31 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
-[13:52:31 INFO]: Server Ping Player Sample Count: 12
-[13:52:31 INFO]: Using 4 threads for Netty based IO
-[13:52:32 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
-[13:52:32 INFO]: Default game type: SURVIVAL
-[13:52:32 INFO]: Generating keypair
-[13:52:32 INFO]: Starting Minecraft server on *:25565
-[13:52:32 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
-[13:52:32 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
-[13:52:32 INFO]: [IngamePanel] Loading server plugin IngamePanel v1.1.0
-[13:52:32 INFO]: [PanelTestHelper] Loading server plugin PanelTestHelper v1
-[13:52:32 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[13:52:32 WARN]: The server will make no attempt to authenticate usernames. Beware.
-[13:52:32 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[13:52:32 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[13:52:32 INFO]: Preparing level "world"
-[13:52:32 ERROR]: No key layers in MapLike[{}]
-[13:52:32 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
-[13:52:32 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
-[13:52:32 INFO]: Selecting spawn point for world 'minecraft:overworld'...
-[13:52:33 ERROR]: No key layers in MapLike[{}]
-[13:52:33 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
-[13:52:34 ERROR]: No key layers in MapLike[{}]
-[13:52:34 INFO]: Selecting spawn point for world 'minecraft:the_end'...
-[13:52:34 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
-[13:52:34 INFO]: Preparing spawn area: 100%
-[13:52:34 INFO]: Prepared spawn area in 1744 ms
-[13:52:34 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
-[13:52:34 INFO]: Preparing spawn area: 100%
-[13:52:34 INFO]: Prepared spawn area in 1334 ms
-[13:52:34 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
-[13:52:34 INFO]: Preparing spawn area: 100%
-[13:52:34 INFO]: Prepared spawn area in 287 ms
-[13:52:34 INFO]: Done preparing level "world" (1.920s)
-[13:52:34 INFO]: [IngamePanel] Enabling IngamePanel v1.1.0
-[13:52:34 INFO]: [IngamePanel] Ready. Staff with the Ingame Panel mod can open the panel in game.
-[13:52:34 INFO]: [PanelTestHelper] Enabling PanelTestHelper v1
-[13:52:34 INFO]: [spark] Starting background profiler...
-[13:52:35 INFO]: Running delayed init tasks
-[13:52:35 INFO]: Done (16.343s)! For help, type "help"
-[13:52:35 INFO]: *************************************************************************************
-[13:52:35 INFO]: This is the first time you're starting this server.
-[13:52:35 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
-[13:52:35 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
-[13:52:35 INFO]: *************************************************************************************
-[13:52:36 WARN]: *************************************************************************************
-[13:52:36 WARN]: You are running the latest build for your Minecraft version (1.21.11)
-[13:52:36 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
-[13:52:36 WARN]: It is recommended that you update as soon as possible
-[13:52:36 WARN]: https://papermc.io/downloads/paper
-[13:52:36 WARN]: *************************************************************************************
-[13:52:36 INFO]: Made PanelTest a server operator
-[13:52:36 INFO]: [IngamePanel] Console view is working.
-[13:53:11 INFO]: UUID of player PanelTest is be4d1649-4686-368e-9bcd-2573ff2915a3
-[13:53:13 INFO]: PanelTest joined the game
-[13:53:13 INFO]: PanelTest[/127.0.0.1:43598] logged in with entity id 1 at ([world]2.5, -60.0, 3.5)
-[13:53:16 INFO]: [IngamePanel] PanelTest (panel): console command: say hello from the panel
-[13:53:16 INFO]: [Not Secure] [Server] hello from the panel
-[13:53:17 INFO]: [IngamePanel] PanelTest (panel): saved plugins/Test/config.yml
-[13:53:17 INFO]: [IngamePanel] PanelTest (panel): saved plugins/Test/big.txt
-[13:53:17 INFO]: [IngamePanel] PanelTest (panel): made folder plugins/Test/My stuff
-[13:53:18 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/config.yml -> plain.txt
-[13:53:18 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/plain.txt -> config.yml
-[13:53:18 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/My stuff -> stuff
-[13:53:21 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/pic ture.bin (5000001 bytes)
-[13:53:26 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/pic ture.bin (3 bytes)
-[13:53:27 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/empty.txt (0 bytes)
-[13:53:27 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/a.txt (3 bytes)
-[13:53:30 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.plugins
-[13:53:30 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.plugins
-[13:53:31 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.files.delete
-[13:53:31 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.delete
-[13:53:31 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.files.edit
-[13:53:31 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.edit
-[13:53:32 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.use
-[13:53:32 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.use
-[13:53:33 INFO]: PanelTest issued server command: /paneltest PanelTest reset
-[13:53:33 INFO]: [PanelTestHelper] paneltest PanelTest reset
-[13:53:34 INFO]: PanelTest issued server command: /paneltest PanelTest deny ingamepanel.files.edit
-[13:53:34 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.edit
-[13:53:34 INFO]: PanelTest issued server command: /paneltest PanelTest reset
-[13:53:34 INFO]: [PanelTestHelper] paneltest PanelTest reset
-[13:53:34 INFO]: [IngamePanel] PanelTest (panel): minecraft:whitelist add Steve
-[13:53:34 INFO]: Added Steve to the whitelist
-[13:53:34 INFO]: PanelTest lost connection: Disconnected
-[13:53:35 INFO]: PanelTest left the game
-[13:53:35 INFO]: Stopping the server
-[13:53:35 INFO]: Stopping server
-[13:53:35 INFO]: [PanelTestHelper] Disabling PanelTestHelper v1
-[13:53:35 INFO]: [IngamePanel] Disabling IngamePanel v1.1.0
-[13:53:35 INFO]: Saving players
-[13:53:36 INFO]: Saving worlds
-[13:53:36 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
-[13:53:36 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
-[13:53:36 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
-[13:53:36 INFO]: [ChunkHolderManager] Saved 2209 block chunks, 625 entity chunks, 0 poi chunks in world 'world' in 0.77s
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
-[13:53:36 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
-[13:53:36 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
-[13:53:36 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
-[13:53:36 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
-[13:53:36 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
-[13:53:36 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
-[13:53:36 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
-[13:53:36 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
-[13:53:36 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
-[13:53:36 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
-[13:53:36 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
-[13:53:36 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
-[13:53:36 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[13:53:36 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[13:53:36 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[13:53:36 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
-[13:53:36 INFO]: Waiting for all RegionFile I/O tasks to complete...
-[13:53:36 INFO]: All RegionFile I/O tasks to complete
-[13:53:36 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
-[13:53:36 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[13:55:48 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[13:55:48 INFO]: Found new data pack file/bukkit, loading it automatically
+[13:55:48 INFO]: Found new data pack paper, loading it automatically
+[13:55:49 INFO]: No existing world data, creating new world
+[13:55:49 ERROR]: No key layers in MapLike[{}]
+[13:55:49 INFO]: Loaded 1470 recipes
+[13:55:49 INFO]: Loaded 1584 advancements
+[13:55:49 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[13:55:50 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 210.8ms
+[13:55:50 INFO]: Starting minecraft server version 1.21.11
+[13:55:50 INFO]: Loading properties
+[13:55:50 INFO]: This server is running Paper version 1.21.11-133-ver/1.21.11@55000b1 (2026-12-12T19:24:53Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[13:55:50 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[13:55:50 INFO]: Server Ping Player Sample Count: 12
+[13:55:50 INFO]: Using 4 threads for Netty based IO
+[13:55:50 INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[13:55:51 INFO]: Default game type: SURVIVAL
+[13:55:51 INFO]: Generating keypair
+[13:55:51 INFO]: Starting Minecraft server on *:25565
+[13:55:51 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[13:55:51 INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[13:55:51 INFO]: [IngamePanel] Loading server plugin IngamePanel v1.1.0
+[13:55:51 INFO]: [PanelTestHelper] Loading server plugin PanelTestHelper v1
+[13:55:51 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:55:51 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[13:55:51 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:55:51 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:55:51 INFO]: Preparing level "world"
+[13:55:51 ERROR]: No key layers in MapLike[{}]
+[13:55:51 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] NUMA enable flag is not set; however there is NUMA interaction support for this OS.
+[13:55:51 INFO]: [ca.spottedleaf.moonrise.common.util.MoonriseConstants] Detected 1 NUMA nodes.
+[13:55:51 INFO]: Selecting spawn point for world 'minecraft:overworld'...
+[13:55:52 ERROR]: No key layers in MapLike[{}]
+[13:55:52 INFO]: Selecting spawn point for world 'minecraft:the_nether'...
+[13:55:53 ERROR]: No key layers in MapLike[{}]
+[13:55:53 INFO]: Selecting spawn point for world 'minecraft:the_end'...
+[13:55:53 INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[13:55:53 INFO]: Preparing spawn area: 100%
+[13:55:53 INFO]: Prepared spawn area in 1893 ms
+[13:55:53 INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[13:55:53 INFO]: Preparing spawn area: 100%
+[13:55:53 INFO]: Prepared spawn area in 1108 ms
+[13:55:53 INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[13:55:53 INFO]: Preparing spawn area: 100%
+[13:55:53 INFO]: Prepared spawn area in 172 ms
+[13:55:53 INFO]: Done preparing level "world" (2.156s)
+[13:55:53 INFO]: [IngamePanel] Enabling IngamePanel v1.1.0
+[13:55:53 INFO]: [IngamePanel] Ready. Staff with the Ingame Panel mod can open the panel in game.
+[13:55:53 INFO]: [PanelTestHelper] Enabling PanelTestHelper v1
+[13:55:53 INFO]: [spark] Starting background profiler...
+[13:55:54 INFO]: Running delayed init tasks
+[13:55:54 INFO]: Done (15.773s)! For help, type "help"
+[13:55:54 INFO]: *************************************************************************************
+[13:55:54 INFO]: This is the first time you're starting this server.
+[13:55:54 INFO]: It's recommended you read our 'Getting Started' documentation for guidance.
+[13:55:54 INFO]: View this and more helpful information here: https://docs.papermc.io/paper/next-steps
+[13:55:54 INFO]: *************************************************************************************
+[13:55:54 WARN]: *************************************************************************************
+[13:55:54 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[13:55:54 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[13:55:54 WARN]: It is recommended that you update as soon as possible
+[13:55:54 WARN]: https://papermc.io/downloads/paper
+[13:55:54 WARN]: *************************************************************************************
+[13:55:55 INFO]: [IngamePanel] Console view is working.
+[13:55:55 INFO]: Made PanelTest a server operator
+[13:56:30 INFO]: UUID of player PanelTest is be4d1649-4686-368e-9bcd-2573ff2915a3
+[13:56:32 INFO]: PanelTest joined the game
+[13:56:32 INFO]: PanelTest[/127.0.0.1:54334] logged in with entity id 1 at ([world]-2.5, -60.0, 6.5)
+[13:56:35 INFO]: [IngamePanel] PanelTest (panel): console command: say hello from the panel
+[13:56:35 INFO]: [Not Secure] [Server] hello from the panel
+[13:56:35 INFO]: [IngamePanel] PanelTest (panel): saved plugins/Test/config.yml
+[13:56:36 INFO]: [IngamePanel] PanelTest (panel): saved plugins/Test/big.txt
+[13:56:36 INFO]: [IngamePanel] PanelTest (panel): made folder plugins/Test/My stuff
+[13:56:36 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/config.yml -> plain.txt
+[13:56:36 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/plain.txt -> config.yml
+[13:56:36 INFO]: [IngamePanel] PanelTest (panel): renamed plugins/Test/My stuff -> stuff
+[13:56:40 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/pic ture.bin (5000001 bytes)
+[13:57:20 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/max.bin (67108864 bytes)
+[13:57:20 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/pic ture.bin (3 bytes)
+[13:57:20 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/empty.txt (0 bytes)
+[13:57:20 INFO]: [IngamePanel] PanelTest (panel): uploaded plugins/Test/a.txt (3 bytes)
+[13:57:24 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.plugins
+[13:57:24 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.plugins
+[13:57:24 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.files.delete
+[13:57:24 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.delete
+[13:57:25 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.files.edit
+[13:57:25 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.edit
+[13:57:26 INFO]: [IngamePanel] PanelTest (panel): console command: paneltest PanelTest deny ingamepanel.use
+[13:57:26 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.use
+[13:57:26 INFO]: PanelTest issued server command: /paneltest PanelTest reset
+[13:57:26 INFO]: [PanelTestHelper] paneltest PanelTest reset
+[13:57:27 INFO]: PanelTest issued server command: /paneltest PanelTest deny ingamepanel.files.edit
+[13:57:27 INFO]: [PanelTestHelper] paneltest PanelTest deny ingamepanel.files.edit
+[13:57:27 INFO]: PanelTest issued server command: /paneltest PanelTest reset
+[13:57:27 INFO]: [PanelTestHelper] paneltest PanelTest reset
+[13:57:28 INFO]: [IngamePanel] PanelTest (panel): minecraft:whitelist add Steve
+[13:57:28 INFO]: Added Steve to the whitelist
+[13:57:28 INFO]: PanelTest lost connection: Disconnected
+[13:57:28 INFO]: PanelTest left the game
+[13:57:29 INFO]: Stopping the server
+[13:57:29 INFO]: Stopping server
+[13:57:29 INFO]: [PanelTestHelper] Disabling PanelTestHelper v1
+[13:57:29 INFO]: [IngamePanel] Disabling IngamePanel v1.1.0
+[13:57:29 INFO]: Saving players
+[13:57:29 INFO]: Saving worlds
+[13:57:29 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:57:29 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[13:57:29 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[13:57:29 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[13:57:30 INFO]: [ChunkHolderManager] Saved 2209 block chunks, 625 entity chunks, 0 poi chunks in world 'world' in 0.65s
+[13:57:30 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+[13:57:30 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+[13:57:30 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[13:57:30 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[13:57:30 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[13:57:30 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[13:57:30 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
+[13:57:30 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+[13:57:30 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+[13:57:30 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[13:57:30 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[13:57:30 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[13:57:30 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[13:57:30 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
+[13:57:30 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+[13:57:30 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+[13:57:30 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:57:30 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:57:30 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:57:30 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:57:30 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[13:57:30 INFO]: All RegionFile I/O tasks to complete
+[13:57:30 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[13:57:30 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
