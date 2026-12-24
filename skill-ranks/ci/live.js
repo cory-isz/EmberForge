@@ -16,7 +16,7 @@ function join (name) {
     const bot = mineflayer.createBot({ host: '127.0.0.1', port: 25565, username: name, version: '1.21.11', auth: 'offline' })
     bot.seen = []
     bot.on('message', m => bot.seen.push(m.toString()))
-    bot.on('actionBar', m => bot.seen.push(m.toString()))
+    bot._client.on('action_bar', p => bot.seen.push(JSON.stringify(p)))
     bot.on('error', reject); bot.on('kicked', r => reject(new Error(name + ' kicked: ' + JSON.stringify(r))))
     bot.once('spawn', () => resolve(bot))
   })
