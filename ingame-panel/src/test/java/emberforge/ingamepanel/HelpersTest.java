@@ -77,10 +77,10 @@ class HelpersTest {
 
     @Test
     void jarNamesAreSafe() throws Exception {
-        assertEquals("GravesX-4.9.jar", IngamePanel.safeJarName("GravesX-4.9.jar"));
-        assertEquals("evil.jar", IngamePanel.safeJarName("../../evil.jar"));
-        assertEquals("a_b.jar", IngamePanel.safeJarName("a%20b"));
-        assertEquals("plugin.jar", IngamePanel.safeJarName(""));
-        assertEquals("x.jar", IngamePanel.safeJarName("...x.jar"));
+        assertEquals("GravesX-4.9.jar", JarNames.safe("GravesX-4.9.jar"));
+        assertEquals("evil.jar", JarNames.safe("../../evil.jar"));
+        assertEquals("a_b.jar", JarNames.safe("a%20b"));
+        assertEquals("plugin.jar", JarNames.safe(""));
+        assertEquals("x.jar", JarNames.safe("...x.jar"));
     }
 }

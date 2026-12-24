@@ -1,10 +1,10 @@
 package emberforge.ingamepanel.client;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.DrawnTextConsumer;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
 
 /** A flat, dark button in the panel's colours instead of the stone vanilla button. */
 public class FlatButton extends ButtonWidget {
@@ -17,7 +17,7 @@ public class FlatButton extends ButtonWidget {
     private int textColor = 0;
 
     public FlatButton(int x, int y, int w, int h, String label, Style style, PressAction onPress) {
-        super(x, y, w, h, Text.literal(label), onPress, DEFAULT_NARRATION_SUPPLIER);
+        super(x, y, w, h, net.minecraft.text.Text.literal(label), onPress, DEFAULT_NARRATION_SUPPLIER);
         this.style = style;
     }
 
@@ -26,8 +26,14 @@ public class FlatButton extends ButtonWidget {
     public FlatButton color(int color) { this.textColor = color; return this; }
     public FlatButton enabled(boolean on) { this.active = on; return this; }
 
+    /** The vanilla label is replaced by the one drawn in drawIcon. */
     @Override
-    protected void renderWidget(DrawContext ctx, int mouseX, int mouseY, float delta) {
+    protected void drawLabel(DrawnTextConsumer consumer) {
+    }
+
+    /** Drawn over the vanilla button sprite, covering it fully. */
+    @Override
+    protected void drawIcon(DrawContext ctx, int mouseX, int mouseY, float delta) {
         TextRenderer tr = MinecraftClient.getInstance().textRenderer;
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
         boolean hot = this.active && this.isSelected();
@@ -37,11 +43,11 @@ public class FlatButton extends ButtonWidget {
         switch (style) {
             case ACCENT -> { bg = hot ? Theme.ACCENT_HOT : Theme.ACCENT; border = bg; }
             case DANGER -> { bg = hot ? Theme.DANGER_HOT : Theme.DANGER_BG; border = Theme.BAD; }
-            case NAV -> { bg = picked ? Theme.NAV_PICKED : (hot ? Theme.ROW_HOT : 0); border = 0; }
+            case NAV -> { bg = picked ? Theme.NAV_PICKED : (hot ? Theme.ROW_HOT : Theme.SIDEBAR); border = 0; }
             case ROW -> { bg = hot ? Theme.ROW_HOT : (picked ? Theme.NAV_PICKED : Theme.ROW); border = 0; }
             default -> bg = hot ? Theme.BUTTON_HOT : Theme.BUTTON;
         }
-        if (bg != 0) ctx.fill(x, y, x + w, y + h, bg);
+        ctx.fill(x, y, x + w, y + h, bg);
         if (border != 0) Theme.outline(ctx, x, y, w, h, border);
         if (style == Style.NAV && picked) ctx.fill(x, y, x + 2, y + h, Theme.ACCENT);
 
