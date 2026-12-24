@@ -43,3 +43,8 @@ fabricApi {
         eula = true
     }
 }
+
+// The live test joins a local offline-mode server under this name.
+loom.runs.matching { it.name == 'clientGameTest' }.configureEach {
+    programArgs '--username', 'PanelTest'
+}

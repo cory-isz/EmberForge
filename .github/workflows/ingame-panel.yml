@@ -41,73 +41,94 @@ jobs:
           sed -i "s#^yarn_mappings=.*#yarn_mappings=$YARN#; s#^loader_version=.*#loader_version=$LOADER#; s#^fabric_version=.*#fabric_version=$FAPI#; s#^loom_version=.*#loom_version=$LOOM#" gradle.properties
           cat gradle.properties
 
+      - name: Build and test the plugin
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_21_X64 }}
+        run: |
+          mkdir -p ingame-panel-mod/ci-out
+          rm -f ingame-panel-mod/ci-out/*.jar ingame-panel-mod/ci-out/*.png ingame-panel-mod/ci-out/*-status
+          chmod +x gradlew
+          ./gradlew :ingame-panel:build --console=plain > ingame-panel-mod/ci-out/plugin-build.log 2>&1 && echo OK > ingame-panel-mod/ci-out/plugin-status || echo FAILED > ingame-panel-mod/ci-out/plugin-status
+          tail -30 ingame-panel-mod/ci-out/plugin-build.log
+          cp ingame-panel/build/libs/*.jar ingame-panel-mod/ci-out/ 2>/dev/null || true
+
       - name: Build the mod
         working-directory: ingame-panel-mod
         run: |
-          mkdir -p ci-out
           gradle build --stacktrace --console=plain > ci-out/mod-build.log 2>&1 && echo OK > ci-out/mod-status || echo FAILED > ci-out/mod-status
           grep -E "error:|warning: \\[|What went wrong|Caused by" -A6 ci-out/mod-build.log | head -200 || true
           cp gradle.properties ci-out/gradle.properties.used
-          rm -f ci-out/*.jar
           cp build/libs/*.jar ci-out/ 2>/dev/null || true
 
-      - name: Screenshot test (real client, headless)
-        working-directory: ingame-panel-mod
+      - name: Start a Paper 1.21.11 server with the plugin
         run: |
-          rm -f ci-out/*.png
+          [ "$(cat ingame-panel-mod/ci-out/plugin-status)" = OK ] || exit 0
+          mkdir -p /tmp/paper/plugins/Test && cp ingame-panel/build/libs/IngamePanel-*.jar /tmp/paper/plugins/
+          printf 'BotToken: "secret123"\nother: 1\n' > /tmp/paper/plugins/Test/config.yml
+          touch /tmp/paper/plugins/Test/big.txt
+          cd /tmp/paper
+          URL=$(curl -fsSL https://fill.papermc.io/v3/projects/paper/versions/1.21.11/builds | jq -r '([.[] | select(.channel=="STABLE")] + .)[0].downloads."server:default".url')
+          curl -fsSL -o paper.jar "$URL"
+          echo eula=true > eula.txt
+          printf 'online-mode=false\nenforce-secure-profile=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-protection=0\n' > server.properties
+          mkfifo in
+          (sleep infinity > in &)
+          nohup sh -c 'java -Xmx2G -jar paper.jar --nogui < in > paper.log 2>&1' > /dev/null 2>&1 &
+          for i in $(seq 1 150); do grep -q 'Done (' paper.log 2>/dev/null && break; sleep 2; done
+          echo "op PanelTest" > in
+          sleep 2
+          grep -E "IngamePanel|Done \\(|Made PanelTest" paper.log || true
+
+      - name: Screenshot and live test (real client, headless)
+        working-directory: ingame-panel-mod
+        env:
+          PANEL_E2E: "1"
+        run: |
           if [ "$(cat ci-out/mod-status)" != OK ]; then exit 0; fi
           sudo apt-get install -y -qq xvfb > /dev/null
           xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --console=plain > ci-out/gametest.log 2>&1 && echo OK > ci-out/gametest-status || echo FAILED > ci-out/gametest-status
-          grep -E "ERROR|Exception|FAILED|failed|passed" ci-out/gametest.log | head -40 || true
+          grep -E "AssertionError|Live test failed|Exception:|GameTest|BUILD" ci-out/gametest.log | cut -c1-300 | head -40 || true
           find . -path ./ci-out -prune -o -name '*.png' -path '*screenshots*' -print -exec cp {} ci-out/ \;
+
+      - name: Stop the server and check what it saved
+        run: |
+          [ -p /tmp/paper/in ] || exit 0
+          echo stop > /tmp/paper/in
+          for i in $(seq 1 30); do pgrep -f paper.jar > /dev/null || break; sleep 1; done
+          cp /tmp/paper/paper.log ingame-panel-mod/ci-out/paper.log
+          cp /tmp/paper/plugins/Test/config.yml ingame-panel-mod/ci-out/saved-config.yml
+          wc -c /tmp/paper/plugins/Test/big.txt
+          grep -E "IngamePanel|ERROR|Exception" /tmp/paper/paper.log | cut -c1-300 | head -40 || true
+          OK=1
+          grep -q "Console view is working" /tmp/paper/paper.log || OK=0
+          grep -q 'BotToken: "secret123"' /tmp/paper/plugins/Test/config.yml || OK=0
+          grep -q 'added: yes' /tmp/paper/plugins/Test/config.yml || OK=0
+          grep -q 'line 5999 of a big file' /tmp/paper/plugins/Test/big.txt || OK=0
+          grep -q '"name": "Steve"' /tmp/paper/whitelist.json || OK=0
+          grep -E "ERROR.*IngamePanel|IngamePanel.*(Error|Exception)" /tmp/paper/paper.log && OK=0
+          [ $OK = 1 ] && echo OK > ingame-panel-mod/ci-out/paper-status || echo FAILED > ingame-panel-mod/ci-out/paper-status
+          cat ingame-panel-mod/ci-out/paper-status
 
       - name: Dump Minecraft and Fabric API signatures
         working-directory: ingame-panel-mod
         run: |
-          if [ "$(cat ci-out/mod-status)" = OK ]; then exit 0; fi
+          if [ "$(cat ci-out/mod-status)" = OK ] && [ "$(cat ci-out/gametest-status 2>/dev/null)" = OK ]; then exit 0; fi
           JAR=""
           for j in $(find .gradle ~/.gradle/caches -name '*.jar' -path '*minecraft*' 2>/dev/null); do
             if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/gui/screen/Screen.class'; then JAR="$j"; break; fi
           done
           echo "named jar: $JAR" > ci-out/api.txt
           if [ -n "$JAR" ]; then
-            for c in net.minecraft.client.gui.screen.Screen net.minecraft.client.gui.DrawContext \
-              net.minecraft.client.gui.widget.ClickableWidget net.minecraft.client.gui.widget.PressableWidget \
-              net.minecraft.client.gui.widget.ButtonWidget net.minecraft.client.gui.widget.TextFieldWidget \
-              'net.minecraft.client.gui.widget.EditBoxWidget' 'net.minecraft.client.gui.widget.EditBoxWidget$Builder' \
-              net.minecraft.client.input.KeyInput net.minecraft.client.option.KeyBinding 'net.minecraft.client.option.KeyBinding$Category' \
-              net.minecraft.client.font.TextRenderer net.minecraft.network.codec.PacketCodec; do
+            for c in net.minecraft.client.gui.screen.multiplayer.ConnectScreen net.minecraft.client.network.ServerInfo \
+              net.minecraft.client.network.ServerAddress net.minecraft.network.ClientConnection net.minecraft.client.MinecraftClient; do
               echo "=== $c" >> ci-out/api.txt
               javap -p -cp "$JAR" "$c" >> ci-out/api.txt 2>&1 || true
             done
           fi
-          for j in $(find ~/.gradle/caches -name 'fabric-networking-api-v1*.jar' -o -name 'fabric-key-binding-api-v1*.jar' -o -name 'fabric-command-api-v2*.jar' 2>/dev/null | grep -v sources | head -5); do
+          for j in $(find ~/.gradle/caches .gradle -name 'fabric-client-gametest-api-v1*.jar' 2>/dev/null | grep -v sources | head -1); do
             echo "=== jar $j" >> ci-out/api.txt
-            unzip -l "$j" | grep -E 'api/.*\.class' | awk '{print $4}' | sed 's#\.class##; s#/#.#g' | while read c; do javap -cp "$j" "$c" >> ci-out/api.txt 2>&1; done
+            unzip -l "$j" | grep -E 'gametest/v1/.*\.class' | awk '{print $4}' | sed 's#\.class##; s#/#.#g' | while read c; do javap -cp "$j" "$c" >> ci-out/api.txt 2>&1; done
           done
-
-      - name: Build and test the plugin
-        env:
-          JAVA_HOME: ${{ env.JAVA_HOME_21_X64 }}
-        run: |
-          chmod +x gradlew
-          ./gradlew :ingame-panel:build --console=plain > ingame-panel-mod/ci-out/plugin-build.log 2>&1 && echo OK > ingame-panel-mod/ci-out/plugin-status || echo FAILED > ingame-panel-mod/ci-out/plugin-status
-          tail -30 ingame-panel-mod/ci-out/plugin-build.log
-          cp ingame-panel/build/libs/*.jar ingame-panel-mod/ci-out/ 2>/dev/null || true
-
-      - name: Load the plugin on a real Paper 1.21.11 server
-        run: |
-          [ "$(cat ingame-panel-mod/ci-out/plugin-status)" = OK ] || exit 0
-          mkdir -p /tmp/paper/plugins && cp ingame-panel/build/libs/IngamePanel-*.jar /tmp/paper/plugins/
-          cd /tmp/paper
-          URL=$(curl -fsSL https://fill.papermc.io/v3/projects/paper/versions/1.21.11/builds | jq -r '([.[] | select(.channel=="STABLE")] + .)[0].downloads."server:default".url')
-          curl -fsSL -o paper.jar "$URL"
-          echo eula=true > eula.txt
-          printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\n' > server.properties
-          (for i in $(seq 1 150); do grep -q 'Done (' paper.log 2>/dev/null && break; sleep 2; done; sleep 3; echo "plugins"; sleep 3; echo stop) | timeout 420 java -Xmx2G -jar paper.jar --nogui > paper.log 2>&1 || true
-          cp paper.log $GITHUB_WORKSPACE/ingame-panel-mod/ci-out/paper.log
-          grep -E "IngamePanel|Done \(|ERROR|Exception" paper.log | head -40 || true
-          if grep -q "\[IngamePanel\] Ready" paper.log && ! grep -E "ERROR.*IngamePanel|IngamePanel.*(Error|Exception)" paper.log; then echo OK > $GITHUB_WORKSPACE/ingame-panel-mod/ci-out/paper-status; else echo FAILED > $GITHUB_WORKSPACE/ingame-panel-mod/ci-out/paper-status; fi
 
       - name: Save results to the branch
         run: |

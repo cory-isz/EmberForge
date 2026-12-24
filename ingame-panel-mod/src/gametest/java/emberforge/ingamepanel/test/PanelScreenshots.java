@@ -34,6 +34,9 @@ public class PanelScreenshots implements FabricClientGameTest {
 
         context.runOnClient(client -> client.setScreen(null));
         context.waitTicks(2);
+
+        // CI starts a Paper server with the plugin and sets this, so the mod is tested against the real plugin.
+        if (System.getenv("PANEL_E2E") != null) PanelLiveTest.run(context);
     }
 
     /** Server messages built the same way the plugin builds them, so decoding is tested too. */
