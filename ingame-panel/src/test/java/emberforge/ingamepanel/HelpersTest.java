@@ -86,4 +86,21 @@ class HelpersTest {
         assertEquals("plugin.jar", JarNames.safe(""));
         assertEquals("x.jar", JarNames.safe("...x.jar"));
     }
+
+    @Test
+    void fileNamesArePlainNames() {
+        for (String ok : new String[]{"config.yml", "New folder", "a é.txt", ".env", "x..y", "\uD83D\uDE00.txt"})
+            assertNull(FileNames.problem(ok), ok);
+        for (String bad : new String[]{null, "", "  ", ".", "..", "../x", "a/b", "a\\b", "a\0b", "a\nb", "C:x", " a", "a ", "a.", "...",
+                "what?", "\uD83D.txt", "x".repeat(201)})
+            assertNotNull(FileNames.problem(bad), String.valueOf(bad));
+    }
+
+    @Test
+    void jarsAreRecognised() {
+        assertTrue(FileNames.isJar("a.jar"));
+        assertTrue(FileNames.isJar("A.JAR"));
+        assertTrue(FileNames.isJar("a.jar.disabled"));
+        assertFalse(FileNames.isJar("a.jar.txt"));
+    }
 }

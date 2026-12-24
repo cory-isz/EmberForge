@@ -2,7 +2,7 @@ plugins {
     id 'java'
 }
 
-version = '1.0.0'
+version = '1.1.0'
 
 repositories {
     mavenCentral()
@@ -42,4 +42,16 @@ processResources {
 
 jar {
     archiveBaseName = 'IngamePanel'
+}
+
+// A tiny helper plugin for the CI test server (takes permissions away). Not part of the release jar.
+sourceSets {
+    citest { compileClasspath += configurations.compileClasspath }
+}
+
+tasks.register('citestJar', Jar) {
+    from sourceSets.citest.output
+    archiveBaseName = 'PanelTestHelper'
+    archiveVersion = ''
+    destinationDirectory = layout.buildDirectory.dir('citest')
 }

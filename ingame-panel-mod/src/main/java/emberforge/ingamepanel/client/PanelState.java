@@ -69,6 +69,7 @@ public final class PanelState {
         info.clear();
         infoLoaded = false;
         status = "";
+        Uploader.reset();
     }
 
     public static void status(boolean ok, String msg) {

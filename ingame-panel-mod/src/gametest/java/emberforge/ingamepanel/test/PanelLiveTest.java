@@ -14,12 +14,12 @@ import net.minecraft.text.Text;
 final class PanelLiveTest {
     private PanelLiveTest() {}
 
-    private static void check(boolean ok, String what) {
+    static void check(boolean ok, String what) {
         if (!ok) throw new AssertionError("Live test failed: " + what);
     }
 
     /** waitFor, but a timeout says which step and what the panel had at that point. */
-    private static void await(ClientGameTestContext context, java.util.function.Predicate<net.minecraft.client.MinecraftClient> ok, String step) {
+    static void await(ClientGameTestContext context, java.util.function.Predicate<net.minecraft.client.MinecraftClient> ok, String step) {
         try {
             context.waitFor(ok, 300);
         } catch (AssertionError e) {
@@ -86,6 +86,11 @@ final class PanelLiveTest {
         context.runOnClient(client -> { PanelState.status = ""; PanelNet.save("plugins/Test/big.txt", bigText); });
         await(context, client -> !PanelState.status.isEmpty(), "step 9");
         context.runOnClient(client -> check(PanelState.statusOk, "big save failed: " + PanelState.status));
+
+        boolean oldPlugin = "1".equals(System.getenv("PANEL_OLD_PLUGIN"));
+        context.runOnClient(client -> check(PanelState.has(emberforge.ingamepanel.client.Proto.P_FILE_TOOLS) != oldPlugin, "wrong file tools flag"));
+        if (oldPlugin) FileToolsTest.oldPlugin(context);
+        else FileToolsTest.run(context);
 
         // Plugins
         context.runOnClient(client -> ((PanelScreen) client.currentScreen).showTab("PLUGINS"));

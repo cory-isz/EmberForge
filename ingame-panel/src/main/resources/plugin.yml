@@ -16,7 +16,7 @@ permissions:
     description: Browse and read server files
     default: op
   ingamepanel.files.edit:
-    description: Save changes to server files
+    description: Save, rename and upload files and make folders (jars also need ingamepanel.plugins, replacing on upload needs ingamepanel.files.delete)
     default: op
   ingamepanel.files.delete:
     description: Delete server files

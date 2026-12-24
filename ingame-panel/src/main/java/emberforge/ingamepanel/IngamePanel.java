@@ -57,6 +57,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
     private SafePaths paths;
     private final Set<UUID> watching = new HashSet<>();
     private final Map<UUID, Save> saves = new HashMap<>();
+    private Uploads uploads;
     private boolean stopping;
 
     private static final class Save {
@@ -75,6 +76,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
+        uploads = new Uploads(this, getDataFolder().toPath().resolve("uploads"));
         capture = new ConsoleCapture();
         try {
             capture.attach();
@@ -102,12 +104,14 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         getServer().getMessenger().unregisterOutgoingPluginChannel(this);
         watching.clear();
         saves.clear();
+        if (uploads != null) uploads.shutdown();
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
         watching.remove(e.getPlayer().getUniqueId());
         saves.remove(e.getPlayer().getUniqueId());
+        uploads.cancel(e.getPlayer().getUniqueId());
     }
 
     // ---------------------------------------------------------------- access
@@ -126,12 +130,12 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         }
     }
 
-    private boolean can(Player p, String perm) {
+    boolean can(Player p, String perm) {
         return p.isOnline() && p.hasPermission("ingamepanel.use") && p.hasPermission(perm) && loggedIn(p);
     }
 
     private int permBits(Player p) {
-        int bits = 0;
+        int bits = Proto.P_FILE_TOOLS;
         if (p.hasPermission("ingamepanel.console")) bits |= Proto.P_CONSOLE;
         if (p.hasPermission("ingamepanel.files")) bits |= Proto.P_FILES;
         if (p.hasPermission("ingamepanel.files.edit")) bits |= Proto.P_EDIT;
@@ -142,7 +146,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         return bits;
     }
 
-    private void send(Player p, Proto.Out out) {
+    void send(Player p, Proto.Out out) {
         if (p.isOnline()) p.sendPluginMessage(this, Proto.CHANNEL, out.build());
     }
 
@@ -150,7 +154,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         send(p, new Proto.Out(Proto.RESULT).z(ok).s(msg));
     }
 
-    private void audit(Player p, String what) {
+    void audit(Player p, String what) {
         getLogger().info(p.getName() + " (panel): " + what);
     }
 
@@ -170,7 +174,12 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
             Proto.In in = new Proto.In(data);
             int op = in.op();
             if (op == Proto.HELLO) { hello(p, in.i()); return; }
-            if (op == Proto.CLOSE) { watching.remove(p.getUniqueId()); saves.remove(p.getUniqueId()); return; }
+            if (op == Proto.CLOSE) {
+                watching.remove(p.getUniqueId());
+                saves.remove(p.getUniqueId());
+                uploads.cancel(p.getUniqueId());
+                return;
+            }
             if (!can(p, "ingamepanel.use")) { result(p, false, "You don't have access to the panel."); return; }
             switch (op) {
                 case Proto.CMD -> command(p, in.s());
@@ -180,6 +189,12 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
                 case Proto.SAVE_CHUNK -> saveChunk(p, in.bytes());
                 case Proto.SAVE_END -> saveEnd(p);
                 case Proto.DELETE -> delete(p, in.s());
+                case Proto.RENAME -> rename(p, in.s(), in.s());
+                case Proto.MKDIR -> makeFolder(p, in.s(), in.s());
+                case Proto.UPLOAD_BEGIN -> uploadBegin(p, in.i(), in.s(), in.s(), in.i(), in.z());
+                case Proto.UPLOAD_CHUNK -> uploads.chunk(p, in.i(), in.bytes());
+                case Proto.UPLOAD_END -> uploadEnd(p, in.i());
+                case Proto.UPLOAD_CANCEL -> uploads.cancel(p.getUniqueId(), in.i());
                 case Proto.PLUGINS -> plugins(p);
                 case Proto.PLUGIN_TOGGLE -> pluginToggle(p, in.s());
                 case Proto.PLUGIN_DELETE -> pluginDelete(p, in.s());
@@ -282,7 +297,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         send(p, out);
     }
 
-    private static boolean looksBinary(byte[] d) {
+    static boolean looksBinary(byte[] d) {
         int n = Math.min(d.length, 8192);
         for (int k = 0; k < n; k++) if (d[k] == 0) return true;
         return false;
@@ -347,9 +362,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         Path tmp = s.path.resolveSibling(s.path.getFileName() + ".ingamepanel-tmp");
         Files.writeString(tmp, restored, StandardCharsets.UTF_8);
         try {
-            Files.move(tmp, s.path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException e) {
-            Files.move(tmp, s.path, StandardCopyOption.REPLACE_EXISTING);
+            replaceFile(tmp, s.path);
         } finally {
             Files.deleteIfExists(tmp);
         }
@@ -372,12 +385,138 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         result(p, true, "Deleted " + f.getFileName() + ".");
     }
 
+    /** Swaps a finished file in for an old one in one step, keeping its permissions (a start script stays runnable). */
+    static void replaceFile(Path tmp, Path target) throws IOException {
+        try {
+            Files.setPosixFilePermissions(tmp, Files.getPosixFilePermissions(target));
+        } catch (UnsupportedOperationException | IOException ignored) { }
+        try {
+            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        } catch (AtomicMoveNotSupportedException e) {
+            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    /** Paper may run a remapped copy of this jar from another folder, so the name in plugins/ counts too. */
     private boolean isOwnJar(Path f) {
         try {
-            return f.toRealPath().equals(getFile().toPath().toRealPath());
+            if (f.toRealPath().equals(getFile().toPath().toRealPath())) return true;
+            return f.getFileName().toString().equalsIgnoreCase(getFile().getName())
+                    && f.toRealPath().getParent().equals(pluginsDir().toRealPath());
         } catch (IOException e) {
             return false;
         }
+    }
+
+    private static String why(IOException e) {
+        if (e instanceof java.nio.file.AccessDeniedException) return "the server isn't allowed to write there";
+        if (e instanceof java.nio.file.FileAlreadyExistsException) return "that name is already taken";
+        return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+    }
+
+    /** Folders the running server needs under their current name, directly in the server folder. */
+    private static final Set<String> SERVER_FOLDERS = Set.of("plugins", "config", "libraries", "versions", "logs");
+
+    /** Why this can't be renamed or replaced while the server runs, or null if it can. */
+    private String inUse(Path f) {
+        if (isOwnJar(f)) return "The panel can't rename or replace itself.";
+        if (paths.root().equals(f.getParent()) && SERVER_FOLDERS.contains(f.getFileName().toString().toLowerCase(Locale.ROOT)))
+            return "The server is using " + f.getFileName() + ", so it has to keep its name.";
+        for (World w : Bukkit.getWorlds()) {
+            Path world = w.getWorldFolder().toPath().toAbsolutePath().normalize();
+            if (world.startsWith(f) || (f.startsWith(world) && !f.startsWith(world.resolve("datapacks"))))
+                return "The world " + w.getName() + " is loaded, so its files can't be renamed or replaced.";
+        }
+        return null;
+    }
+
+    /** Jars are code the server runs, so they also need the plugins permission. */
+    private boolean jarAllowed(Player p, String... names) {
+        for (String n : names) if (FileNames.isJar(n) && !can(p, "ingamepanel.plugins")) return false;
+        return true;
+    }
+
+    private void rename(Player p, String rel, String name) {
+        if (!can(p, "ingamepanel.files.edit")) { result(p, false, "You can't rename files."); return; }
+        Path f = paths.resolve(rel);
+        if (f == null || f.equals(paths.root()) || !Files.exists(f, LinkOption.NOFOLLOW_LINKS)) { result(p, false, "That isn't there anymore."); return; }
+        String old = f.getFileName().toString();
+        String bad = FileNames.problem(name);
+        if (bad != null) { result(p, false, bad); return; }
+        if (name.equals(old)) { result(p, false, "That's already its name."); return; }
+        if (!jarAllowed(p, old, name)) { result(p, false, "You need plugin access to rename jars."); return; }
+        String busy = inUse(f);
+        if (busy != null) { result(p, false, busy); return; }
+        Path to = f.resolveSibling(name);
+        try {
+            // On Windows a.txt and A.txt are the same file, so changing only the case is fine there.
+            if (Files.exists(to, LinkOption.NOFOLLOW_LINKS) && !(name.equalsIgnoreCase(old) && Files.isSameFile(f, to))) {
+                result(p, false, name + " already exists here.");
+                return;
+            }
+            Files.move(f, to);
+        } catch (IOException e) {
+            result(p, false, "Couldn't rename " + old + ": " + why(e));
+            return;
+        }
+        audit(p, "renamed " + paths.rel(f) + " -> " + name);
+        result(p, true, "Renamed " + old + " to " + name + ".");
+    }
+
+    private void makeFolder(Player p, String parent, String name) {
+        if (!can(p, "ingamepanel.files.edit")) { result(p, false, "You can't make folders."); return; }
+        Path dir = paths.resolve(parent);
+        if (dir == null || !Files.isDirectory(dir)) { result(p, false, "That folder isn't there anymore."); return; }
+        String bad = FileNames.problem(name);
+        if (bad != null) { result(p, false, bad); return; }
+        Path f = dir.resolve(name);
+        if (Files.exists(f, LinkOption.NOFOLLOW_LINKS)) { result(p, false, name + " already exists here."); return; }
+        try {
+            Files.createDirectory(f);
+        } catch (IOException e) {
+            result(p, false, "Couldn't make the folder: " + why(e));
+            return;
+        }
+        audit(p, "made folder " + paths.rel(f));
+        result(p, true, "Made the folder " + name + ".");
+    }
+
+    /** Where an upload may go right now, or null after telling the player why not. Checked at the start and again at the end. */
+    private Path uploadTarget(Player p, int id, String folder, String name, boolean replace) {
+        String no = null;
+        Path dir = null;
+        if (!can(p, "ingamepanel.files.edit")) no = "You can't upload files.";
+        else if ((no = FileNames.problem(name)) == null) {
+            dir = paths.resolve(folder);
+            if (dir == null || !Files.isDirectory(dir)) no = "That folder isn't there anymore.";
+            else if (!jarAllowed(p, name)) no = "You need plugin access to upload jars.";
+        }
+        if (no != null) { uploads.tell(p, id, Proto.UP_FAILED, 0, no); return null; }
+        Path f = dir.resolve(name);
+        if (Files.exists(f, LinkOption.NOFOLLOW_LINKS)) {
+            if (!Files.isRegularFile(f, LinkOption.NOFOLLOW_LINKS)) no = "A folder or link named " + name + " is already here.";
+            else if ((no = inUse(f)) == null && !can(p, "ingamepanel.files.delete")) no = name + " already exists, and you can't replace files.";
+            if (no != null) { uploads.tell(p, id, Proto.UP_FAILED, 0, no); return null; }
+            if (!replace) { uploads.tell(p, id, Proto.UP_EXISTS, 0, name + " already exists here."); return null; }
+        }
+        return f;
+    }
+
+    private void uploadBegin(Player p, int id, String folder, String name, int total, boolean replace) {
+        uploads.cancel(p.getUniqueId());
+        if (total < 0 || total > Proto.MAX_UPLOAD) {
+            uploads.tell(p, id, Proto.UP_FAILED, 0, "That file is over the " + Proto.MAX_UPLOAD / (1024 * 1024) + " MB limit.");
+            return;
+        }
+        if (uploadTarget(p, id, folder, name, replace) != null) uploads.begin(p, id, folder, name, total, replace);
+    }
+
+    private void uploadEnd(Player p, int id) {
+        Uploads.Job j = uploads.take(p, id);
+        if (j == null) return;
+        Path target = uploadTarget(p, id, j.folder, j.name, j.replace);
+        if (target == null) uploads.drop(j);
+        else uploads.finish(p, j, target, paths.rel(target));
     }
 
     // ---------------------------------------------------------------- plugins

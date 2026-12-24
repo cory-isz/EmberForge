@@ -60,6 +60,12 @@ public final class PanelScreen extends Screen {
     private String editorFor;
     private String editorText = "";
     private boolean editorDirty;
+    private boolean prompting;      // the name box is open, for a new folder or a rename
+    private String promptPath;      // what's being renamed, null for a new folder
+    private String promptText = "";
+    private String listedDir = "";
+    private int uploadRowY = -1;
+    private int uploadSeen;
 
     // plugins
     private String urlText = "";
@@ -83,6 +89,8 @@ public final class PanelScreen extends Screen {
     @Override
     protected void init() {
         labels.clear();
+        uploadRowY = -1;
+        uploadSeen = Uploader.version;
         cx = SIDE + PAD;
         cy = TOP + PAD;
         cw = width - cx - PAD;
@@ -133,6 +141,7 @@ public final class PanelScreen extends Screen {
         }
         tab = t;
         lastTab = t;
+        prompting = false;
         listScroll = 0;
         confirmKey = null;
         requestTab();
@@ -171,7 +180,11 @@ public final class PanelScreen extends Screen {
                 } else {
                     editorFor = null;
                     editorDirty = false;
-                    listScroll = 0;
+                    if (!PanelState.dirPath.equals(listedDir)) {
+                        listedDir = PanelState.dirPath;
+                        listScroll = 0;
+                        prompting = false;
+                    }
                 }
                 if (tab == Tab.FILES) clearAndInit();
             }
@@ -297,11 +310,28 @@ public final class PanelScreen extends Screen {
             int cut = p.lastIndexOf('/');
             PanelNet.listDir(cut < 0 ? "" : p.substring(0, cut));
         }).enabled(!atRoot));
-        addDrawableChild(new FlatButton(cx + cw - 60, cy, 60, 16, "Refresh", FlatButton.Style.NORMAL,
+        int right = cx + cw - 48;
+        addDrawableChild(new FlatButton(right, cy, 48, 16, "Refresh", FlatButton.Style.NORMAL,
                 b -> PanelNet.listDir(PanelState.dirPath)));
-        label(x + 46, cy + 4, "/" + PanelState.dirPath, Theme.HIGHLIGHT);
+        boolean canEdit = PanelState.has(Proto.P_EDIT);
+        boolean tools = canEdit && PanelState.has(Proto.P_FILE_TOOLS);
+        if (canEdit) {
+            right -= 47;
+            addDrawableChild(new FlatButton(right, cy, 44, 16, "Upload", FlatButton.Style.ACCENT, b -> {
+                if (needsNewPlugin()) return;
+                Uploader.choose(PanelState.dirPath);
+            }));
+            right -= 65;
+            addDrawableChild(new FlatButton(right, cy, 62, 16, "New folder", FlatButton.Style.NORMAL, b -> {
+                if (needsNewPlugin()) return;
+                openPrompt(null, "");
+            }));
+        }
+        label(x + 46, cy + 4, tail("/" + PanelState.dirPath, right - x - 50), Theme.HIGHLIGHT);
 
         int top = cy + 22;
+        if (Uploader.busy()) { buildUploadRow(top); top += 20; }
+        if (prompting) { buildPrompt(top); top += 20; }
         int rows = Math.max(1, (cy + ch - top) / (ROW_H + 1));
         List<PanelState.Entry> list = PanelState.dir;
         if (!PanelState.dirLoaded) { label(cx, top + 4, "Loading...", Theme.MUTED); return; }
@@ -309,16 +339,22 @@ public final class PanelScreen extends Screen {
         listScroll = clampScroll(listScroll, list.size(), rows);
         boolean canDelete = PanelState.has(Proto.P_DELETE);
         int delW = canDelete ? 40 : 0;
+        int renW = tools ? 44 : 0;
+        int nameW = cw - (canDelete ? delW + 2 : 0) - (tools ? renW + 2 : 0);
         for (int k = 0; k < rows && listScroll + k < list.size(); k++) {
             PanelState.Entry e = list.get(listScroll + k);
             String path = PanelState.dirPath.isEmpty() ? e.name() : PanelState.dirPath + "/" + e.name();
             int y = top + k * (ROW_H + 1);
-            String right = e.dir() ? "folder" : size(e.size());
-            addDrawableChild(new FlatButton(cx, y, e.dir() ? cw : cw - delW - (canDelete ? 2 : 0), ROW_H, (e.dir() ? "\u25B8 " : "  ") + e.name(),
+            String info = e.dir() ? "folder" : size(e.size());
+            addDrawableChild(new FlatButton(cx, y, nameW, ROW_H, (e.dir() ? "\u25B8 " : "  ") + e.name(),
                     FlatButton.Style.ROW, b -> {
                         if (e.dir()) PanelNet.listDir(path);
                         else PanelNet.readFile(path);
-                    }).right(right, Theme.MUTED).color(e.dir() ? Theme.HIGHLIGHT : Theme.TEXT));
+                    }).right(info, Theme.MUTED).color(e.dir() ? Theme.HIGHLIGHT : Theme.TEXT));
+            if (tools) {
+                addDrawableChild(new FlatButton(cx + nameW + 2, y, renW, ROW_H, "Rename", FlatButton.Style.NORMAL,
+                        b -> openPrompt(path, e.name())));
+            }
             if (canDelete && !e.dir()) {
                 String key = "del:" + path;
                 addDrawableChild(new FlatButton(cx + cw - delW, y, delW, ROW_H, confirming(key) ? "Sure?" : "Delete",
@@ -333,6 +369,84 @@ public final class PanelScreen extends Screen {
             }
         }
         scrollHint(list.size(), rows);
+    }
+
+    /** True (with a message) when the server still has a plugin from before these buttons. */
+    private boolean needsNewPlugin() {
+        if (PanelState.has(Proto.P_FILE_TOOLS)) return false;
+        PanelState.status(false, "Update IngamePanel on the server to 1.1.0 to use this.");
+        return true;
+    }
+
+    /** The end of a long path says more than its start. */
+    private String tail(String s, int w) {
+        if (textRenderer.getWidth(s) <= w) return s;
+        return "..." + textRenderer.trimToWidth(s, Math.max(0, w - textRenderer.getWidth("...")), true);
+    }
+
+    /** Opens the name box. Also used by the screenshot test. */
+    public void openPrompt(String path, String text) {
+        prompting = true;
+        promptPath = path;
+        promptText = text;
+        clearAndInit();
+    }
+
+    private void closePrompt() {
+        prompting = false;
+        clearAndInit();
+    }
+
+    private void buildPrompt(int y) {
+        boolean renaming = promptPath != null;
+        TextFieldWidget f = field(cx, y, cw - 102, renaming ? "New name" : "Folder name", promptText, 200, s -> promptText = s);
+        addDrawableChild(new FlatButton(cx + cw - 98, y, 48, 16, renaming ? "Rename" : "Create", FlatButton.Style.ACCENT, b -> submitPrompt()));
+        addDrawableChild(new FlatButton(cx + cw - 48, y, 48, 16, "Cancel", FlatButton.Style.NORMAL, b -> closePrompt()));
+        setInitialFocus(f);
+    }
+
+    private void submitPrompt() {
+        String name = promptText.trim();
+        if (name.isEmpty()) { PanelState.status(false, "Type a name first."); return; }
+        if (promptPath != null) PanelNet.rename(promptPath, name);
+        else PanelNet.makeFolder(PanelState.dirPath, name);
+        PanelNet.listDir(PanelState.dirPath);
+        closePrompt();
+    }
+
+    private void buildUploadRow(int y) {
+        uploadRowY = y;
+        if (Uploader.asking()) {
+            addDrawableChild(new FlatButton(cx + cw - 98, y, 48, 16, "Replace", FlatButton.Style.DANGER, b -> Uploader.answer(true)));
+            addDrawableChild(new FlatButton(cx + cw - 48, y, 48, 16, "Skip", FlatButton.Style.NORMAL, b -> Uploader.answer(false)));
+        } else {
+            addDrawableChild(new FlatButton(cx + cw - 48, y, 48, 16, "Cancel", FlatButton.Style.NORMAL, b -> Uploader.cancelAll()));
+        }
+    }
+
+    private void drawUploadRow(DrawContext ctx) {
+        boolean asking = Uploader.asking();
+        int w = cw - (asking ? 102 : 52), y = uploadRowY;
+        ctx.fill(cx, y, cx + w, y + 16, Theme.ROW);
+        if (!asking) ctx.fill(cx, y, cx + w * Uploader.percent() / 100, y + 16, Theme.NAV_PICKED);
+        Theme.outline(ctx, cx, y, w, 16, Theme.BORDER);
+        String end = asking ? "already exists" : Uploader.percent() + "%"
+                + (Uploader.waiting() > 0 ? ", " + Uploader.waiting() + " more" : "");
+        int endW = textRenderer.getWidth(end);
+        ctx.drawText(textRenderer, textRenderer.trimToWidth(Uploader.name(), Math.max(0, w - endW - 16)), cx + 5, y + 4, Theme.TEXT, false);
+        ctx.drawText(textRenderer, end, cx + w - 5 - endW, y + 4, asking ? Theme.WARN : Theme.MUTED, false);
+    }
+
+    /** Files dragged from the PC onto the game window. */
+    @Override
+    public void onFilesDropped(List<java.nio.file.Path> files) {
+        if (!PanelState.authed || tab != Tab.FILES || editorFor != null || !PanelState.dirLoaded) {
+            PanelState.status(false, "Open the folder you want in Files, then drop the file there.");
+            return;
+        }
+        if (!PanelState.has(Proto.P_EDIT)) { PanelState.status(false, "You can't upload files."); return; }
+        if (needsNewPlugin()) return;
+        Uploader.add(PanelState.dirPath, files);
     }
 
     private void buildEditor() {
@@ -546,6 +660,11 @@ public final class PanelScreen extends Screen {
     public void tick() {
         super.tick();
         ticks++;
+        Uploader.tick();
+        if (uploadSeen != Uploader.version) {
+            uploadSeen = Uploader.version;
+            if (tab == Tab.FILES && editorFor == null) clearAndInit();
+        }
         if (PanelState.authed && tab == Tab.SERVER && ticks % 100 == 0) PanelNet.info();
         if (PanelState.authed && tab == Tab.PLAYERS && ticks % 200 == 0) PanelNet.players();
         // Drop an expired "Sure?" so the button reads normally again.
@@ -593,15 +712,31 @@ public final class PanelScreen extends Screen {
                 return true;
             }
         }
-        if (key == GLFW.GLFW_KEY_ESCAPE && tab == Tab.FILES && editorDirty && !confirm("esc")) {
-            PanelState.status(false, "You have unsaved changes. Press Esc again to close without saving.");
-            return true;
+        if (prompting && tab == Tab.FILES && editorFor == null) {
+            if (key == GLFW.GLFW_KEY_ESCAPE) { closePrompt(); return true; }
+            if ((key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) && getFocused() instanceof TextFieldWidget) {
+                submitPrompt();
+                return true;
+            }
         }
         return super.keyPressed(input);
     }
 
+    /** Esc and the Close button both land here. */
+    @Override
+    public void close() {
+        boolean unsaved = tab == Tab.FILES && editorDirty;
+        if ((unsaved || Uploader.busy()) && !confirm("close")) {
+            PanelState.status(false, unsaved ? "You have unsaved changes. Close again to leave without saving."
+                    : "Still uploading " + Uploader.name() + ". Close again to stop it.");
+            return;
+        }
+        super.close();
+    }
+
     @Override
     public void removed() {
+        Uploader.reset(); // the server drops a half-finished upload when it gets the close message
         PanelNet.close();
         super.removed();
     }
@@ -618,6 +753,7 @@ public final class PanelScreen extends Screen {
         drawFrame(ctx);
         if (PanelState.authed && tab == Tab.CONSOLE && PanelState.has(Proto.P_CONSOLE)) drawConsole(ctx);
         super.render(ctx, mouseX, mouseY, delta);
+        if (uploadRowY >= 0 && Uploader.busy()) drawUploadRow(ctx);
         drawOverlay(ctx);
     }
 
@@ -640,6 +776,10 @@ public final class PanelScreen extends Screen {
         ctx.drawText(textRenderer, state, width - 8 - textRenderer.getWidth(state), 7, stateColor, false);
         if (PanelState.authed) {
             ctx.drawText(textRenderer, tab.label, SIDE + 8, 7, Theme.TEXT, false);
+            if (Uploader.busy() && uploadRowY < 0) {
+                String up = Uploader.asking() ? "Upload needs an answer in Files" : "Uploading " + Uploader.percent() + "%";
+                ctx.drawText(textRenderer, up, SIDE + 16 + textRenderer.getWidth(tab.label), 7, Theme.HIGHLIGHT, false);
+            }
         }
 
         if (!PanelNet.canTalk()) {

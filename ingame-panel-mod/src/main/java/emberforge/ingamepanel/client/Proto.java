@@ -37,6 +37,13 @@ public final class Proto {
     public static final int PLAYER_ACTION = 15; // str action, str name, str reason
     public static final int SERVER_INFO = 16;
     public static final int SERVER_ACTION = 17; // str action
+    // Plugin 1.1.0 and up (P_FILE_TOOLS). Older plugins ignore these.
+    public static final int RENAME = 18;        // str path, str new name
+    public static final int MKDIR = 19;         // str parent path, str name
+    public static final int UPLOAD_BEGIN = 20;  // int id, str folder, str name, int total bytes, bool replace
+    public static final int UPLOAD_CHUNK = 21;  // int id, bytes
+    public static final int UPLOAD_END = 22;    // int id
+    public static final int UPLOAD_CANCEL = 23; // int id
 
     // Server -> client
     public static final int AUTH = 100;        // bool ok, str message, int perms bitmask
@@ -47,13 +54,22 @@ public final class Proto {
     public static final int PLUGIN_LIST = 105; // int n, n x (str file, long size, str state, str name, str version)
     public static final int PLAYER_LIST = 106; // bool whitelistOn, int n, n x (str name, bool op, str mode, int ping, str world), then 3 lists of str: whitelist, ops, bans
     public static final int INFO = 107;        // int n, n x (str label, str value), bool whitelistOn
+    public static final int UPLOAD = 108;      // int id, int state (UP_*), int bytes stored, str message
+
+    public static final int UP_READY = 0, UP_PROGRESS = 1, UP_DONE = 2, UP_FAILED = 3, UP_EXISTS = 4;
 
     // Permission bits sent in AUTH so the mod can hide what you can't use.
     public static final int P_CONSOLE = 1, P_FILES = 2, P_EDIT = 4, P_DELETE = 8,
             P_PLUGINS = 16, P_PLAYERS = 32, P_SERVER = 64;
+    /** Not a permission: this plugin knows rename, new folder and upload. */
+    public static final int P_FILE_TOOLS = 128;
 
     /** Client to server packets are capped at 32767 bytes, so saves go in chunks of this size. */
     public static final int CHUNK = 24_000;
+
+    public static final int MAX_UPLOAD = 64 * 1024 * 1024;
+    /** How many upload chunks may be on their way before the server has stored them. */
+    public static final int UPLOAD_WINDOW = 12;
 
     public static final class Out {
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

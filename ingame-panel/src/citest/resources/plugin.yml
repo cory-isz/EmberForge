@@ -1,0 +1,7 @@
+name: PanelTestHelper
+version: '1'
+main: emberforge.ingamepanel.citest.PanelTestHelper
+api-version: '1.21'
+commands:
+  paneltest:
+    description: Takes one panel permission away from a player, or gives everything back (CI only)

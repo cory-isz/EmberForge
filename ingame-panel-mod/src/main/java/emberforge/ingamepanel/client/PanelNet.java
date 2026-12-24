@@ -30,6 +30,8 @@ public final class PanelNet {
     public static void listDir(String path) { send(new Proto.Out(Proto.LIST_DIR).s(path)); }
     public static void readFile(String path) { send(new Proto.Out(Proto.READ_FILE).s(path)); }
     public static void delete(String path) { send(new Proto.Out(Proto.DELETE).s(path)); }
+    public static void rename(String path, String name) { send(new Proto.Out(Proto.RENAME).s(path).s(name)); }
+    public static void makeFolder(String parent, String name) { send(new Proto.Out(Proto.MKDIR).s(parent).s(name)); }
     public static void plugins() { send(new Proto.Out(Proto.PLUGINS)); }
     public static void pluginToggle(String file) { send(new Proto.Out(Proto.PLUGIN_TOGGLE).s(file)); }
     public static void pluginDelete(String file) { send(new Proto.Out(Proto.PLUGIN_DELETE).s(file)); }
@@ -87,6 +89,11 @@ public final class PanelNet {
                 case Proto.RESULT -> {
                     boolean ok = in.z();
                     PanelState.status(ok, in.s());
+                }
+                case Proto.UPLOAD -> {
+                    String folder = Uploader.onServer(in.i(), in.i(), in.i(), in.s());
+                    // Show the new file, but never pull someone out of a file they have open.
+                    if (folder != null && PanelState.filePath == null && folder.equals(PanelState.dirPath)) listDir(folder);
                 }
                 case Proto.PLUGIN_LIST -> {
                     int n = in.i();

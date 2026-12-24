@@ -25,6 +25,14 @@ public class PanelScreenshots implements FabricClientGameTest {
         }
 
         context.runOnClient(client -> {
+            PanelScreen screen = (PanelScreen) client.currentScreen;
+            screen.showTab("FILES");
+            screen.openPrompt("server.properties", "server.properties");
+        });
+        context.waitTicks(3);
+        context.takeScreenshot("panel-rename");
+
+        context.runOnClient(client -> {
             ((PanelScreen) client.currentScreen).showTab("FILES");
             PanelNet.receive(new Proto.Out(Proto.FILE).s("plugins/DiscordSRV/config.yml").z(true)
                     .s("# DiscordSRV\nBotToken: \"***HIDDEN***\"\nChannels: {\"global\": \"123\"}\nDiscordChatChannelMinecraftToDiscord: true\n").build());
@@ -41,7 +49,7 @@ public class PanelScreenshots implements FabricClientGameTest {
 
     /** Server messages built the same way the plugin builds them, so decoding is tested too. */
     private static void feed() {
-        PanelNet.receive(new Proto.Out(Proto.AUTH).z(true).s("Paper 1.21.11").i(127).build());
+        PanelNet.receive(new Proto.Out(Proto.AUTH).z(true).s("Paper 1.21.11").i(255).build());
         Proto.Out con = new Proto.Out(Proto.CONSOLE).z(true).i(6);
         con.s("[02:10:01 INFO]: Starting minecraft server version 1.21.11");
         con.s("[02:10:04 INFO]: [LuckPerms] Enabling LuckPerms v5.5.17");
