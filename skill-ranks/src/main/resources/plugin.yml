@@ -1,0 +1,16 @@
+name: SkillRanks
+version: '${project.version}'
+main: emberforge.skillranks.SkillRanksPlugin
+api-version: '1.21'
+description: Counts player kills and deaths and ranks players F to S by skill, with an optional DiscordSRV side.
+author: Cory
+softdepend: [DiscordSRV]
+commands:
+  rank:
+    description: See your tier, another player's tier, or the top players
+    usage: /<command> [player] | top [page] | help
+    aliases: [ranks, skillrank]
+permissions:
+  skillranks.admin:
+    description: Use /rank reload, /rank set and /rank reset
+    default: op
