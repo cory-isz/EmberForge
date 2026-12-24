@@ -386,10 +386,11 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
 
     private void plugins(Player p) throws IOException {
         if (!can(p, "ingamepanel.plugins")) { result(p, false, "No plugin access."); return; }
-        Map<Path, Plugin> loaded = new HashMap<>();
+        // Paper may load a remapped copy from plugins/.paper-remapped, which keeps the jar's file name.
+        Map<String, Plugin> loaded = new HashMap<>();
         for (Plugin pl : getServer().getPluginManager().getPlugins()) {
             Path jar = jarOf(pl);
-            if (jar != null) loaded.put(jar, pl);
+            if (jar != null) loaded.putIfAbsent(jar.getFileName().toString(), pl);
         }
         List<Path> jars = new ArrayList<>();
         Path dir = pluginsDir();
@@ -405,8 +406,7 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         Proto.Out out = new Proto.Out(Proto.PLUGIN_LIST).i(jars.size());
         for (Path j : jars) {
             String file = j.getFileName().toString();
-            Plugin pl = null;
-            try { pl = loaded.get(j.toRealPath()); } catch (IOException ignored) { }
+            Plugin pl = loaded.get(file.endsWith(".disabled") ? file.substring(0, file.length() - ".disabled".length()) : file);
             String state;
             if (file.toLowerCase(Locale.ROOT).endsWith(".disabled")) state = pl != null ? "off after restart" : "off";
             else if (pl == null) state = "not loaded";

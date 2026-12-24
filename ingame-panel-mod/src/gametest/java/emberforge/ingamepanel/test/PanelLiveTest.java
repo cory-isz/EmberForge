@@ -18,6 +18,18 @@ final class PanelLiveTest {
         if (!ok) throw new AssertionError("Live test failed: " + what);
     }
 
+    /** waitFor, but a timeout says which step and what the panel had at that point. */
+    private static void await(ClientGameTestContext context, java.util.function.Predicate<net.minecraft.client.MinecraftClient> ok, String step) {
+        try {
+            context.waitFor(ok, 300);
+        } catch (AssertionError e) {
+            String state = context.computeOnClient(client -> "authed=" + PanelState.authed + " status='" + PanelState.status
+                    + "' plugins=" + PanelState.plugins + " online=" + PanelState.online + " whitelist=" + PanelState.whitelist
+                    + " dir=" + PanelState.dir.size() + " file=" + PanelState.filePath + " info=" + PanelState.info.size());
+            throw new AssertionError("Live test failed at: " + step + " | " + state, e);
+        }
+    }
+
     static void run(ClientGameTestContext context) {
         context.runOnClient(client -> {
             PanelNet.offline = false;
@@ -33,22 +45,22 @@ final class PanelLiveTest {
             check(PanelNet.canTalk(), "the client can't send on the panel channel (plugin channel not registered)");
             client.setScreen(new PanelScreen());
         });
-        context.waitFor(client -> PanelState.authed, 200);
-        context.waitFor(client -> PanelState.console.size() > 3, 200);
+        await(context, client -> PanelState.authed, "step 1");
+        await(context, client -> PanelState.console.size() > 3, "step 2");
 
         // Console: run a command as console and see it come back in the log.
         context.runOnClient(client -> PanelNet.command("say hello from the panel"));
-        context.waitFor(client -> PanelState.console.stream().anyMatch(l -> l.contains("hello from the panel")), 200);
+        await(context, client -> PanelState.console.stream().anyMatch(l -> l.contains("hello from the panel")), "step 3");
         context.takeScreenshot("live-console");
 
         // Files: list the root, open server.properties.
         context.runOnClient(client -> ((PanelScreen) client.currentScreen).showTab("FILES"));
-        context.waitFor(client -> PanelState.dirLoaded && PanelState.dir.stream().anyMatch(e -> e.name().equals("server.properties")), 200);
+        await(context, client -> PanelState.dirLoaded && PanelState.dir.stream().anyMatch(e -> e.name().equals("server.properties")), "step 4");
         context.takeScreenshot("live-files");
 
         // Secrets stay hidden, and saving keeps the real value.
         context.runOnClient(client -> PanelNet.readFile("plugins/Test/config.yml"));
-        context.waitFor(client -> "plugins/Test/config.yml".equals(PanelState.filePath), 200);
+        await(context, client -> "plugins/Test/config.yml".equals(PanelState.filePath), "step 5");
         context.runOnClient(client -> {
             check(!PanelState.fileContent.contains("secret123"), "the token reached the client");
             check(PanelState.fileContent.contains("***HIDDEN***"), "the token wasn't masked");
@@ -58,13 +70,13 @@ final class PanelLiveTest {
             PanelState.status = "";
             PanelNet.save("plugins/Test/config.yml", PanelState.fileContent + "added: yes\n");
         });
-        context.waitFor(client -> PanelState.status.startsWith("Saved"), 200);
+        await(context, client -> PanelState.status.startsWith("Saved"), "step 6");
         context.runOnClient(client -> { PanelState.filePath = null; PanelNet.readFile("plugins/Test/config.yml"); });
-        context.waitFor(client -> PanelState.filePath != null && PanelState.fileContent.contains("added: yes"), 200);
+        await(context, client -> PanelState.filePath != null && PanelState.fileContent.contains("added: yes"), "step 7");
 
         // A path outside the server folder is refused.
         context.runOnClient(client -> { PanelState.status = ""; PanelNet.readFile("../../etc/passwd"); });
-        context.waitFor(client -> !PanelState.status.isEmpty(), 200);
+        await(context, client -> !PanelState.status.isEmpty(), "step 8");
         context.runOnClient(client -> check(!PanelState.statusOk, "reading outside the server folder wasn't refused"));
 
         // A big save goes over in several pieces.
@@ -72,26 +84,26 @@ final class PanelLiveTest {
         for (int k = 0; k < 6000; k++) big.append("line ").append(k).append(" of a big file for the chunked save test\n");
         String bigText = big.toString();
         context.runOnClient(client -> { PanelState.status = ""; PanelNet.save("plugins/Test/big.txt", bigText); });
-        context.waitFor(client -> !PanelState.status.isEmpty(), 200);
+        await(context, client -> !PanelState.status.isEmpty(), "step 9");
         context.runOnClient(client -> check(PanelState.statusOk, "big save failed: " + PanelState.status));
 
         // Plugins
         context.runOnClient(client -> ((PanelScreen) client.currentScreen).showTab("PLUGINS"));
-        context.waitFor(client -> PanelState.pluginsLoaded && PanelState.plugins.stream()
-                .anyMatch(p -> p.name().equals("IngamePanel") && p.state().equals("running")), 200);
+        await(context, client -> PanelState.pluginsLoaded && PanelState.plugins.stream()
+                .anyMatch(p -> p.name().equals("IngamePanel") && p.state().equals("running")), "step 10");
         context.takeScreenshot("live-plugins");
 
         // Players: whitelist someone and see the list update.
         context.runOnClient(client -> ((PanelScreen) client.currentScreen).showTab("PLAYERS"));
-        context.waitFor(client -> PanelState.playersLoaded && PanelState.online.stream().anyMatch(p -> p.name().equals("PanelTest")), 200);
+        await(context, client -> PanelState.playersLoaded && PanelState.online.stream().anyMatch(p -> p.name().equals("PanelTest")), "step 11");
         context.runOnClient(client -> PanelNet.playerAction("wl_add", "Steve", ""));
-        context.waitFor(client -> PanelState.whitelist.contains("Steve"), 200);
+        await(context, client -> PanelState.whitelist.contains("Steve"), "step 12");
         context.runOnClient(client -> PanelNet.playerAction("wl_add", "bad name;op", ""));
         context.takeScreenshot("live-players");
 
         // Server info
         context.runOnClient(client -> ((PanelScreen) client.currentScreen).showTab("SERVER"));
-        context.waitFor(client -> PanelState.infoLoaded, 200);
+        await(context, client -> PanelState.infoLoaded, "step 13");
         context.takeScreenshot("live-server");
 
         context.runOnClient(client -> {
