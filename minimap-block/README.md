@@ -35,3 +35,12 @@ No one is exempt from the block, staff included.
 
 ## Building
 `mvn package` in this folder. `client-test/` and `ci/` run a real Minecraft client with the real mods on GitHub Actions.
+
+## Tested (Dec 24, 2026)
+A real Minecraft 1.21.11 Fabric client joined Paper 1.21.11 (build 133, Java 25) with Minimap 26.6.2, World Map 1.47.2,
+both together, the older Minimap 25.3.0, and both together next to AuthMe 6.1.0 or MapModCompanion 0.10.0. The minimap
+went off on join and stayed off through the Nether, death and respawn. World Map opened every time. Kick mode kicked
+the minimap player and let the World Map player stay.
+
+Not tested: Forge and NeoForge clients, Bedrock players through Geyser, older game versions through ViaBackwards, and
+the discontinued fair-play edition, which has no 1.21.11 version.
