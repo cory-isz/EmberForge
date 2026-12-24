@@ -123,6 +123,15 @@ final class FileToolsTest {
         context.waitTicks(100); // toasts gone
         context.takeScreenshot("live-files-new");
 
+        // The biggest file allowed.
+        byte[] most = new byte[Proto.MAX_UPLOAD];
+        new Random(8).nextBytes(most);
+        Path max = io(() -> Files.write(pc.resolve("max.bin"), most));
+        drop(context, max);
+        context.waitFor(client -> !Uploader.busy(), 6000);
+        context.runOnClient(client -> check(PanelState.statusOk, "64 MB upload: " + PanelState.status));
+        check(io(() -> Files.mismatch(max, T.resolve("max.bin"))) == -1, "64 MB upload isn't identical");
+
         // Same name again: asks, skip keeps the old one, replace swaps it and keeps its permissions.
         io(() -> Files.writeString(bin, "new"));
         io(() -> Files.setPosixFilePermissions(T.resolve("pic ture.bin"), java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-x---")));
