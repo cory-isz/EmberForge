@@ -1,0 +1,23 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798144284132.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/EmberForge/EmberForge/minimap-block/client-test/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'minimap-block-client-test'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve net.fabricmc:fabric-loom:1.20.2.
+     Required by:
+         buildscript of root project 'minimap-block-client-test' > fabric-loom:fabric-loom.gradle.plugin:1.20.2
+      > Dependency requires at least JVM runtime version 25. This build uses a Java 21 JVM.
+
+* Try:
+> Run this build using a Java 25 or newer JVM.
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 10s
