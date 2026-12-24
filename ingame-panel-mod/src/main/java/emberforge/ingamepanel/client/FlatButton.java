@@ -56,9 +56,11 @@ public class FlatButton extends ButtonWidget {
         String label = getMessage().getString();
         if (style == Style.NAV || style == Style.ROW) {
             int rightW = right.isEmpty() ? 0 : tr.getWidth(right) + 8;
-            String left = tr.trimToWidth(label, Math.max(0, w - 10 - rightW));
+            // When the row is too narrow for both, the name wins and the extra text is dropped.
+            boolean showRight = rightW > 0 && tr.getWidth(label) <= w - 10 - rightW;
+            String left = tr.trimToWidth(label, Math.max(0, w - 10 - (showRight ? rightW : 0)));
             ctx.drawText(tr, left, x + 6, ty, color, false);
-            if (!right.isEmpty()) {
+            if (showRight) {
                 String r = tr.trimToWidth(right, Math.max(0, w - 12));
                 ctx.drawText(tr, r, x + w - 4 - tr.getWidth(r), ty, rightColor, false);
             }

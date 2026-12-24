@@ -87,6 +87,12 @@ public final class IngamePanel extends JavaPlugin implements PluginMessageListen
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getScheduler().runTaskTimer(this, this::flushConsole, 4L, 4L);
         getLogger().info("Ready. Staff with the Ingame Panel mod can open the panel in game.");
+        getServer().getScheduler().runTaskLater(this, () -> {
+            if (capture != null && capture.history().isEmpty())
+                getLogger().warning("Console view isn't receiving log lines on this server.");
+            else if (capture != null)
+                getLogger().info("Console view is working.");
+        }, 20L);
     }
 
     @Override

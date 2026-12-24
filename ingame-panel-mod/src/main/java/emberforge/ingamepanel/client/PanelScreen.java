@@ -314,12 +314,12 @@ public final class PanelScreen extends Screen {
             String path = PanelState.dirPath.isEmpty() ? e.name() : PanelState.dirPath + "/" + e.name();
             int y = top + k * (ROW_H + 1);
             String right = e.dir() ? "folder" : size(e.size());
-            addDrawableChild(new FlatButton(cx, y, cw - delW - (canDelete ? 2 : 0), ROW_H, (e.dir() ? "\u25B8 " : "  ") + e.name(),
+            addDrawableChild(new FlatButton(cx, y, e.dir() ? cw : cw - delW - (canDelete ? 2 : 0), ROW_H, (e.dir() ? "\u25B8 " : "  ") + e.name(),
                     FlatButton.Style.ROW, b -> {
                         if (e.dir()) PanelNet.listDir(path);
                         else PanelNet.readFile(path);
                     }).right(right, Theme.MUTED).color(e.dir() ? Theme.VIOLET : Theme.TEXT));
-            if (canDelete) {
+            if (canDelete && !e.dir()) {
                 String key = "del:" + path;
                 addDrawableChild(new FlatButton(cx + cw - delW, y, delW, ROW_H, confirming(key) ? "Sure?" : "Delete",
                         FlatButton.Style.DANGER, b -> {
@@ -400,7 +400,7 @@ public final class PanelScreen extends Screen {
         if (!PanelState.pluginsLoaded) { label(cx, top + 4, "Loading...", Theme.MUTED); return; }
         if (list.isEmpty()) label(cx, top + 4, "No plugin jars found.", Theme.MUTED);
         listScroll = clampScroll(listScroll, list.size(), rows);
-        int toggleW = 40, delW = 44;
+        int toggleW = 52, delW = 44;
         for (int k = 0; k < rows && listScroll + k < list.size(); k++) {
             PanelState.PluginJar j = list.get(listScroll + k);
             int y = top + k * (ROW_H + 1);
@@ -414,7 +414,7 @@ public final class PanelScreen extends Screen {
             addDrawableChild(new FlatButton(cx, y, cw - toggleW - delW - 4, ROW_H, title, FlatButton.Style.ROW,
                     b -> PanelState.status(true, j.file() + " (" + size(j.size()) + ")"))
                     .right(j.state(), stateColor));
-            addDrawableChild(new FlatButton(cx + cw - toggleW - delW - 2, y, toggleW, ROW_H, off ? "Turn on" : "Turn off",
+            addDrawableChild(new FlatButton(cx + cw - toggleW - delW - 2, y, toggleW, ROW_H, off ? "Enable" : "Disable",
                     FlatButton.Style.NORMAL, b -> PanelNet.pluginToggle(j.file())));
             String key = "pdel:" + j.file();
             addDrawableChild(new FlatButton(cx + cw - delW, y, delW, ROW_H, confirming(key) ? "Sure?" : "Delete",
@@ -434,7 +434,7 @@ public final class PanelScreen extends Screen {
         field(cx + half + 4, cy + 1, cw - half - 4, "Reason (kick or ban)", reasonText, 200, s -> reasonText = s);
 
         String[][] row1 = {{"Op", "op"}, {"Deop", "deop"}, {"Kick", "kick"}, {"Ban", "ban"}, {"Unban", "pardon"},
-                {"Whitelist +", "wl_add"}, {"Whitelist -", "wl_remove"}};
+                {"WL add", "wl_add"}, {"WL remove", "wl_remove"}};
         String[][] row2 = {{"Survival", "gm_survival"}, {"Creative", "gm_creative"}, {"Adventure", "gm_adventure"},
                 {"Spectator", "gm_spectator"}};
         actionRow(row1, cy + 22);
@@ -459,7 +459,7 @@ public final class PanelScreen extends Screen {
             if (i < PanelState.online.size()) {
                 PanelState.OnlinePlayer p = PanelState.online.get(i);
                 addDrawableChild(new FlatButton(cx, y, colW, ROW_H, (p.op() ? "\u2605 " : "") + p.name(), FlatButton.Style.ROW,
-                        b -> pickName(p.name())).right(p.mode().substring(0, Math.min(3, p.mode().length())) + " " + p.ping() + "ms", Theme.MUTED)
+                        b -> pickName(p.name())).right(p.ping() + "ms", Theme.MUTED)
                         .picked(p.name().equalsIgnoreCase(nameText)));
             }
             nameCell(PanelState.whitelist, i, cx + (colW + 4), y, colW);
