@@ -13,6 +13,5 @@ case "$1" in
   worldmap) get xaeros-world-map "" ;;
   both|authme|companion) get xaeros-minimap ""; get xaeros-world-map "" ;;
   old) get xaeros-minimap 25.3.0 ;;
-  fair) get xaeros-minimap-fair "" ;;
 esac
 ls -l

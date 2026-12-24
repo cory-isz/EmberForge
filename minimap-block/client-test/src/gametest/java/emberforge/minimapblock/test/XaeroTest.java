@@ -128,6 +128,12 @@ public class XaeroTest implements FabricClientGameTest {
         context.waitTicks(120);
         boolean in = context.computeOnClient(client -> client.world != null);
         if (mustStay) check(in, "joined");
+        if (in && "authme".equals(System.getenv("CASE"))) {
+            note("before the AuthMe login, minimap off: " + (minimap && off(context)));
+            con("authme register XTest pass12345"); context.waitTicks(20);
+            con("authme forcelogin XTest"); context.waitTicks(40);
+            check(tail(12).contains("XTest logged in"), "AuthMe login works");
+        }
         return in;
     }
 

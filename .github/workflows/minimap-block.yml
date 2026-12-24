@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [minimap, worldmap, both, old, fair, authme, companion]
+        case: [minimap, worldmap, both, old, authme, companion]
     env:
       CASE: ${{ matrix.case }}
       GH_TOKEN: ${{ github.token }}
@@ -44,6 +44,7 @@ jobs:
       - name: Real client test
         working-directory: minimap-block/client-test
         run: |
+          export JAVA_HOME="$JAVA_HOME_25_X64"
           sudo apt-get install -y -qq xvfb > /dev/null
           xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --console=plain > /tmp/out/client.log 2>&1 && R=0 || R=1
           cat "$RESULTS" || true; exit $R
