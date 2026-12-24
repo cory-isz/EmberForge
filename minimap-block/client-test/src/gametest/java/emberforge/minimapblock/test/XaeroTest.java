@@ -64,6 +64,12 @@ public class XaeroTest implements FabricClientGameTest {
         String status = tail(4);
         note(status);
         check(status.contains(minimap ? worldMap ? "XTest: Minimap and World Map" : "XTest: Minimap" : "XTest: World Map"), "/minimapblock status names the right mods");
+        if (minimap) {
+            config("hide-minimap: true", "hide-minimap: false"); context.waitTicks(20);
+            check(!off(context), "hide-minimap: false and a reload brings the minimap back at once");
+            config("hide-minimap: false", "hide-minimap: true"); context.waitTicks(20);
+            check(off(context), "and hide-minimap: true turns it off again");
+        }
         leave(context);
 
         note("== Kick mode");

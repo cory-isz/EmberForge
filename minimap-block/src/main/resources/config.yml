@@ -1,11 +1,9 @@
 # MinimapBlock: turns off Xaero's Minimap, leaves Xaero's World Map alone.
 # After a change: /minimapblock reload
 
-# Send Xaero's own "no minimap" code to every player. This is what does the blocking.
+# Send Xaero's own "no minimap" code to every player when they join. This is what does the blocking.
+# It shows as one empty chat line.
 hide-minimap: true
-
-# How the code is sent: actionbar (nothing shows) or chat (leaves an empty chat line).
-send-as: actionbar
 
 # Extra step when a player's game reports Xaero's Minimap. World Map is never counted.
 #   none = do nothing, log = write it in the console, kick = kick them with the message below

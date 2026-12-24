@@ -13,7 +13,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRegisterChannelEvent;
@@ -28,15 +27,17 @@ import org.bukkit.plugin.java.JavaPlugin;
  */
 public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
     /** The section signs have to arrive as plain text, so this must not go through a legacy color parser. */
-    private static final Component NO_MINIMAP = Component.text("§n§o§m§i§n§i§m§a§p");
+    private static final Component MINIMAP_OFF = Component.text("§n§o§m§i§n§i§m§a§p");
+    private static final Component RESET = Component.text("§r§e§s§e§t§x§a§e§r§o");
     private static final String MINIMAP_CHANNEL = "xaerominimap:";
     private static final String WORLD_MAP_CHANNEL = "xaeroworldmap:";
 
     private enum OnDetect { NONE, LOG, KICK }
 
-    private final Set<UUID> handled = new HashSet<>();
+    /** Online players whose minimap was told to stay off. The minimap remembers it until they leave. */
+    private final Set<UUID> told = new HashSet<>();
+    private final Set<UUID> detected = new HashSet<>();
     private boolean hide;
-    private boolean asChat;
     private OnDetect onDetect = OnDetect.LOG;
     private Component kickMessage = Component.empty();
 
@@ -51,7 +52,6 @@ public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
     private void load() {
         reloadConfig();
         hide = getConfig().getBoolean("hide-minimap", true);
-        asChat = "chat".equalsIgnoreCase(getConfig().getString("send-as", "actionbar"));
         String action = getConfig().getString("when-detected", "log");
         try {
             onDetect = OnDetect.valueOf(action.toUpperCase(Locale.ROOT));
@@ -69,25 +69,17 @@ public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** One message per join, because the code shows as an empty chat line. The minimap ignores it in the action bar. */
     private void sendCode(Player player) {
-        if (!hide || !player.isOnline()) return;
-        if (asChat) player.sendMessage(NO_MINIMAP);
-        else player.sendActionBar(NO_MINIMAP);
+        if (hide && told.add(player.getUniqueId())) player.sendMessage(MINIMAP_OFF);
+        else if (!hide && told.remove(player.getUniqueId())) player.sendMessage(RESET);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         sendCode(player);
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            if (!asChat) sendCode(player); // a second copy costs nothing, and covers a slow client
-            check(player);
-        }, 40L);
-    }
-
-    @EventHandler(priority = EventPriority.MONITOR)
-    public void onWorldChange(PlayerChangedWorldEvent event) {
-        if (!asChat) sendCode(event.getPlayer());
+        Bukkit.getScheduler().runTaskLater(this, () -> check(player), 40L);
     }
 
     @EventHandler
@@ -99,7 +91,8 @@ public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        handled.remove(event.getPlayer().getUniqueId());
+        told.remove(event.getPlayer().getUniqueId());
+        detected.remove(event.getPlayer().getUniqueId());
     }
 
     private static boolean has(Player player, String channelPrefix) {
@@ -112,7 +105,7 @@ public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
     /** Does the when-detected step, once per join. */
     private void check(Player player) {
         if (onDetect == OnDetect.NONE || !player.isOnline() || !has(player, MINIMAP_CHANNEL)) return;
-        if (!handled.add(player.getUniqueId())) return;
+        if (!detected.add(player.getUniqueId())) return;
         getLogger().info(player.getName() + " has Xaero's Minimap" + (onDetect == OnDetect.KICK ? ", kicked." : "."));
         if (onDetect == OnDetect.KICK) player.kick(kickMessage);
     }
@@ -122,7 +115,7 @@ public final class MinimapBlockPlugin extends JavaPlugin implements Listener {
         String sub = args.length == 1 ? args[0].toLowerCase(Locale.ROOT) : "";
         if (sub.equals("reload")) {
             load();
-            handled.clear();
+            detected.clear();
             applyToEveryone();
             sender.sendMessage(Component.text("MinimapBlock config reloaded."));
             return true;
